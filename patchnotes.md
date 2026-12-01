@@ -2,6 +2,32 @@
 
 Release notes for dragon-agents, newest at top.
 
+## v1.6.5 (2026-11-30)
+
+Three charter patches from the standing debug-report duty, batched under
+the 2026-11-13 policy. The shared shell-discipline bullet on all
+thirty-eight charters splits into three single-topic bullets (issue #20,
+recorded live 2026-11-24 when release-auditor broke the v1.6.3
+no-mid-command-cd rule twice on its first dispatch after the patch: the
+rule was the last sentence of a three-topic bullet and got skimmed past):
+zsh's `=word` expansion and the quoting advice keep the Shell discipline
+bullet, the cd rule moves to its own Tool routing bullet, and the new rg
+rule gets its own rg discipline bullet. The rg rule itself is issue #18,
+recorded the same day when two seats on two different pins typed
+`rg -r` where they meant `-n` in one day: `rg -n` for line numbers;
+never `rg -r`, which is rg's replace flag, not recursive, and it
+silently rewrites the matched text in the output while exiting 0.
+validate.py pins both clauses fleet-wide. release-auditor's CI step
+learns the full-sha rule (issue #19, recorded live on bindery-cli
+v1.2.9, where `gh run list --commit` with a short sha returned an empty
+list with exit 0 as if no runs existed): resolve the commit with
+`git rev-parse`, pass the full 40-character sha, and treat an empty
+result as a query failure to re-check, never as evidence that no runs
+exist; validate.py pins the rule. The same release carries the
+debug-reporting experiment's verdict: the duty is kept as standing
+charter text (2026-11-30 review; twenty-one actionable issues in the
+window, every one a live-caught slip or a real gap).
+
 ## v1.6.4 (2026-11-24)
 
 Two charter patches from the standing debug-report duty, batched under

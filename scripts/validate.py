@@ -38,6 +38,7 @@ The v1.6.0 comparative patches pin code-reviewer's fix-sketch and linter-folding
 The same release adds repo-marketer, a web-research reader in the assay tool class (read-only with web tools): its pins are the never-post fence, the never-authenticate rule, drafts landing in the final message only, and the per-draft compliance note. The roster grows to thirty-eight, and the skills set to eight (herald joins the seven vendored Obsidian skills). CI runs this on every push.
 The v1.6.1 debug-duty patches pin: the snapshot-staleness rule on release-auditor and doc-drift-auditor (platform-injected AGENTS.md is a session-start snapshot; disk is the truth), release-executor's publish-workflow release-race branch and the tag-message class check that retires the size ratchet, latro's single-page-spec truncation fallback (respec source extraction), and assay's web-recovery discipline.
 The v1.6.2 charter patch adds magick (convert as the ImageMagick 6 alias) to pixel-judge's Bash allowlist for the pixel-statistics rung, and pins the /tmp confinement of its outputs.
+The v1.6.5 debug-duty patches split the shared shell-discipline bullet into three single-topic bullets (shell discipline, tool routing with the cd rule, the rg rule) so no rule rides a bullet tail, pin the rg-not-replace clause fleet-wide, and pin release-auditor's full-sha CI query rule (an empty `gh run list --commit` result is a query failure to re-check, never evidence that no runs exist).
 """
 
 from __future__ import annotations
@@ -252,6 +253,10 @@ def check_agents() -> None:
             "zoxide" in lowered,
         )
         check(
+            f"{stem}: charter carries the rg-not-replace rule",
+            "rg -n" in lowered and "rg's replace flag" in lowered,
+        )
+        check(
             f"{stem}: charter carries the language-discipline rule",
             "language discipline" in lowered,
         )
@@ -368,6 +373,12 @@ def check_agents() -> None:
             check(
                 f"{stem}: charter carries the release-body byte-compare rule",
                 "jq -j" in lowered and "tool artifact, never a finding" in lowered,
+            )
+            check(
+                f"{stem}: charter carries the full-sha CI query rule",
+                "full 40-character" in lowered
+                and "git rev-parse" in lowered
+                and "never evidence that no runs exist" in lowered,
             )
         if stem == "claim-verifier":
             check(

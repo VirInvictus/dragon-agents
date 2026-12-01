@@ -2,7 +2,7 @@
 
 Forward plan for the dragon-agents roster: what shipped, what could ship
 next and under what conditions, and what was declined with reasons so no
-future session re-litigates it. Updated as of v1.6.4.
+future session re-litigates it. Updated as of v1.6.5.
 
 ## Standing rules (how this roster grows)
 
@@ -310,6 +310,23 @@ future session re-litigates it. Updated as of v1.6.4.
       sanctioned in-memory probe fence (pure-function calls,
       `BytesIO`, mocked I/O; no disk writes, no network), all pinned
       in validate.py.
+- [x] v1.6.5 (2026-11-30): the fifth debug-duty charter-patch batch
+      (#18, #19, #20): the shared shell-discipline bullet splits into
+      three single-topic bullets so no rule rides a bullet tail (the
+      2026-11-24 slip that broke the v1.6.3 cd rule twice hit its tail
+      sentence), the rg-not-replace rule joins the fleet-pinned clauses
+      (`rg -n` for line numbers; `rg -r` is rg's replace flag and
+      silently rewrites matched output while exiting 0), and
+      release-auditor's CI step requires the full 40-character sha with
+      an empty result treated as a query failure to re-check, never "no
+      runs"; all pinned in validate.py.
+- [x] The debug-reporting experiment review (2026-11-30; window was
+      2026-11-11 → 2026-11-25): the issue-sweep triage of every open
+      `debug` issue was the review; verdict KEEP as standing charter
+      text (twenty-one actionable issues in the window, five
+      charter-patch releases traceable to them, every one a live-caught
+      slip), and the AGENTS.md filing contract converts to standing
+      unchanged.
 - [x] v0.8.1 (2026-11-10): charter hardening before activation - claw's
       rung 0 becomes an explicit three-tool toolchain gate (REFUSED +
       install command on any miss), shadow carries the matching BLOCKED
@@ -323,20 +340,6 @@ future session re-litigates it. Updated as of v1.6.4.
       scored and declined (ledger below); librarian's run-verb fence
       reworded in the same wave. Named for Wolfe's Shadow & Claw:
       shadow is the gate that watches, claw is the hand that executes.
-
-## In flight: debug-reporting experiment (window 2026-11-11 → 2026-11-25)
-
-- [ ] Review on or after 2026-11-25: triage every open `debug`-labeled
-      issue in this repo, grouped by agent and by category, with the
-      model pins from the issue bodies.
-- [ ] From the triage: charter fixes (ambiguous or costly instructions),
-      validator gaps, documented dead surfaces worth a "Records kept
-      here" entry, and tooling ideas, each landing as its own change
-      with its own verdict.
-- [ ] Verdict on the duty itself: keep as standing charter text, strip
-      (one mechanical sweep release), or refine (recategorize, retune
-      the block format). The AGENTS.md filing contract and the global
-      dispatch-rules pointer update with the verdict.
 
 ## Dependencies that unlock existing agents (Brandon's moves, not waves)
 
@@ -353,9 +356,9 @@ future session re-litigates it. Updated as of v1.6.4.
       covers all three). *(Completed 2026-10-05: install, relaunch,
       canaries all passing; pins were retained that time, only the new
       agents needed setting.)*
-- [ ] The v0.6.0 through v0.8.0 activation pass (one reinstall covers
-      all; pins were retained across the last reinstall, so expect to
-      set claw and shadow and re-verify the rest).
+- [x] The v0.6.0 through v0.8.0 activation pass. *(Completed 2026-11-11:
+      every seat through claw and shadow live and dispatching by the
+      v0.9.0 wave; pins since re-verified 2026-11-20.)*
 
 ## v0.5+ candidates (each fires on its own green light)
 
