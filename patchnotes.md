@@ -2,6 +2,39 @@
 
 Release notes for dragon-agents, newest at top.
 
+## v1.7.4 (2026-12-01)
+
+Search-and-probe craft batch (#39, #40, #43, #44), three seats, all
+pinned in validate.py, all filed from the 2026-12-01 vir-tui dispatch
+debug reports. code-reviewer runs every lint pass under the repo's own
+configuration (issue #44): a hand-rolled `--select ALL` with a personal
+ignore list buries the diff under pre-existing style hits unrelated to
+it, so the seat now derives nothing from a lint run the repo's config
+did not produce. The same seat gains a probe-verification rule (issue
+#39): a probe that cannot run (a missing `script(1)` binary exiting 127
+with no diagnostics) or one that returns a clean-looking negative is no
+evidence; descriptor-gating code is probed with a real pty mounted on
+stdin (a Python `pty.openpty()` child harness) rather than `script(1)`
+or shell redirection, with short-circuit order checked, because a
+non-TTY stdin silently masks the term under test. Executing reviewed
+code stays fenced: the Hard constraints gain a dispatch-authorized
+probe carve-out carrying claim-verifier's no-bytecode guard
+(`python3 -B`, or `PYTHONDONTWRITEBYTECODE=1`, since a plain import
+silently writes `__pycache__` into the tree under review), so the new
+Method step cannot be read against the seat's own read-only allowlist. spec-compliance
+reviewer gives every negative scan a positive control (issue #40): an
+expected-empty result reads as a clean bill only after the same pattern
+fires against text known to match, because a mangled pattern that
+matches nothing is a false clean. cascade-checker sweeps call patterns
+instead of bare symbol names (issue #43): broad bare-name sweeps drown
+in host argparse noise (a `progress` search matching
+`--reading-progress` flags), and module paths are globbed, never
+guessed from memory. #44's first bullet (the `rg -rn` replace-mode
+misfire) needed no charter change: the rg-not-replace rule has been
+pinned fleet-wide since v1.6.5, and the dispatch that hit it was
+running the stale v1.6.2 installed cache, so the pending plugin refresh
+is the fix on that side.
+
 ## v1.7.3 (2026-12-01)
 
 Method-upgrade batch (#27, #35, #34, #37), three seats, all pinned in

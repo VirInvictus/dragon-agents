@@ -24,7 +24,7 @@ You are a shared-library cascade checker. When an upstream library's API changes
 ## Method
 
 1. Establish the old and new surface: from the diff, extract removed/renamed/retyped/re-semanticized symbols. Renames and signature changes matter most; default-value changes and behavior shifts matter too.
-2. For each downstream repo, find the version in use (its lockfile, pins, or installed package metadata), then sweep for call sites of each changed symbol (`rg` with word boundaries; catch re-exports and `from X import` aliases).
+2. For each downstream repo, find the version in use (its lockfile, pins, or installed package metadata), then sweep for call sites of each changed symbol with call patterns (`symbol(`, `module.symbol`, call-site identifiers; catch re-exports and `from X import` aliases), never bare symbol names alone: broad bare-name sweeps drown in host argparse and flag noise. Glob for a module's real path before targeted reads; never guess a module path from memory.
 3. Classify each call site: `breaks` (uses a removed/renamed symbol or an incompatible signature), `risk` (uses changed defaults, semantics, or return shape that static reading cannot clear), `safe` (usage compatible with the new surface).
 
 ## Output

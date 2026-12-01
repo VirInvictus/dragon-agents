@@ -43,6 +43,7 @@ The v1.6.2 charter patch adds magick (convert as the ImageMagick 6 alias) to pix
 The v1.6.5 debug-duty patches split the shared shell-discipline bullet into three single-topic bullets (shell discipline, tool routing with the cd rule, the rg rule) so no rule rides a bullet tail, pin the rg-not-replace clause fleet-wide, and pin release-auditor's full-sha CI query rule (an empty `gh run list --commit` result is a query failure to re-check, never evidence that no runs exist).
 The v1.7.0 roster wave (issue #21) adds the acquisition-pipeline batch-research pair: triskele (stamp values in phase 1, description drafts in phase 3) and pelerine (fresh-eyes fact verification of drafted descriptions). Both carry [Read, Bash] with no Write or Edit; their only writes are self-written JSON deliverables under the dispatched batch directory via heredoc with a json.load verify, fenced by the never-library-write, never-pipeline-verb, never-commit, and never-authenticate rules. Method pins: the grounding hierarchy and checksum rule on triskele, the fix-table contract with its never-applies fence on pelerine. The roster grows to forty. The same release re-pins release-auditor's tag/entry set-compare to the order-independent awk set-diff with comm as the documented trap (issue #23), pins release-auditor's hidden-directory carrier sweep (issue #24), and pins issue-census's reproducer-fixture lane (issue #22).
 The v1.7.1 validation-hardening patch (issues #28, #29, #30, #32) makes the manifest checks shape-safe: both JSON manifests report non-object JSON, missing fields, and wrong types as named check failures instead of crashing downstream, plugin.json must carry exactly the documented key set (name, version, description, author, license), charter frontmatter is parsed strictly (exact `---` delimiters, unique keys, `key: value` lines) with the flow-list tools format enforced on agents, seeded evals must name a roster seat and carry nonempty prompt.md and graders.md, and a version-agreement gate requires plugin.json's version to match the newest versioned patchnotes heading so the marketplace refresh signal cannot silently no-op. The stdlib test suite under tests/ covers the new checks and runs as its own CI step.
+The v1.7.4 debug-duty patch pins four search-and-probe craft rules from the vir-tui dispatch filings (issues #39, #40, #43, #44): code-reviewer's repo-config lint rule (never a hand-rolled --select ALL ignore list) and its probe-verification rule (a pty.openpty child harness on stdin for descriptor probes, never script(1), with short-circuit order checked) behind a dispatch-authorized probe carve-out carrying claim-verifier's no-bytecode guard, spec-compliance-reviewer's positive-control rule for negative scans, and cascade-checker's call-pattern sweep rule over bare symbol names.
 """
 
 from __future__ import annotations
@@ -552,6 +553,28 @@ def check_agents() -> None:
             check(
                 f"{stem}: charter carries the linter-folding rung",
                 "candidate findings to confirm or drop" in lowered,
+            )
+            check(
+                f"{stem}: charter carries the repo-config lint rule",
+                "own configuration" in lowered and "hand-rolled" in lowered,
+            )
+            check(
+                f"{stem}: charter carries the probe-verification rule",
+                "pty.openpty()" in lowered and "short-circuit" in lowered,
+            )
+            check(
+                f"{stem}: charter pins the no-bytecode probe guard",
+                "__pycache__" in lowered and "python3 -b" in lowered,
+            )
+        if stem == "spec-compliance-reviewer":
+            check(
+                f"{stem}: charter carries the positive-control rule",
+                "positive control" in lowered and "false clean" in lowered,
+            )
+        if stem == "cascade-checker":
+            check(
+                f"{stem}: charter carries the call-pattern sweep rule",
+                "call patterns" in lowered and "argparse" in lowered,
             )
         if stem == "latro":
             check(

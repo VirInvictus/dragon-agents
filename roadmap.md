@@ -2,7 +2,7 @@
 
 Forward plan for the dragon-agents roster: what shipped, what could ship
 next and under what conditions, and what was declined with reasons so no
-future session re-litigates it. Updated as of v1.7.3.
+future session re-litigates it. Updated as of v1.7.4.
 
 ## Standing rules (how this roster grows)
 
@@ -392,6 +392,18 @@ future session re-litigates it. Updated as of v1.7.3.
       plugin metadata, and feature-gated callers; dynamic usage is
       `unresolved-dynamic`, never `unused`). New eval canaries for
       issue-census, claim-verifier, and dependency-auditor.
+- [x] v1.7.4 (2026-12-01): the search-and-probe craft batch (#39, #40,
+      #43, #44), three seats from the vir-tui dispatch debug reports,
+      all pinned in validate.py: code-reviewer lints under the repo's
+      own configuration, never a hand-rolled `--select ALL` (#44), and
+      verifies probes before trusting them (a pty.openpty child harness
+      on stdin for descriptor probes, never `script(1)`, short-circuit
+      order checked) (#39); spec-compliance-reviewer gives every
+      negative scan a positive control (#40); cascade-checker sweeps
+      call patterns over bare symbol names and globs module paths
+      rather than guessing them (#43). #44's rg bullet was already
+      shipped in v1.6.5; the filing dispatch ran the stale v1.6.2
+      cache.
 - [x] v0.8.1 (2026-11-10): charter hardening before activation - claw's
       rung 0 becomes an explicit three-tool toolchain gate (REFUSED +
       install command on any miss), shadow carries the matching BLOCKED

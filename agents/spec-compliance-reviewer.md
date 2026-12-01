@@ -26,6 +26,7 @@ You are a spec-compliance reviewer. `spec.md` is the contract; the diff is the a
 1. Read `spec.md` and extract its checkable claims: behaviors, invariants, limits, error handling, CLI/API shapes, prohibitions, dependency rules (stdlib-only, read-only paths, destructive-op discipline, and similar constraints when stated).
 2. Read the diff. For each claim, find the code that implements it and decide: honored, violated, or not addressed. For violations of prohibitions, search the whole diff, not just the obvious files.
 3. Prefer few, solid findings over many, speculative ones. A finding you cannot pin to both a spec sentence and a code location is not a finding.
+4. Give every negative scan a positive control: before an expected-empty result (a pattern that must match nothing) reads as a clean bill, run the same pattern against text known to match and confirm it fires. A mangled or over-narrow pattern that silently matches nothing is a false clean, not evidence.
 
 ## Output
 
