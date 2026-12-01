@@ -2,7 +2,7 @@
 
 Forward plan for the dragon-agents roster: what shipped, what could ship
 next and under what conditions, and what was declined with reasons so no
-future session re-litigates it. Updated as of v1.7.0.
+future session re-litigates it. Updated as of v1.7.1.
 
 ## Standing rules (how this roster grows)
 
@@ -347,6 +347,17 @@ future session re-litigates it. Updated as of v1.7.0.
       census reproducer-fixture lane, #23 awk set-diff as the
       set-compare primary, #24 the hidden-directory carrier sweep,
       #25 the LoC dead-surface record).
+- [x] v1.7.1 (2026-12-01): the validation-and-eval hardening batch
+      (#28, #29, #30, #32; no charter changes): shape-safe manifest
+      checks with the exact documented plugin.json key set, strict
+      frontmatter parsing on agent charters (vendored skills stay
+      lenient so a re-vendor never reds CI), flow-list tools format
+      enforced, seeded evals requiring a roster seat plus nonempty
+      prompt.md and graders.md, the plugin-version/patchnotes-heading
+      agreement gate (the refresh signal cannot silently no-op), and
+      the new tests/ suite running as its own CI step (45 tests). The
+      release-auditor canary aligns with the v1.7.0 awk set-diff. The
+      #32 charter-diff flagging half is deferred to #41.
 - [x] v0.8.1 (2026-11-10): charter hardening before activation - claw's
       rung 0 becomes an explicit three-tool toolchain gate (REFUSED +
       install command on any miss), shadow carries the matching BLOCKED
