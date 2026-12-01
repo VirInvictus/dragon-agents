@@ -39,6 +39,7 @@ The same release adds repo-marketer, a web-research reader in the assay tool cla
 The v1.6.1 debug-duty patches pin: the snapshot-staleness rule on release-auditor and doc-drift-auditor (platform-injected AGENTS.md is a session-start snapshot; disk is the truth), release-executor's publish-workflow release-race branch and the tag-message class check that retires the size ratchet, latro's single-page-spec truncation fallback (respec source extraction), and assay's web-recovery discipline.
 The v1.6.2 charter patch adds magick (convert as the ImageMagick 6 alias) to pixel-judge's Bash allowlist for the pixel-statistics rung, and pins the /tmp confinement of its outputs.
 The v1.6.5 debug-duty patches split the shared shell-discipline bullet into three single-topic bullets (shell discipline, tool routing with the cd rule, the rg rule) so no rule rides a bullet tail, pin the rg-not-replace clause fleet-wide, and pin release-auditor's full-sha CI query rule (an empty `gh run list --commit` result is a query failure to re-check, never evidence that no runs exist).
+The v1.7.0 roster wave (issue #21) adds the acquisition-pipeline batch-research pair: triskele (stamp values in phase 1, description drafts in phase 3) and pelerine (fresh-eyes fact verification of drafted descriptions). Both carry [Read, Bash] with no Write or Edit; their only writes are self-written JSON deliverables under the dispatched batch directory via heredoc with a json.load verify, fenced by the never-library-write, never-pipeline-verb, never-commit, and never-authenticate rules. Method pins: the grounding hierarchy and checksum rule on triskele, the fix-table contract with its never-applies fence on pelerine. The roster grows to forty. The same release re-pins release-auditor's tag/entry set-compare to the order-independent awk set-diff with comm as the documented trap (issue #23), pins release-auditor's hidden-directory carrier sweep (issue #24), and pins issue-census's reproducer-fixture lane (issue #22).
 """
 
 from __future__ import annotations
@@ -67,6 +68,7 @@ WEB_RESEARCH_AGENTS = {"repo-marketer"}
 GH_META_AGENTS = {"imprint"}
 RELEASE_EXEC_AGENTS = {"release-executor"}
 VISUAL_JUDGE_AGENTS = {"pixel-judge"}
+BATCH_RESEARCH_AGENTS = {"pelerine", "triskele"}
 SKILLS_DIR = ROOT / "skills"
 EXPECTED_SKILLS = {
     "defuddle",
@@ -101,6 +103,7 @@ EXPECTED_AGENTS = {
     "ledger-analyst",
     "librarian",
     "music-archivist",
+    "pelerine",
     "pixel-judge",
     "release-auditor",
     "release-executor",
@@ -114,6 +117,7 @@ EXPECTED_AGENTS = {
     "subscription-watchdog",
     "syshealth-auditor",
     "test-gap-analyst",
+    "triskele",
     "upstream-triage",
     "vault-archivist",
     "workspace-sentinel",
@@ -196,7 +200,7 @@ def check_agents() -> None:
     files = sorted(AGENTS_DIR.glob("*.md"))
     found = {f.stem for f in files}
     check(
-        "roster is exactly the expected thirty-eight agents",
+        "roster is exactly the expected forty agents",
         found == EXPECTED_AGENTS,
         f"found {sorted(found)}",
     )
@@ -244,6 +248,7 @@ def check_agents() -> None:
             "## Debug reporting" in text,
         )
         lowered = text.lower()
+        norm = " ".join(lowered.split())
         check(
             f"{stem}: charter carries the zsh shell-discipline rule",
             "=word" in lowered,
@@ -354,6 +359,34 @@ def check_agents() -> None:
                 f"{stem}: magick output confined to /tmp",
                 "magick" in lowered and "under `/tmp`" in text,
             )
+        elif stem in BATCH_RESEARCH_AGENTS:
+            check(f"{stem}: charter declares read-only", "Read-only" in text)
+            check(
+                f"{stem}: charter carries the self-writing deliverable contract",
+                "heredoc" in lowered and "json.load" in lowered,
+            )
+            check(
+                f"{stem}: charter confines writes to the batch directory",
+                "under the dispatched batch directory" in norm
+                and "never a write outside the batch directory" in norm,
+            )
+            check(
+                f"{stem}: charter forbids library writes",
+                "never a library write" in lowered,
+            )
+            check(
+                f"{stem}: charter forbids pipeline verbs",
+                "never a pipeline verb" in lowered,
+            )
+            check(f"{stem}: charter forbids committing", "never commit" in lowered)
+            check(
+                f"{stem}: charter forbids Write and Edit tools",
+                "never use write or edit" in lowered,
+            )
+            check(
+                f"{stem}: charter forbids authenticating",
+                "never authenticate" in lowered,
+            )
         else:
             check(f"{stem}: charter declares read-only", "Read-only" in text)
         if stem == "ci-triage":
@@ -363,8 +396,8 @@ def check_agents() -> None:
             )
         if stem == "release-auditor":
             check(
-                f"{stem}: charter carries the identical-sort set-compare rule",
-                "identical sort" in lowered,
+                f"{stem}: charter carries the order-independent set-compare rule",
+                "awk set-diff" in lowered and "known trap" in lowered,
             )
             check(
                 f"{stem}: charter carries the claims-without-commits truth check",
@@ -379,6 +412,10 @@ def check_agents() -> None:
                 "full 40-character" in lowered
                 and "git rev-parse" in lowered
                 and "never evidence that no runs exist" in lowered,
+            )
+            check(
+                f"{stem}: charter carries the hidden-directory carrier sweep",
+                "--hidden" in lowered,
             )
         if stem == "claim-verifier":
             check(
@@ -443,6 +480,10 @@ def check_agents() -> None:
                 "never comments on, closes, edits, creates, or relabels an issue"
                 in lowered,
             )
+            check(
+                f"{stem}: charter carries the reproducer-fixture lane",
+                "reproducer strength" in lowered and "fixture" in lowered,
+            )
         if stem == "fleet-sync-auditor":
             check(
                 f"{stem}: charter declares propose-only",
@@ -488,6 +529,38 @@ def check_agents() -> None:
             check(
                 f"{stem}: charter carries the web-recovery discipline",
                 "recovery discipline" in lowered,
+            )
+        if stem == "triskele":
+            check(
+                f"{stem}: charter pins the grounding hierarchy",
+                "the file's own pages" in lowered and "junk" in lowered,
+            )
+            check(
+                f"{stem}: charter pins the checksum rule",
+                "check digit" in lowered and "978/979" in lowered,
+            )
+            check(
+                f"{stem}: charter pins the cut-list contract",
+                "cut" in lowered and "keyed by exact filename" in lowered,
+            )
+            check(
+                f"{stem}: charter pins the fresh-eyes split",
+                "fresh eyes" in lowered and "pelerine" in lowered,
+            )
+        if stem == "pelerine":
+            check(
+                f"{stem}: charter pins the fix-table contract",
+                "fix table" in lowered
+                and "phrase" in lowered
+                and "sentence" in lowered,
+            )
+            check(
+                f"{stem}: charter pins the never-applies fence",
+                "never applies a fix" in lowered,
+            )
+            check(
+                f"{stem}: charter pins the fresh-eyes basis",
+                "fresh eyes" in lowered and "triskele" in lowered,
             )
 
 

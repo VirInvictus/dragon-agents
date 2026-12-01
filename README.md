@@ -4,14 +4,14 @@
 [![Release](https://img.shields.io/github/v/tag/VirInvictus/dragon-agents)](https://github.com/VirInvictus/dragon-agents/releases)
 [![ci](https://github.com/VirInvictus/dragon-agents/actions/workflows/ci.yml/badge.svg)](https://github.com/VirInvictus/dragon-agents/actions/workflows/ci.yml)
 
-A local ZCode plugin of research subagents: **thirty-eight agents** (twenty-seven read-only, ten chartered write seats, one multimodal judge) and **eight skills**, installed through a directory marketplace. Read-only agents gather and report; the main thread decides and edits. Write seats exist only under chartered fences: propose-first, enumerated apply, read-back verification, never a commit. No agent spawns subagents. Every dispatch ends with a debug report of the friction it hit, filed by the dispatcher as issues so the roster keeps a dated improvement record.
+A local ZCode plugin of research subagents: **forty agents** (twenty-seven read-only, twelve chartered write seats, one multimodal judge) and **eight skills**, installed through a directory marketplace. Read-only agents gather and report; the main thread decides and edits. Write seats exist only under chartered fences: propose-first, enumerated apply, read-back verification, never a commit. No agent spawns subagents. Every dispatch ends with a debug report of the friction it hit, filed by the dispatcher as issues so the roster keeps a dated improvement record.
 
 **Fleet at a glance**
 
 | | |
 |---|---|
 | Read-only seats | 27 |
-| Chartered write seats | 10 |
+| Chartered write seats | 12 |
 | Multimodal judge | 1 (pixel-judge) |
 | Skills | 8 (7 vendored official Obsidian skills + herald) |
 | Design doc | [docs/guide/](docs/guide/README.md): model routing, platform settings, fleet operations |
@@ -70,6 +70,8 @@ A local ZCode plugin of research subagents: **thirty-eight agents** (twenty-seve
 | `security-auditor` | Defensive review of owned repos: gitleaks redacted, risky patterns, advisory checks. |
 | `claw` ✍ | Calibre import phases 1 and 2 through the pipeline's own structural gates; the seal stays with the main thread. |
 | `shadow` | Read-only phase gate over an import: verdicts versus manifest before sign or commit. |
+| `triskele` ✍ | Stamp-value research (phase 1) and description drafting (phase 3) for import waves: self-written JSON deliverables under the batch directory, grounded in the files' own pages. |
+| `pelerine` ✍ | Fresh-eyes fact-check of drafted descriptions before the phase-3 transaction: OK/FIX/UNVERIFIABLE fix tables keyed by id; never applies a fix. |
 
 ### Judges and gates
 
@@ -81,7 +83,7 @@ A local ZCode plugin of research subagents: **thirty-eight agents** (twenty-seve
 | `assay` ✍ | Five-metric repo report card; goals append to roadmap.md with zero deletions. Idea mode is read-only. |
 | `imprint` ✍ | GitHub metadata tender: description and topics via two gh verbs, read back; never tags, releases, or issues. |
 
-✍ = chartered write seat (10 total; every write fenced, read back, and reported; never a commit).
+✍ = chartered write seat (12 total; every write fenced, read back, and reported; never a commit).
 
 ## Skills
 
@@ -138,12 +140,12 @@ checks both manifests, every charter's frontmatter and tool class, and
 the pinned fence lines each charter must carry (read-only lines,
 never-commit fences, the shell and language discipline rules, per-seat
 method pins such as the census's never-post fence), the exact roster
-of thirty-eight, the eight-skill set, and the evals convention. Run it
+of forty, the eight-skill set, and the evals convention. Run it
 before committing; CI runs the same script on every push.
 
 `evals/<seat>/` holds per-seat dispatch prompts and output-shape
-graders; the convention is documented and seeded incrementally (the
-directory does not exist yet; its absence passes validation).
+graders; the convention is documented and seeded incrementally (five
+seats seeded so far; an empty or absent directory passes validation).
 
 `AGENTS.md` documents the plugin's rules, the marketplace mechanics,
 and the runtime gotchas; read it before changing how the plugin is

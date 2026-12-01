@@ -2,6 +2,69 @@
 
 Release notes for dragon-agents, newest at top.
 
+## v1.7.0 (2026-11-30)
+
+The batch-research wave (roster 40: twenty-seven read-only, twelve
+chartered write seats, one multimodal judge), drafted by
+charter-architect from issue #21, the 2026-11-24/25 264-book wave's
+gap finding: the pipeline's heaviest recurring research ran through 24
+unchartered general-purpose dispatches (~40M tokens), every one
+re-explaining the same standing rules. Two seats absorb the fleet
+halves around claw and shadow, and both run under the
+self-writing-deliverable contract the waves had already proven: the
+agent writes its JSON deliverable into the dispatched batch directory
+via heredoc with a json.load verify and returns a summary only.
+
+triskele (sepia) is the batch research seat in two modes. Stamps mode
+(phase 1) returns the stamp-map dict keyed by exact filename: verified
+title/authors/publisher/ISBN/pubdate per file from the
+extract_stamp_evidence bundle and the files' own pages, checksummed
+ISBNs (checked code only, product ids rejected), translators and
+editors in a cut list, unconfirmable values left off, notes carrying
+the evidence basis. Drafts mode (phase 3) returns house-voice
+description drafts plus tag and series calls keyed by id, grounded in
+the files' own openings, with the twist-withholding line and the
+per-collection ToC check. pelerine (vermilion) is the fresh-eyes
+fact-check seat the phase-3 skill's mandatory 5.4b step was already
+dispatching: wrong facts, invented details, wrong editions,
+attribution, twist spoilers, reception leaks, sibling-draft
+cross-contamination, and names spelled two ways settled by occurrence
+count, returning the OK/FIX/UNVERIFIABLE fix-table contract and never
+applying a fix.
+
+Both carry [Read, Bash] with no Write or Edit: writes confined to the
+deliverable files under the dispatched batch directory, prior
+deliverables moved to /tmp rather than overwritten, scratch under
+/tmp, never a library write, never a pipeline verb, never a commit,
+keyless catalogue GETs only (OpenLibrary verified live; LoC SRU timed
+out from this network on 2026-11-30 and is chartered best-effort).
+Fresh eyes is structural: triskele drafts, pelerine verifies, and
+each charter refuses the other's job. The 2026-11-11 docs-prose
+decline's revisit condition fired for the library-batch lane and is
+recorded as a scoped supersession in the roadmap; the 2026-11-10
+phase-3 write decline is untouched (the transaction stays main-thread
+with shadow gating it). validate.py pins the batch-deliverable fences
+and each seat's method pins; evals/ seeds both canaries.
+
+The same release carries four small debug-duty fixes. issue #22 gives
+the issue-census a standing reproducer-fixture lane: when an issue
+names a fixture path that must exist for the bug to reproduce, the
+census checks existence in the local repo and reports reproducer
+strength on the finding row (fixture present strengthens the claim,
+fixture missing is its own finding, no fixture named when none is);
+existence only, never opening or running the fixture; validate.py
+pins the lane. issue #23 makes the order-independent awk set-diff the
+primary method of release-auditor's tag/entry cross-check, with
+`comm` demoted to a documented trap after three misuse attempts
+across two bindery-cli audits reached for it despite the existing
+caveat. issue #24 adds the hidden-directory sweep to
+release-auditor's carrier step (`rg --hidden`): a bare sweep silently
+skipped `.zcode-plugin/`, this repo's own primary carrier, during the
+v1.6.5 pre-release audit, and only a direct read caught the miss;
+validate.py pins both. The LoC SRU gateway (`lx2.loc.gov:210`, curl
+exit 28 at 15s on 2026-11-30, issue #25) joins roadmap's
+dead-surfaces record as best-effort with OpenLibrary verified live.
+
 ## v1.6.5 (2026-11-30)
 
 Three charter patches from the standing debug-report duty, batched under

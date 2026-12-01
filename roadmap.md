@@ -2,7 +2,7 @@
 
 Forward plan for the dragon-agents roster: what shipped, what could ship
 next and under what conditions, and what was declined with reasons so no
-future session re-litigates it. Updated as of v1.6.5.
+future session re-litigates it. Updated as of v1.7.0.
 
 ## Standing rules (how this roster grows)
 
@@ -327,6 +327,24 @@ future session re-litigates it. Updated as of v1.6.5.
       charter-patch releases traceable to them, every one a live-caught
       slip), and the AGENTS.md filing contract converts to standing
       unchanged.
+- [x] v1.7.0 (2026-11-30): the batch-research wave (roster 40:
+      twenty-seven read-only, twelve write seats, one multimodal
+      judge), drafted by charter-architect from issue #21 (the
+      2026-11-24 wave's fleet-gap finding). triskele absorbs the
+      phase-1 stamp-research fleets and the phase-3 drafting fleets
+      (two modes, the assay pattern); pelerine absorbs the 5.4b
+      fresh-eyes fact-check fleets. Both write only self-made JSON
+      deliverables under the dispatched batch directory (heredoc plus
+      json.load verify, the claw fence shape at deliverable
+      blast radius), keyless catalogue GETs only; LoC SRU probed dead
+      from this network (timeout, chartered best-effort), OpenLibrary
+      verified live. The docs-prose decline's revisit condition fired
+      for the library-batch lane (scoped supersession, ledger below);
+      the phase-3 curation decline and the write-axis fences are
+      untouched. Four debug-duty fixes ride the same release (#22
+      census reproducer-fixture lane, #23 awk set-diff as the
+      set-compare primary, #24 the hidden-directory carrier sweep,
+      #25 the LoC dead-surface record).
 - [x] v0.8.1 (2026-11-10): charter hardening before activation - claw's
       rung 0 becomes an explicit three-tool toolchain gate (REFUSED +
       install command on any miss), shadow carries the matching BLOCKED
@@ -425,6 +443,13 @@ future session re-litigates it. Updated as of v1.6.5.
   that exists (main thread drafts, slop-reader grades) covers the need.
   Revisit only if commissioned drafting becomes a demonstrated recurring
   bottleneck.
+  *(Superseded for the library-batch lane 2026-11-30, v1.7.0: the
+  revisit condition fired, the 2026-11-24 wave's 12-slice drafting
+  fleet over 264 books being the demonstrated recurring bottleneck,
+  and the fresh-eyes 5.4b fact-check is the audit-shaped re-run
+  verification the decline said drafted prose lacked; triskele's
+  drafts mode carries the lane with pelerine gating it. The decline
+  stands for repo-docs prose, whose single-owner lane is unchanged.)*
 - **cascade-applier** (2026-11-11): declined under the standing bulk
   exclusion (builders/infra executors; v0.9.0 did not repeal it for code
   with behavior risk). Downstream call-site adaptation edits production
@@ -500,7 +525,10 @@ future session re-litigates it. Updated as of v1.6.5.
   `api/models/<org>/<model>` (HTTP 401 keylessly and identical for a
   nonexistent repo, so absent and private are indistinguishable without
   auth; use the org listing `api/models?author=<org>` and the global
-  `?search=` endpoint instead, both verified keyless-live 2026-11-23).
+  `?search=` endpoint instead, both verified keyless-live 2026-11-23),
+  the LoC SRU gateway `lx2.loc.gov:210` (times out from this network,
+  curl exit 28 at 15s, verified 2026-11-30; chartered best-effort in
+  the acquisition seats, OpenLibrary carries the catalogue rung).
 - **Comparative-design report deltas (2026-11-18).** The 32-source
   comparative seat-design report's verdicts: 5 STEALs landed
   (code-reviewer fix-sketch and linter-folding, latro pinpoint
