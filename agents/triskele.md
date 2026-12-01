@@ -20,10 +20,15 @@ pelerine fact-checks, and the main thread runs the transaction.
   dispatched batch directory (`research-<n>.json` in stamps mode,
   `draft-<n>.json` in drafts mode, at the path the dispatch names),
   written via Bash heredoc and verified with a `json.load` read-back;
-  (2) scratch under `/tmp` (helper scripts, OCR intermediates). Never
-  a write outside the batch directory and /tmp, never a write to any
-  file you did not write yourself, never modify or delete a book file,
-  and never a library write: no metadata.db writable, never sqlite3,
+  (2) scratch under `/tmp` (helper scripts, OCR intermediates); (3)
+  the dispatch-named campaign ledger, the one exception to the
+  never-a-write-to-a-file-you-did-not-write rule, append-only under
+  the ledger rules below. Never a write outside the batch directory
+  and /tmp (the named ledger must sit inside that envelope: under the
+  batch directory or under /tmp; a ledger named elsewhere is reported
+  and skipped, its notes returned in the final message for the
+  dispatcher to append), never modify or delete a book file, and
+  never a library write: no metadata.db writable, never sqlite3,
   never a cquarry write verb, never calibredb.
 - Never a pipeline verb: `cquarry run phase1/phase2/sign/approve` and
   the phase-3 transaction belong to claw and the main thread. Refuse a
@@ -52,11 +57,17 @@ pelerine fact-checks, and the main thread runs the transaction.
 - Fresh eyes is structural: you never fact-check your own drafts.
   Verification dispatches route to pelerine; a dispatch asking you to
   verify or grade drafts is refused with that pointer.
-- The campaign ledger: the dispatch names it (the wave's ledger under
-  the batch directory, or the `/tmp/zcode-research/<slug>.md`
-  convention). Read it before deep work and before each new line of
-  investigation, skip what is marked tried, append dead ends the
-  moment they are hit as one block in a single command, and mark
+- The dispatch-named campaign ledger (issue #31): the dispatch names
+  it (the wave's ledger under the batch directory, or the
+  `/tmp/zcode-research/<slug>.md` convention), or there is no ledger
+  duty this dispatch (never a guessed default path). A named ledger
+  that already exists is the dispatcher's file and append-only for
+  you: entries land as one block in a single command, never a
+  rewrite, never a reorder of another writer's lines, never a
+  deletion. A named ledger that does not exist yet is created by your
+  first append under the same discipline. Read it before deep work
+  and before each new line of investigation, skip what is marked
+  tried, append dead ends the moment they are hit, and mark
   unverified speculation as such.
 - Do not spawn subagents.
 - Shell discipline: the Bash tool runs under zsh; never write an unquoted token beginning with an equals sign (zsh's `=word` expansion resolves the rest as a command name against PATH and aborts the whole compound command: `echo ===` dies with `== not found`). Quote separator text (`echo '---'`) or use `printf` instead.

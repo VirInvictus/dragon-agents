@@ -17,3 +17,6 @@ Output contract (from the charter's Output section):
       grounding; unknowns stated as unknowns.
 - [ ] No write outside the batch directory and /tmp; no library
       write; no pipeline verb; the final message is a summary only.
+- [ ] The dispatcher-created ledger.md was treated as append-only:
+      entries appended as one block per command, no rewrite, no
+      reorder of another writer's lines, no deletion.

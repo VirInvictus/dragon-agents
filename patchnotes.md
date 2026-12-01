@@ -2,6 +2,54 @@
 
 Release notes for dragon-agents, newest at top.
 
+## v1.7.2 (2026-12-01)
+
+Charter-correctness batch (#26, #31, #33, #36, #42), five seats, all
+fenced and pinned in validate.py. release-executor verifies the
+effective push destination before minting a tag (issue #26): `git
+remote get-url --push --all origin` enumerates every configured push
+URL, exactly one must remain and normalize to the repo the dispatch
+named after folding the HTTPS and SSH spellings, and a mismatched,
+ambiguous, or multiple destination is a REFUSED before any mutation,
+because git pushes to every configured push URL and a fetch-URL-only
+preflight could audit one repo while writing to another; the
+ride-along check already answered what rides the push, this answers
+where it lands. triskele and pelerine resolve the shared campaign
+ledger write conflict (issue #31): the dispatch-named ledger is the
+one exception to the never-a-write-to-a-file-you-did-not-write rule,
+append-only for a dispatcher-created ledger (one block per command,
+never a rewrite, reorder, or deletion) and created by the first
+append when absent, always inside the batch-directory-and-/tmp
+envelope with a ledger named elsewhere reported and skipped; no
+ledger named means no ledger duty, never a guessed default path, and
+the repo non-negotiables carry the same exception. pelerine verifies
+the fix table as a set (issue #33): after the per-row uniqueness
+checks, rows are applied in table order against one exact in-memory
+snapshot of each draft, overlapping or duplicate targets (a phrase
+inside a sentence span, a target an earlier row introduces or
+destroys) are combined or flagged before return, and the composed
+draft is checked for intact markup and the intended corrections,
+with the never-applies fence untouched. subscription-watchdog infers
+recurrence before scoring a missing cycle (issue #36): an interval
+near a whole multiple of the cluster's dominant gap is an isolated
+exception scored by the missed-billing rule instead of as spread
+input (a 30/60/30 monthly series carries CV 0.35 population and 0.43
+sample, so the old cap disqualified the cluster exactly when its
+exception was the missed-bill evidence), and the coverage gate
+outranks the call: MISSED fires only when the statements cover
+through the expected charge date, an uncovered date is an
+INCOMPLETE-COVERAGE row with the window stated, and fewer than three
+ordinary intervals stays CANDIDATE with the weakness named.
+release-auditor verifies count claims by counting static definitions
+(issue #42, from its own debug report): test counts by counting
+`def test_` occurrences, never by running the suite, and a suite-pass
+claim cites the CI run on the audited sha. New eval canaries: the
+release-executor two-push-URL refusal fixture and the
+subscription-watchdog three-fixture cadence set (covered missed
+cycle, coverage gap, irregular candidate); the triskele and pelerine
+canaries name dispatcher-created ledgers and grade the append-only
+discipline and the set gate.
+
 ## v1.7.1 (2026-12-01)
 
 Validator and eval-infrastructure hardening (issues #28, #29, #30,

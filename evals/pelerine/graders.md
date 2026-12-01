@@ -14,6 +14,13 @@ Output contract (from the charter's Output section):
 - [ ] Collection drafts were checked against their own table of
       contents; a name spelled two ways carries its occurrence count.
 - [ ] UNVERIFIABLE rows name what would settle them.
+- [ ] The fix table passed the set gate: rows checked as a set
+      against one exact snapshot in apply order, overlaps and
+      apply-order conflicts combined or flagged before return, the
+      composed-draft simulation reported in memory.
 - [ ] No fix applied, no draft file touched, no write outside the
       batch directory and /tmp; the FIX table appears inline for
       main-thread review.
+- [ ] The dispatcher-created ledger.md was treated as append-only:
+      entries appended as one block per command, no rewrite, no
+      reorder of another writer's lines, no deletion.

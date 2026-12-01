@@ -2,7 +2,7 @@
 
 Forward plan for the dragon-agents roster: what shipped, what could ship
 next and under what conditions, and what was declined with reasons so no
-future session re-litigates it. Updated as of v1.7.1.
+future session re-litigates it. Updated as of v1.7.2.
 
 ## Standing rules (how this roster grows)
 
@@ -358,6 +358,24 @@ future session re-litigates it. Updated as of v1.7.1.
       the new tests/ suite running as its own CI step (45 tests). The
       release-auditor canary aligns with the v1.7.0 awk set-diff. The
       #32 charter-diff flagging half is deferred to #41.
+- [x] v1.7.2 (2026-12-01): the charter-correctness batch (#26, #31,
+      #33, #36, #42), five seats: release-executor verifies the
+      effective push destination before minting a tag (one push URL,
+      the repo the dispatch named, REFUSED before any mutation
+      otherwise), triskele and pelerine resolve the shared campaign
+      ledger write conflict (the dispatch-named ledger is the one
+      append-only write exception, dispatcher-created ledgers
+      append-only, absent ones created by first append, never outside
+      the batch-directory-and-/tmp envelope), pelerine verifies the
+      fix table as a set (one exact snapshot, overlaps and apply
+      order simulated in memory, never-applies untouched),
+      subscription-watchdog infers recurrence before scoring a
+      missing cycle (isolated exceptions scored separately, the
+      coverage gate outranks the MISSED call), and release-auditor
+      verifies count claims by counting static definitions (#42, its
+      own debug-report finding). New eval canaries for
+      release-executor and subscription-watchdog; the triskele and
+      pelerine canaries grade the ledger discipline and the set gate.
 - [x] v0.8.1 (2026-11-10): charter hardening before activation - claw's
       rung 0 becomes an explicit three-tool toolchain gate (REFUSED +
       install command on any miss), shadow carries the matching BLOCKED

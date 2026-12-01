@@ -479,6 +479,10 @@ def check_agents() -> None:
                 f"{stem}: charter forbids authenticating",
                 "never authenticate" in lowered,
             )
+            check(
+                f"{stem}: charter carries the ledger append-exception rule",
+                "dispatch-named campaign ledger" in norm and "append-only" in lowered,
+            )
         else:
             check(f"{stem}: charter declares read-only", "Read-only" in text)
         if stem == "ci-triage":
@@ -612,6 +616,11 @@ def check_agents() -> None:
                 f"{stem}: charter carries the push ride-along enumeration",
                 "push.followtags" in lowered,
             )
+            check(
+                f"{stem}: charter verifies the effective push destination",
+                "git remote get-url --push" in lowered
+                and "push destination" in lowered,
+            )
         if stem == "latro":
             check(
                 f"{stem}: charter carries the single-page-spec truncation fallback",
@@ -647,12 +656,25 @@ def check_agents() -> None:
                 and "sentence" in lowered,
             )
             check(
+                f"{stem}: charter pins the set gate on the fix table",
+                "one exact snapshot" in lowered and "in memory" in lowered,
+            )
+            check(
                 f"{stem}: charter pins the never-applies fence",
                 "never applies a fix" in lowered,
             )
             check(
                 f"{stem}: charter pins the fresh-eyes basis",
                 "fresh eyes" in lowered and "triskele" in lowered,
+            )
+        if stem == "subscription-watchdog":
+            check(
+                f"{stem}: charter scores isolated exceptions separately",
+                "isolated exception" in lowered,
+            )
+            check(
+                f"{stem}: charter carries the coverage gate",
+                "coverage gate" in lowered and "incomplete-coverage" in lowered,
             )
 
 
