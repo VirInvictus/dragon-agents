@@ -2,6 +2,53 @@
 
 Release notes for dragon-agents, newest at top.
 
+## v1.7.3 (2026-12-01)
+
+Method-upgrade batch (#27, #35, #34, #37), three seats, all pinned in
+validate.py. issue-census paginates every inventory before reporting
+totals (issue #27): the label vocabulary fetches with an explicit
+ceiling (the CLI caps at 30 by default, which can silently omit valid
+labels from the closed vocabulary), the open set fetches with `--limit
+1000` and escalates to `gh api --paginate` when the ceiling is hit,
+projected to the same lean fields with pull requests excluded
+(`.pull_request == null`), the closed-since-tag release-batch input
+carries the same discipline, and a collection that cannot complete
+reports its known coverage with every dependent total and verdict
+marked incomplete; totals never silently rest on a capped list. The
+same seat verifies fix-already-landed candidates on the release line
+before any landed verdict (issue #35): a keyword hit is a candidate,
+never a verdict; the check looks for reverts and follow-up changes on
+the same paths, branch containment (a fix living only on a side or
+maintenance branch is not on the release line; containment alone is
+not proof past a revert), and the symptom at HEAD where it is cheap
+to read; the report carries shipped status and current-branch status
+with separate evidence, and the uncertainty posture (`unsure` with
+what would settle it) applies when the read-only evidence cannot
+settle a status. claim-verifier decomposes compound claims before
+verification (issue #34): a claim asserting several facts splits into
+independently checkable assertions, each matched to the evidence that
+would settle or refute it; the four verdicts and one line per
+submitted claim are preserved with the aggregation defined (a
+counterexample to a required assertion refutes the conjunction, an
+unresolved required assertion leaves the claim unverifiable, every
+assertion settled with evidence beyond the text stays `partial`, all
+assertions matching is `confirmed`), and compound-verdict reasons
+name the individual clauses so a refuted conjunction never buries
+which half held. dependency-auditor treats a zero-import declaration
+as an unused candidate, never a finding (issue #37): each candidate
+is traced through its declaration group, CI workflow invocations (a
+dev dependency can supply the tools CI runs), package scripts and
+entry points, plugin and runner metadata, and feature-gated callers;
+the report lists the usage surfaces checked per candidate, dynamic
+usage the evidence cannot settle is `unresolved-dynamic`, and only a
+candidate traced through every applicable surface with zero hits
+carries the `unused` kind. New eval canaries for the three seats: the
+issue-census fixture (>30 opens and labels with issues past the
+default page), the claim-verifier three-claim compound set (fully
+supported, supported-plus-unknown, supported-plus-refuted), and the
+dependency-auditor four-case fixture (CI-invoked dev dependency,
+configured plugin, feature-gated import, truly unused).
+
 ## v1.7.2 (2026-12-01)
 
 Charter-correctness batch (#26, #31, #33, #36, #42), five seats, all

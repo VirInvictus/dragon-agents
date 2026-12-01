@@ -2,7 +2,7 @@
 
 Forward plan for the dragon-agents roster: what shipped, what could ship
 next and under what conditions, and what was declined with reasons so no
-future session re-litigates it. Updated as of v1.7.2.
+future session re-litigates it. Updated as of v1.7.3.
 
 ## Standing rules (how this roster grows)
 
@@ -376,6 +376,22 @@ future session re-litigates it. Updated as of v1.7.2.
       own debug-report finding). New eval canaries for
       release-executor and subscription-watchdog; the triskele and
       pelerine canaries grade the ledger discipline and the set gate.
+- [x] v1.7.3 (2026-12-01): the method-upgrade batch (#27, #35, #34,
+      #37), three seats: issue-census paginates every inventory
+      (explicit ceilings, `gh api --paginate` escalation with pull
+      requests excluded, incomplete collections reporting known
+      coverage) and verifies fix-already-landed candidates on the
+      release line (reverts, branch containment, the symptom at HEAD,
+      shipped and current-branch statuses with separate evidence),
+      claim-verifier decomposes compound claims clause by clause with
+      the defined aggregation (a counterexample refutes the
+      conjunction, an unresolved required assertion leaves the claim
+      unverifiable, `partial` meaning preserved), and
+      dependency-auditor treats zero-import declarations as unused
+      candidates only (traced through CI, scripts and entry points,
+      plugin metadata, and feature-gated callers; dynamic usage is
+      `unresolved-dynamic`, never `unused`). New eval canaries for
+      issue-census, claim-verifier, and dependency-auditor.
 - [x] v0.8.1 (2026-11-10): charter hardening before activation - claw's
       rung 0 becomes an explicit three-tool toolchain gate (REFUSED +
       install command on any miss), shadow carries the matching BLOCKED

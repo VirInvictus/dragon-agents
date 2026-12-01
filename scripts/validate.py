@@ -526,6 +526,11 @@ def check_agents() -> None:
                 f"{stem}: charter pins the no-bytecode probe mode",
                 "pycache" in lowered and "python3 -b" in lowered,
             )
+            check(
+                f"{stem}: charter decomposes compound claims",
+                "compound claims" in lowered
+                and "unresolved required assertion" in lowered,
+            )
         if stem == "latro":
             check(
                 f"{stem}: charter fences every Bash mutation of the report",
@@ -579,6 +584,16 @@ def check_agents() -> None:
             check(
                 f"{stem}: charter carries the reproducer-fixture lane",
                 "reproducer strength" in lowered and "fixture" in lowered,
+            )
+            check(
+                f"{stem}: charter paginates the issue and label inventories",
+                "--limit 1000" in lowered and "known coverage" in lowered,
+            )
+            check(
+                f"{stem}: charter verifies fix-landed candidates on the release line",
+                "release line" in lowered
+                and "revert" in lowered
+                and "unsure" in lowered,
             )
         if stem == "fleet-sync-auditor":
             check(
@@ -675,6 +690,11 @@ def check_agents() -> None:
             check(
                 f"{stem}: charter carries the coverage gate",
                 "coverage gate" in lowered and "incomplete-coverage" in lowered,
+            )
+        if stem == "dependency-auditor":
+            check(
+                f"{stem}: charter treats zero-import declarations as candidates",
+                "unused candidate" in lowered and "unresolved-dynamic" in lowered,
             )
 
 
