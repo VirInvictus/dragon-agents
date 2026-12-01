@@ -2,6 +2,36 @@
 
 Release notes for dragon-agents, newest at top.
 
+## v1.7.5 (2026-12-01)
+
+CI charter-bump gate (#41), the second half of the #32 consider-clause
+parked at v1.7.1. The validator gains a `--charter-diff-base REF`
+mode: charter-content changes (`agents/*.md`) between REF and the
+working tree must carry a plugin.json version bump, and a charter diff
+with no bump is a named CI failure listing the files. Wording-only
+changes are acknowledged by listing the charter in
+`.charter-no-bump-ack` at the repo root (or `--charter-no-bump-ack
+PATH`), reported as visible ok-lines rather than silence. The no-bump
+lanes cannot trip it (docs/guide/ prose, evals/ seeding, roadmap and
+docs-only commits never touch agents/), and the v1.7.1
+version-agreement gate stays untouched. CI resolves the base from the
+pull_request base sha, falling back to `github.event.before` and then
+`HEAD~1` on push and dispatch, with the checkout at full depth so the
+base ref is always readable; an unreadable base or a malformed
+base-side plugin.json fails loudly instead of passing silently. A bump
+is a strictly greater semver, never just a difference: the
+cross-release-PR case (base main ahead of a stale PR branch) cannot
+pass the gate on its older version. Fourteen new fixture tests build a
+real git repo and cover the acceptance rows: named failure without a
+bump, green with a bump, docs-only and no-change green, ack by bare
+name and by full path with and without the override flag, partial ack
+still flagging the rest, loud invalid base, the stale-PR case, loud
+malformed and versionless base plugin.json, loud unreadable
+acknowledge file, and the ack path's visible ok-lines asserted against
+real output. The release-auditor pre-release pass on v1.7.4 also caught a
+stale eval-seat count in README ("five seats" against eleven seeded);
+fixed in the same commit.
+
 ## v1.7.4 (2026-12-01)
 
 Search-and-probe craft batch (#39, #40, #43, #44), three seats, all

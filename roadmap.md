@@ -2,7 +2,7 @@
 
 Forward plan for the dragon-agents roster: what shipped, what could ship
 next and under what conditions, and what was declined with reasons so no
-future session re-litigates it. Updated as of v1.7.4.
+future session re-litigates it. Updated as of v1.7.5.
 
 ## Standing rules (how this roster grows)
 
@@ -404,6 +404,17 @@ future session re-litigates it. Updated as of v1.7.4.
       rather than guessing them (#43). #44's rg bullet was already
       shipped in v1.6.5; the filing dispatch ran the stale v1.6.2
       cache.
+- [x] v1.7.5 (2026-12-01): the CI charter-bump gate (#41), the parked
+      second half of the #32 consider-clause: `--charter-diff-base
+      REF` requires a plugin.json version bump across agents/ content
+      changes, `.charter-no-bump-ack` acknowledges wording-only edits
+      (visible ok-lines, not silence), unreadable bases fail loudly,
+      and CI wires the gate to the PR base sha (event.before, then
+      HEAD~1) at full checkout depth; a bump is a strictly greater
+      semver (the stale-PR cross-release case cannot pass), and
+      fourteen fixture tests cover the acceptance rows including the
+      loud failure paths. The README eval-seat count drifted to eleven
+      in the same commit (release-auditor find).
 - [x] v0.8.1 (2026-11-10): charter hardening before activation - claw's
       rung 0 becomes an explicit three-tool toolchain gate (REFUSED +
       install command on any miss), shadow carries the matching BLOCKED

@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import io
 import json
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -387,6 +388,149 @@ class NewestVersionedHeadingTests(unittest.TestCase):
 
     def test_absent_file_returns_empty(self) -> None:
         self.assertEqual(validate.newest_versioned_heading(Path("/nonexistent")), "")
+
+
+class CharterDiffCase(ValidatorCase):
+    """Runs check_charter_diff against a real git fixture repo (issue #41).
+
+    The fixture commits a base tree (two charters, a 1.7.3 plugin.json,
+    patchnotes) and each test mutates the working tree on top of it.
+    """
+
+    def setUp(self) -> None:
+        super().setUp()
+        self._git("init", "-b", "main")
+        self._git("config", "user.email", "test@example.com")
+        self._git("config", "user.name", "Test")
+        self._git("config", "commit.gpgsign", "false")
+        write_json(
+            self.root / ".zcode-plugin" / "plugin.json",
+            {"name": "dragon-agents", "version": "1.7.3"},
+        )
+        write_text(self.root / "agents" / "alpha.md", "charter one\n")
+        write_text(self.root / "agents" / "beta.md", "charter two\n")
+        write_text(
+            self.root / "patchnotes.md", "# Patchnotes\n\n## v1.7.3 (2026-01-01)\n"
+        )
+        self._git("add", "-A")
+        self._git("commit", "-m", "base")
+
+    def _git(self, *args: str) -> str:
+        result = subprocess.run(
+            ["git", "-C", str(self.root), *args],
+            capture_output=True,
+            text=True,
+            check=True,
+        )
+        return result.stdout
+
+    def gate(self, base: str = "HEAD", ack: Path | None = None) -> list[str]:
+        return self.run_check(validate.check_charter_diff, self.root, base, ack)
+
+    def gate_output(
+        self, base: str = "HEAD", ack: Path | None = None
+    ) -> tuple[list[str], str]:
+        validate.failures.clear()
+        buffer = io.StringIO()
+        with redirect_stdout(buffer):
+            validate.check_charter_diff(self.root, base, ack)
+        return list(validate.failures), buffer.getvalue()
+
+    def test_charter_change_without_bump_fails_named(self) -> None:
+        write_text(self.root / "agents" / "alpha.md", "charter one changed\n")
+        failures = self.gate()
+        self.assertEqual(len(failures), 1)
+        self.assertIn("agents/alpha.md", failures[0])
+
+    def test_two_charter_changes_fail_together(self) -> None:
+        write_text(self.root / "agents" / "alpha.md", "one changed\n")
+        write_text(self.root / "agents" / "beta.md", "two changed\n")
+        failures = self.gate()
+        self.assertEqual(len(failures), 1)
+        self.assertIn("agents/alpha.md", failures[0])
+        self.assertIn("agents/beta.md", failures[0])
+
+    def test_charter_change_with_bump_passes(self) -> None:
+        write_text(self.root / "agents" / "alpha.md", "charter one changed\n")
+        write_json(
+            self.root / ".zcode-plugin" / "plugin.json",
+            {"name": "dragon-agents", "version": "1.7.4"},
+        )
+        self.assertEqual(self.gate(), [])
+
+    def test_docs_only_change_passes(self) -> None:
+        write_text(
+            self.root / "patchnotes.md", "# Patchnotes\n\n## v1.7.4 (2026-01-02)\n"
+        )
+        self.assertEqual(self.gate(), [])
+
+    def test_no_changes_passes(self) -> None:
+        self.assertEqual(self.gate(), [])
+
+    def test_ack_file_suppresses(self) -> None:
+        write_text(self.root / "agents" / "alpha.md", "wording-only tweak\n")
+        write_text(self.root / ".charter-no-bump-ack", "# wording polish\nalpha.md\n")
+        failures, output = self.gate_output()
+        self.assertEqual(failures, [])
+        self.assertIn("no-bump acknowledged for alpha.md", output)
+
+    def test_ack_by_full_path_suppresses(self) -> None:
+        write_text(self.root / "agents" / "beta.md", "wording-only tweak\n")
+        write_text(self.root / ".charter-no-bump-ack", "agents/beta.md\n")
+        self.assertEqual(self.gate(), [])
+
+    def test_ack_by_full_path_suppresses_with_override(self) -> None:
+        write_text(self.root / "agents" / "beta.md", "wording-only tweak\n")
+        ack = self.root / "ack-list.txt"
+        write_text(ack, "agents/beta.md\n")
+        self.assertEqual(self.gate(ack=ack), [])
+
+    def test_partial_ack_still_flags_the_rest(self) -> None:
+        write_text(self.root / "agents" / "alpha.md", "one changed\n")
+        write_text(self.root / "agents" / "beta.md", "two changed\n")
+        write_text(self.root / ".charter-no-bump-ack", "alpha.md\n")
+        failures = self.gate()
+        self.assertEqual(len(failures), 1)
+        self.assertIn("agents/beta.md", failures[0])
+        self.assertNotIn("agents/alpha.md", failures[0])
+
+    def test_invalid_base_fails_loudly(self) -> None:
+        failures = self.gate(base="nonexistent-ref")
+        self.assert_fails_with(failures, "charter-bump gate: diff against")
+
+    def test_lower_current_version_still_flags(self) -> None:
+        # The cross-release-PR case the reviewer flagged: the base (main)
+        # is ahead of the PR branch, so a naive difference check would
+        # read the PR's older version as a bump.
+        self._git("checkout", "-b", "stale-pr")
+        write_json(
+            self.root / ".zcode-plugin" / "plugin.json",
+            {"name": "dragon-agents", "version": "1.7.0"},
+        )
+        write_text(self.root / "agents" / "alpha.md", "charter one edited\n")
+        failures = self.gate(base="main")
+        self.assertEqual(len(failures), 1)
+        self.assertIn("agents/alpha.md", failures[0])
+
+    def test_malformed_base_plugin_json_fails_loudly(self) -> None:
+        write_text(self.root / ".zcode-plugin" / "plugin.json", "[]\n")
+        self._git("add", "-A")
+        self._git("commit", "--amend", "--no-edit")
+        failures = self.gate()
+        self.assert_fails_with(failures, "charter-bump gate: plugin.json at")
+
+    def test_versionless_base_plugin_json_fails_loudly(self) -> None:
+        write_json(self.root / ".zcode-plugin" / "plugin.json", {"name": "x"})
+        self._git("add", "-A")
+        self._git("commit", "--amend", "--no-edit")
+        failures = self.gate()
+        self.assert_fails_with(failures, "charter-bump gate: plugin.json at")
+
+    def test_unreadable_ack_file_fails_loudly(self) -> None:
+        write_text(self.root / "agents" / "alpha.md", "changed\n")
+        (self.root / ".charter-no-bump-ack").write_bytes(b"\xff\xfe\x00bad")
+        failures = self.gate()
+        self.assert_fails_with(failures, "acknowledge file")
 
 
 if __name__ == "__main__":

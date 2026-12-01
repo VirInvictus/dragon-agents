@@ -44,12 +44,15 @@ The v1.6.5 debug-duty patches split the shared shell-discipline bullet into thre
 The v1.7.0 roster wave (issue #21) adds the acquisition-pipeline batch-research pair: triskele (stamp values in phase 1, description drafts in phase 3) and pelerine (fresh-eyes fact verification of drafted descriptions). Both carry [Read, Bash] with no Write or Edit; their only writes are self-written JSON deliverables under the dispatched batch directory via heredoc with a json.load verify, fenced by the never-library-write, never-pipeline-verb, never-commit, and never-authenticate rules. Method pins: the grounding hierarchy and checksum rule on triskele, the fix-table contract with its never-applies fence on pelerine. The roster grows to forty. The same release re-pins release-auditor's tag/entry set-compare to the order-independent awk set-diff with comm as the documented trap (issue #23), pins release-auditor's hidden-directory carrier sweep (issue #24), and pins issue-census's reproducer-fixture lane (issue #22).
 The v1.7.1 validation-hardening patch (issues #28, #29, #30, #32) makes the manifest checks shape-safe: both JSON manifests report non-object JSON, missing fields, and wrong types as named check failures instead of crashing downstream, plugin.json must carry exactly the documented key set (name, version, description, author, license), charter frontmatter is parsed strictly (exact `---` delimiters, unique keys, `key: value` lines) with the flow-list tools format enforced on agents, seeded evals must name a roster seat and carry nonempty prompt.md and graders.md, and a version-agreement gate requires plugin.json's version to match the newest versioned patchnotes heading so the marketplace refresh signal cannot silently no-op. The stdlib test suite under tests/ covers the new checks and runs as its own CI step.
 The v1.7.4 debug-duty patch pins four search-and-probe craft rules from the vir-tui dispatch filings (issues #39, #40, #43, #44): code-reviewer's repo-config lint rule (never a hand-rolled --select ALL ignore list) and its probe-verification rule (a pty.openpty child harness on stdin for descriptor probes, never script(1), with short-circuit order checked) behind a dispatch-authorized probe carve-out carrying claim-verifier's no-bytecode guard, spec-compliance-reviewer's positive-control rule for negative scans, and cascade-checker's call-pattern sweep rule over bare symbol names.
+The v1.7.5 patch (issue #41) adds the charter-bump gate: --charter-diff-base REF runs a diff-vs-base check that requires a plugin.json version bump across charter-content changes, with a .charter-no-bump-ack acknowledge file (or --charter-no-bump-ack PATH) for wording-only edits, loud failures on an unreadable base, and main() grows the argparse surface for it; the CI workflow wires the gate to the pull_request base sha (github.event.before, then HEAD~1, on push and dispatch) with a full-depth checkout.
 """
 
 from __future__ import annotations
 
+import argparse
 import json
 import re
+import subprocess
 import sys
 from pathlib import Path
 
@@ -816,13 +819,160 @@ def check_version_agreement(root: Path = ROOT) -> None:
     )
 
 
-def main() -> int:
+ACK_FILE_DEFAULT = ".charter-no-bump-ack"
+
+
+def _git(root: Path, *args: str) -> str:
+    result = subprocess.run(
+        ["git", "-C", str(root), *args],
+        check=False,
+        capture_output=True,
+        text=True,
+    )
+    if result.returncode != 0:
+        raise RuntimeError(result.stderr.strip() or f"git {' '.join(args)} failed")
+    return result.stdout
+
+
+def charter_files_changed_since(root: Path, base: str) -> list[str]:
+    out = _git(root, "diff", "--name-only", base, "--", "agents")
+    return sorted(line for line in out.splitlines() if line.strip())
+
+
+def version_tuple(version: str) -> tuple[int, int, int] | None:
+    if not SEMVER.match(version):
+        return None
+    return tuple(int(part) for part in version.split("."))
+
+
+def is_version_bump(current: str, base_version: str) -> bool:
+    """A bump is a strictly greater semver, never just a difference."""
+    current_tuple = version_tuple(current)
+    base_tuple = version_tuple(base_version)
+    if current_tuple is None or base_tuple is None:
+        return False
+    return current_tuple > base_tuple
+
+
+def plugin_version_at(root: Path, base: str) -> str:
+    raw = _git(root, "show", f"{base}:.zcode-plugin/plugin.json")
+    try:
+        version = json.loads(raw).get("version")
+    except (json.JSONDecodeError, AttributeError) as error:
+        raise RuntimeError(f"malformed plugin.json at {base}: {error}") from error
+    if not isinstance(version, str) or not version:
+        raise RuntimeError(f"plugin.json at {base} carries no version string")
+    return version
+
+
+def check_charter_diff(root: Path, base: str, ack_path: Path | None) -> None:
+    """Charter diffs must carry a plugin.json version bump (issue #41).
+
+    The charter-only-patch policy requires a patch bump and a patchnotes
+    entry for behavior-changing charter edits, so a charter-content diff
+    against the base without a version bump is either a wording-only
+    change or a policy miss; this gate makes both visible in CI. A
+    wording-only change is acknowledged by listing the charter in the
+    acknowledge file (default .charter-no-bump-ack at the repo root,
+    override with --charter-no-bump-ack). The no-bump lanes (docs/guide/
+    prose, evals/ seeding, roadmap and docs-only commits) never touch
+    agents/ and cannot trip it. check_version_agreement (v1.7.1) stays
+    untouched; this gate needs a readable base ref, which the CI
+    workflow provides (pull_request base sha, otherwise the previous
+    commit).
+    """
+    try:
+        changed = charter_files_changed_since(root, base)
+    except RuntimeError as error:
+        check(
+            f"charter-bump gate: diff against {base!r} is readable", False, str(error)
+        )
+        return
+    try:
+        base_version = plugin_version_at(root, base)
+    except RuntimeError as error:
+        check(
+            f"charter-bump gate: plugin.json at {base!r} is readable",
+            False,
+            str(error),
+        )
+        return
+    try:
+        current = json.loads(
+            (root / ".zcode-plugin" / "plugin.json").read_text(encoding="utf-8")
+        ).get("version")
+    except (OSError, json.JSONDecodeError, AttributeError):
+        return  # already reported by check_plugin_manifest
+    if not changed:
+        check(f"charter-bump gate: no charter changes against {base}", True)
+        return
+    if isinstance(current, str) and is_version_bump(current, base_version):
+        check(
+            f"charter-bump gate: version bumped across {base} ({base_version} -> {current})",
+            True,
+        )
+        return
+    acked: set[str] = set()
+    ack_file = ack_path if ack_path is not None else root / ACK_FILE_DEFAULT
+    if ack_file.is_file():
+        try:
+            ack_lines = ack_file.read_text(encoding="utf-8").splitlines()
+        except (OSError, UnicodeDecodeError) as error:
+            check(
+                f"charter-bump gate: acknowledge file {ack_file} is readable",
+                False,
+                str(error),
+            )
+            return
+        for line in ack_lines:
+            name = line.strip()
+            if name and not name.startswith("#"):
+                acked.add(name)
+    pending = [
+        path for path in changed if path not in acked and Path(path).name not in acked
+    ]
+    if pending:
+        check(
+            f"charter-bump gate: charters changed without a version bump: {', '.join(pending)}",
+            False,
+            f"bump plugin.json or acknowledge the wording-only change in {ack_file}",
+        )
+        return
+    for path in changed:
+        check(f"charter-bump gate: no-bump acknowledged for {Path(path).name}", True)
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(
+        prog="validate.py",
+        description="Structural checks for the dragon-agents plugin.",
+    )
+    parser.add_argument(
+        "--charter-diff-base",
+        metavar="REF",
+        help=(
+            "also gate charter diffs against REF: agents/ content changes "
+            "require a plugin.json version bump (issue #41)"
+        ),
+    )
+    parser.add_argument(
+        "--charter-no-bump-ack",
+        metavar="PATH",
+        help=(
+            "acknowledge file listing charters allowed to change without a "
+            f"bump (default: {ACK_FILE_DEFAULT} at the repo root)"
+        ),
+    )
+    args = parser.parse_args(argv)
     check_marketplace_manifest()
     check_plugin_manifest()
     check_version_agreement()
     check_agents()
     check_skills()
     check_evals()
+    if args.charter_diff_base:
+        ack = Path(args.charter_no_bump_ack) if args.charter_no_bump_ack else None
+        check_charter_diff(ROOT, args.charter_diff_base, ack)
     if failures:
         print(f"\n{len(failures)} check(s) failed")
         return 1
