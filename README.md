@@ -147,7 +147,7 @@ before committing; CI runs the validator and the test suite on every push.
 
 `evals/<seat>/` holds per-seat dispatch prompts and output-shape
 graders; the convention is documented and seeded incrementally (five
-seats seeded so far (ten); an empty or absent directory passes
+seats seeded so far (eleven); an empty or absent directory passes
 validation,
 while a seeded seat must name a roster charter and carry both files
 nonempty).

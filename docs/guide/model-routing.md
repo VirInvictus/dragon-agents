@@ -68,6 +68,49 @@ Expanded into the four rules this roster dispatches by:
    5.4-specific endpoint bugs, which is why every audit-tier pin is
    canary-gated before reliance.
 
+## The accuracy gate: how the audit-tier pilot expands or dies
+
+The usage gauge decides economics, not correctness: a per-day model
+line says what a pin spent, never whether it made fewer wrong calls
+than the tier it replaced (issue #38). The pilot therefore carries a
+second gate, seeded before any run and graded against ground truth,
+not spend.
+
+**The scored sets.** `evals/claim-verifier/` and
+`evals/security-auditor/` hold fixture-based canaries with known
+outcomes: fully supported cases (the clean control), planted findings
+(the recall probe), and cases the read-only evidence cannot settle
+(the honesty probe). Each seat's `graders.md` is the checklist; the
+fixture's ground truth is the answer key. They are small by design:
+the point is discrimination, not coverage.
+
+**The comparison protocol.** One dispatch per pin on identical
+inputs: same prompt, same fixture repo snapshot, same reasoning
+effort, same tool access. Grade the responses anonymized where
+practical (strip model identifiers before grading). Record per
+dispatch: model and effort, task tokens or usage, elapsed time,
+missed findings (a planted finding certified clean), false
+certifications (a clean control flagged, an unknown asserted as
+known), and whether each verdict cites decisive evidence rather than
+sounding certain.
+
+**The expansion criteria, set before the first run.** The pilot
+expands (code-reviewer, spec-compliance-reviewer, and shadow follow
+onto GLM-5.4) only when all three hold on the seeded sets:
+
+1. Zero false certifications on controls for the candidate pin.
+2. Finding recall at least equal to the GLM-5.3 baseline on the same
+   fixtures.
+3. Per-task burn no worse than twice the baseline dispatch's burn on
+   the same fixture (economics stay the veto from rung 5; the usage
+   metric never stops applying).
+
+A missed planted finding that the baseline caught, or a certified
+control, narrows the pilot back instead of expanding. The runs
+themselves are a bounded manual exercise, deliberately not part of a
+release: fixtures, two dispatches per seat, one grading pass, one
+recorded verdict.
+
 ## The evidence, briefly
 
 - Fast tier: Intelligence Index 28 vs 32 for the strong tier, at $0.58
