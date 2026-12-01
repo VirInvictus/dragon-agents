@@ -135,17 +135,21 @@ picks live in Settings → Subagents.
 
 ## Development
 
-`python3 scripts/validate.py` is the whole test suite and CI gate: it
-checks both manifests, every charter's frontmatter and tool class, and
+`python3 scripts/validate.py` plus the stdlib tests under `tests/` are
+the CI gate: the validator checks both manifests (shape-safe, with
+plugin.json's version required to match the newest versioned patchnotes
+heading), every charter's frontmatter and tool class, and
 the pinned fence lines each charter must carry (read-only lines,
 never-commit fences, the shell and language discipline rules, per-seat
 method pins such as the census's never-post fence), the exact roster
-of forty, the eight-skill set, and the evals convention. Run it
-before committing; CI runs the same script on every push.
+of forty, the eight-skill set, and the evals convention. Run both
+before committing; CI runs the validator and the test suite on every push.
 
 `evals/<seat>/` holds per-seat dispatch prompts and output-shape
 graders; the convention is documented and seeded incrementally (five
-seats seeded so far; an empty or absent directory passes validation).
+seats seeded so far; an empty or absent directory passes validation,
+while a seeded seat must name a roster charter and carry both files
+nonempty).
 
 `AGENTS.md` documents the plugin's rules, the marketplace mechanics,
 and the runtime gotchas; read it before changing how the plugin is

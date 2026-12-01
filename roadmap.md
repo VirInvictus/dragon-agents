@@ -75,7 +75,9 @@ future session re-litigates it. Updated as of v1.7.0.
 - **evals/ is the standing eval convention (v1.6.0).** Per seat,
   evals/<seat>/prompt.md holds a realistic dispatch prompt and
   evals/<seat>/graders.md asserts the charter's Output contract shapes;
-  seeding is incremental (an empty evals/ passes), and new seats are
+  seeding is incremental (an empty evals/ passes; a seeded seat must
+  name a roster charter and carry both files nonempty, enforced since
+  v1.7.1), and new seats are
   expected to seed at least the canary prompt when their release can
   carry the file.
 - **Roster candidates go through charter-architect.** When a candidate's

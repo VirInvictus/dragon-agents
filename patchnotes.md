@@ -2,6 +2,37 @@
 
 Release notes for dragon-agents, newest at top.
 
+## v1.7.1 (2026-12-01)
+
+Validator and eval-infrastructure hardening (issues #28, #29, #30,
+#32), no charter changes. The manifest checks are now shape-safe: a
+top-level list, a numeric plugin version, or a null plugin entry
+reports as a named check failure instead of crashing with an
+AttributeError or TypeError, plugin.json must carry exactly the
+documented key set (name, version, description, author, license;
+author accepted as a plain string or a {name: ...} object, which is
+the form the shipped manifest has always used), and missing
+description or author fields fail instead of passing silently.
+Agent-charter frontmatter is parsed strictly: exact `---` delimiters,
+unique keys, `key: value` lines, with the flow-list tools format
+([Read, Bash]) enforced; vendored skills keep the lenient parse so a
+future re-vendor with richer YAML frontmatter never reds CI on files
+the repo forbids editing in place. Seeded evals now need both files
+and a current seat name: evals/<seat>/ must name a charter on the
+roster and hold nonempty prompt.md and graders.md, with the failing
+path identified; absent or empty evals/ directories still pass. A new
+version-agreement gate rejects a plugin.json version that does not
+match the newest versioned patchnotes heading, locally and in CI, so
+the marketplace refresh signal can no longer silently no-op on a
+same-version install; docs-only commits add no heading and stay green
+under the no-bump flow. The checks are covered by a new stdlib test
+suite under tests/ (45 tests) that runs as its own CI step.
+release-auditor's canary prompt and grader align with the v1.7.0
+order-independent awk set-diff (both directions graded, the comm
+fallback covered, different-ordered inputs carrying exactly one
+discrepancy on each side), and the validation summary in AGENTS.md
+marks the v1.3.2 identical-sort rule superseded.
+
 ## v1.7.0 (2026-11-30)
 
 The batch-research wave (roster 40: twenty-seven read-only, twelve

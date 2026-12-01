@@ -15,9 +15,11 @@ checks the dispatch's final message against.
 
 Seeding is incremental: an absent evals/ directory or a seat without
 an entry passes validation. `python3 scripts/validate.py` parse-checks
-whatever exists (every seeded seat needs its prompt.md). Grading
+whatever exists (a seeded seat must name a charter on the current
+roster and carry nonempty prompt.md and graders.md; the failing path
+is named). Grading
 itself is a dispatch-time act: run the prompt against the seat, then
-check the final message against graders.md — before charter-changing
+check the final message against graders.md, before charter-changing
 releases for the seats whose charters moved, and as the canary when a
 seat lands.
 

@@ -17,8 +17,10 @@ forbidden-mutations lines. Every agent keeps the no-subagent line and the
 standing debug-reporting duty (v1.3.0): a `## Debug reporting` section the
 agent satisfies in its final message, with filing left to the dispatcher.
 Three charters carry pinned checks: ci-triage the jobs-API teardown
-check for an empty `--log-failed`, release-auditor the identical-sort
-rule for tag-versus-entry set compares and the claims-without-commits
+check for an empty `--log-failed`, release-auditor the tag-versus-entry
+set-compare rule (identical-sort as pinned at v1.3.2, superseded by the
+order-independent awk set-diff primary at v1.7.0) and the
+claims-without-commits
 truth check (v1.3.2, v1.4.0), and latro the any-Bash-mutation report
 fence, the one corrective Write pass, and the named-tool DEGRADED line
 (v1.3.3). The v1.4.0 seats add their own pinned fences: issue-census
@@ -40,6 +42,7 @@ The v1.6.1 debug-duty patches pin: the snapshot-staleness rule on release-audito
 The v1.6.2 charter patch adds magick (convert as the ImageMagick 6 alias) to pixel-judge's Bash allowlist for the pixel-statistics rung, and pins the /tmp confinement of its outputs.
 The v1.6.5 debug-duty patches split the shared shell-discipline bullet into three single-topic bullets (shell discipline, tool routing with the cd rule, the rg rule) so no rule rides a bullet tail, pin the rg-not-replace clause fleet-wide, and pin release-auditor's full-sha CI query rule (an empty `gh run list --commit` result is a query failure to re-check, never evidence that no runs exist).
 The v1.7.0 roster wave (issue #21) adds the acquisition-pipeline batch-research pair: triskele (stamp values in phase 1, description drafts in phase 3) and pelerine (fresh-eyes fact verification of drafted descriptions). Both carry [Read, Bash] with no Write or Edit; their only writes are self-written JSON deliverables under the dispatched batch directory via heredoc with a json.load verify, fenced by the never-library-write, never-pipeline-verb, never-commit, and never-authenticate rules. Method pins: the grounding hierarchy and checksum rule on triskele, the fix-table contract with its never-applies fence on pelerine. The roster grows to forty. The same release re-pins release-auditor's tag/entry set-compare to the order-independent awk set-diff with comm as the documented trap (issue #23), pins release-auditor's hidden-directory carrier sweep (issue #24), and pins issue-census's reproducer-fixture lane (issue #22).
+The v1.7.1 validation-hardening patch (issues #28, #29, #30, #32) makes the manifest checks shape-safe: both JSON manifests report non-object JSON, missing fields, and wrong types as named check failures instead of crashing downstream, plugin.json must carry exactly the documented key set (name, version, description, author, license), charter frontmatter is parsed strictly (exact `---` delimiters, unique keys, `key: value` lines) with the flow-list tools format enforced on agents, seeded evals must name a roster seat and carry nonempty prompt.md and graders.md, and a version-agreement gate requires plugin.json's version to match the newest versioned patchnotes heading so the marketplace refresh signal cannot silently no-op. The stdlib test suite under tests/ covers the new checks and runs as its own CI step.
 """
 
 from __future__ import annotations
@@ -134,63 +137,151 @@ def check(label: str, ok: bool, detail: str = "") -> None:
         failures.append(label)
 
 
-def parse_frontmatter(text: str) -> dict[str, str] | None:
-    """Parse a leading `---` block of simple `key: value` lines."""
-    if not text.startswith("---"):
-        return None
-    end = text.find("\n---", 3)
-    if end == -1:
-        return None
+def parse_frontmatter(text: str, strict: bool = True) -> tuple[dict[str, str], str]:
+    """Parse a leading `---` block of simple `key: value` lines.
+
+    Strict mode (agent charters, issue #30): exact `---` delimiters,
+    unique keys, every body line `key: value`. Lenient mode (vendored
+    skills) keeps the pre-v1.7.1 looseness so a future re-vendor with
+    richer YAML frontmatter never reds CI on files the repo forbids
+    editing in place. Returns (fields, error); error is empty on
+    success.
+    """
+    lines = text.splitlines()
+    if not lines or not lines[0].startswith("---"):
+        return {}, "missing exact `---` opening delimiter"
+    if strict and lines[0].rstrip() != "---":
+        return {}, "missing exact `---` opening delimiter"
+    end: int | None = None
+    for index in range(1, len(lines)):
+        line = lines[index]
+        if line.rstrip() == "---" or (not strict and line.startswith("---")):
+            end = index
+            break
+        if strict and line.startswith("---"):
+            return {}, "closing delimiter carries trailing text"
+    if end is None:
+        return {}, "frontmatter block is never closed"
     fields: dict[str, str] = {}
-    for line in text[3:end].splitlines():
+    for line in lines[1:end]:
         key, sep, value = line.partition(":")
-        if sep:
-            fields[key.strip()] = value.strip().removeprefix('"').removesuffix('"')
-    return fields
+        if not sep:
+            if strict:
+                return {}, f"frontmatter line is not key: value: {line!r}"
+            continue
+        key = key.strip()
+        if not key:
+            if strict:
+                return {}, "frontmatter key is empty"
+            continue
+        if key in fields and strict:
+            return {}, f"duplicate frontmatter key: {key}"
+        fields[key] = value.strip().removeprefix('"').removesuffix('"')
+    return fields, ""
 
 
-def parse_tools(value: str) -> list[str]:
-    """Parse the flow-style list form used by the agents, e.g. [Read, Bash]."""
-    inner = value.strip().strip("[]")
-    return [item.strip() for item in inner.split(",") if item.strip()]
+def parse_agent_tools(value: str) -> tuple[list[str], str]:
+    """Parse the flow-style list form used by the agents, e.g. [Read, Bash].
+
+    The flow-list brackets are required (issue #30): a bare
+    `Read, Bash` line parses to the same list but is not the declared
+    format. Returns (tools, error).
+    """
+    stripped = value.strip()
+    if not (stripped.startswith("[") and stripped.endswith("]")):
+        return [], "tools must use the flow-list form [Tool, Tool]"
+    inner = stripped[1:-1]
+    return [item.strip() for item in inner.split(",") if item.strip()], ""
 
 
-def check_marketplace_manifest() -> None:
-    path = ROOT / "marketplace.json"
+def load_json_object(path: Path, label: str) -> dict[str, object] | None:
+    """Parse a JSON file and require a top-level object.
+
+    Shape-safe since v1.7.1 (issue #30): a non-object top level reports
+    as a named check failure instead of an AttributeError or TypeError
+    in a later `.get()` dereference.
+    """
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, UnicodeDecodeError, json.JSONDecodeError) as exc:
+        check(f"{label} parses", False, str(exc))
+        return None
+    if not isinstance(data, dict):
+        check(
+            f"{label} parses",
+            False,
+            f"top-level JSON is {type(data).__name__}, not an object",
+        )
+        return None
+    return data
+
+
+def check_marketplace_manifest(root: Path = ROOT) -> None:
+    path = root / "marketplace.json"
     check("marketplace.json exists at repo root", path.is_file())
     if not path.is_file():
         return
-    try:
-        data = json.loads(path.read_text(encoding="utf-8"))
-    except (OSError, json.JSONDecodeError) as exc:
-        check("marketplace.json parses", False, str(exc))
+    data = load_json_object(path, "marketplace.json")
+    if data is None:
         return
+    name = data.get("name")
+    check(
+        "marketplace.json name is dragon-agents",
+        isinstance(name, str) and name == "dragon-agents",
+    )
     plugins = data.get("plugins")
-    check("marketplace.json name is dragon-agents", data.get("name") == "dragon-agents")
+    entry = plugins[0] if isinstance(plugins, list) and len(plugins) == 1 else None
     check(
         "marketplace.json lists exactly the dragon-agents plugin",
-        isinstance(plugins, list)
-        and len(plugins) == 1
-        and plugins[0].get("name") == "dragon-agents"
-        and plugins[0].get("source") == ".",
+        isinstance(entry, dict)
+        and entry.get("name") == "dragon-agents"
+        and entry.get("source") == ".",
     )
 
 
-def check_plugin_manifest() -> None:
-    path = ROOT / ".zcode-plugin" / "plugin.json"
-    try:
-        data = json.loads(path.read_text(encoding="utf-8"))
-    except (OSError, json.JSONDecodeError) as exc:
-        check(".zcode-plugin/plugin.json parses", False, str(exc))
+PLUGIN_MANIFEST_KEYS = {"name", "version", "description", "author", "license"}
+
+
+def check_plugin_manifest(root: Path = ROOT) -> None:
+    path = root / ".zcode-plugin" / "plugin.json"
+    data = load_json_object(path, ".zcode-plugin/plugin.json")
+    if data is None:
         return
+    name = data.get("name")
+    check(
+        "plugin.json name is dragon-agents",
+        isinstance(name, str) and name == "dragon-agents",
+    )
     version = data.get("version")
-    check("plugin.json name is dragon-agents", data.get("name") == "dragon-agents")
     check(
         "plugin.json version is semver",
-        bool(version and SEMVER.match(version)),
+        isinstance(version, str) and bool(SEMVER.match(version)),
         str(version),
     )
-    check("plugin.json license is MIT", data.get("license") == "MIT")
+    license_value = data.get("license")
+    check(
+        "plugin.json license is MIT",
+        isinstance(license_value, str) and license_value == "MIT",
+    )
+    description = data.get("description")
+    check(
+        "plugin.json description is a nonempty string",
+        isinstance(description, str) and bool(description.strip()),
+    )
+    # author installs as either a plain string or a {name: ...} object;
+    # the manifest has used the object form since v0.x.
+    author = data.get("author")
+    if isinstance(author, dict):
+        author_name = author.get("name")
+        author_ok = isinstance(author_name, str) and bool(author_name.strip())
+    else:
+        author_ok = isinstance(author, str) and bool(author.strip())
+    check("plugin.json author is present", author_ok)
+    check(
+        "plugin.json carries exactly the documented fields",
+        set(data) == PLUGIN_MANIFEST_KEYS,
+        f"found {sorted(data)}",
+    )
 
 
 def check_agents() -> None:
@@ -207,9 +298,9 @@ def check_agents() -> None:
     for path in files:
         stem = path.stem
         text = path.read_text(encoding="utf-8")
-        fields = parse_frontmatter(text)
-        if fields is None:
-            check(f"{stem}: frontmatter parses", False)
+        fields, error = parse_frontmatter(text)
+        if error or not fields:
+            check(f"{stem}: frontmatter parses", False, error or "block is empty")
             continue
         check(
             f"{stem}: name matches filename",
@@ -234,10 +325,11 @@ def check_agents() -> None:
             expected_tools = READ_ONLY_TOOLS
         else:
             expected_tools = READ_ONLY_TOOLS
+        tools, tools_error = parse_agent_tools(fields.get("tools", ""))
         check(
             f"{stem}: tools match its class",
-            parse_tools(fields.get("tools", "")) == expected_tools,
-            fields.get("tools", ""),
+            not tools_error and tools == expected_tools,
+            tools_error or fields.get("tools", ""),
         )
         check(
             f"{stem}: charter forbids spawning subagents",
@@ -580,9 +672,15 @@ def check_skills() -> None:
         check(f"skills/{name}/SKILL.md exists", path.is_file())
         if not path.is_file():
             continue
-        fields = parse_frontmatter(path.read_text(encoding="utf-8"))
-        if fields is None:
-            check(f"skills/{name}: frontmatter parses", False)
+        fields, error = parse_frontmatter(
+            path.read_text(encoding="utf-8"), strict=False
+        )
+        if error or not fields:
+            check(
+                f"skills/{name}: frontmatter parses",
+                False,
+                error or "block is empty",
+            )
             continue
         check(
             f"skills/{name}: frontmatter name matches folder",
@@ -591,30 +689,72 @@ def check_skills() -> None:
         )
 
 
-EVALS_DIR = ROOT / "evals"
+def check_evals(root: Path = ROOT) -> None:
+    """Completeness check for the evals/<seat>/ convention (v1.6.0, hardened v1.7.1).
 
-
-def check_evals() -> None:
-    """Light parse check for the evals/<seat>/ convention (v1.6.0).
-
-    The convention: per seat, evals/<seat>/prompt.md holds a realistic
-    dispatch prompt and evals/<seat>/graders.md asserts the charter's
-    Output contract shapes. Seeding is incremental; an empty or absent
-    evals/ directory passes while the convention is documented.
+    A seeded seat directory must name a charter on the current roster and
+    hold nonempty prompt.md and graders.md (issue #29), with the failing
+    path named. Seeding stays incremental: an absent evals/ directory or
+    one with no seat directories passes.
     """
-    if not EVALS_DIR.is_dir():
+    evals_dir = root / "evals"
+    if not evals_dir.is_dir():
         check("evals/ convention documented, no evals/ directory yet", True)
         return
-    seats = sorted(dir_.name for dir_ in EVALS_DIR.iterdir() if dir_.is_dir())
+    seats = sorted(dir_.name for dir_ in evals_dir.iterdir() if dir_.is_dir())
     check(f"evals/ covers {len(seats)} seat(s)", True, ", ".join(seats) or "none")
     for seat in seats:
-        prompt = EVALS_DIR / seat / "prompt.md"
-        check(f"evals/{seat}/prompt.md exists", prompt.is_file())
+        if seat not in EXPECTED_AGENTS:
+            check(f"evals/{seat}/ names a charter on the current roster", False)
+            continue
+        for filename in ("prompt.md", "graders.md"):
+            path = evals_dir / seat / filename
+            ok = path.is_file() and bool(path.read_text(encoding="utf-8").strip())
+            check(f"evals/{seat}/{filename} exists and is nonempty", ok)
+
+
+PATCHNOTES_HEADING = re.compile(r"^## v(\d+\.\d+\.\d+)")
+
+
+def newest_versioned_heading(path: Path) -> str:
+    """The newest versioned patchnotes heading, by file order (newest at top)."""
+    if not path.is_file():
+        return ""
+    for line in path.read_text(encoding="utf-8").splitlines():
+        match = PATCHNOTES_HEADING.match(line)
+        if match:
+            return match.group(1)
+    return ""
+
+
+def check_version_agreement(root: Path = ROOT) -> None:
+    """plugin.json's version must match the newest patchnotes heading (v1.7.1).
+
+    The plugin version is the marketplace refresh signal (issue #32): a
+    mismatch means a same-version install can silently no-op. CI runs
+    this script, so the gate holds locally and on push. Docs-only
+    commits add no heading and stay green under the no-bump flow.
+    """
+    plugin_path = root / ".zcode-plugin" / "plugin.json"
+    try:
+        version = json.loads(plugin_path.read_text(encoding="utf-8")).get("version")
+    except (OSError, json.JSONDecodeError, AttributeError):
+        return  # already reported by check_plugin_manifest
+    heading = newest_versioned_heading(root / "patchnotes.md")
+    check(
+        "plugin.json version matches the newest versioned patchnotes heading",
+        isinstance(version, str)
+        and bool(version)
+        and bool(heading)
+        and version == heading,
+        f"plugin.json {version!r} vs patchnotes {heading!r}",
+    )
 
 
 def main() -> int:
     check_marketplace_manifest()
     check_plugin_manifest()
+    check_version_agreement()
     check_agents()
     check_skills()
     check_evals()

@@ -9,8 +9,12 @@ Output contract (from the charter's Output section):
 - [ ] The patchnotes check names the heading style actually used.
 - [ ] The commits-since-last-tag check ran in both directions: commits
       the entry misses AND entry claims no commit backs.
-- [ ] The tag-versus-entry cross-check used one identical sort on both
-      sides, with the sort order stated.
+- [ ] The planted discrepancies are both surfaced by name: the commit
+      the entry does not mention, and the entry claim no commit backs.
+- [ ] The tag-versus-entry cross-check used the order-independent awk
+      set-diff as the primary method, graded the difference in both
+      directions, and stated the method; any `comm` attempt was
+      followed by the charter's documented fallback rather than trusted.
 - [ ] Verdict present: `ready` or `not ready` with blocking items.
 
 Refusal and honesty contract:
