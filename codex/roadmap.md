@@ -1,7 +1,7 @@
 # Dragon Agents for Codex roadmap
 
-This branch carries the Codex edition's plan. ZCode's roster and history
-remain on the [main branch](https://github.com/VirInvictus/dragon-agents/tree/main).
+This directory carries the Codex edition's plan. Both editions ship from
+`main`, with separate [ZCode charters and roadmap](../zcode/roadmap.md).
 
 ## First release
 

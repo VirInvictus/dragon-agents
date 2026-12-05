@@ -13,4 +13,4 @@ than a transcript.
 - [Model and effort choices](research/model-routing.md)
 - [Codex setup, global instructions, and plugins](research/codex-setup.md)
 - [Live verification and evaluation protocol](research/README.md)
-- [Original ZCode guide](../zcode-guide/README.md)
+- [Original ZCode guide](../../../zcode/docs/guide/README.md)

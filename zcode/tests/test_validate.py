@@ -30,7 +30,7 @@ VALID_PLUGIN = {
 }
 VALID_MARKETPLACE = {
     "name": "dragon-agents",
-    "plugins": [{"name": "dragon-agents", "source": "."}],
+    "plugins": [{"name": "dragon-agents", "source": "./zcode"}],
 }
 
 

@@ -4,10 +4,10 @@ Guidance for any agent (or human) working in this repo. It is the source of trut
 
 ## What lives here
 
-- `agents/*.md`: the thirty-eight agents (repo-cartographer, doc-drift-auditor, cascade-checker, spec-compliance-reviewer, ci-triage, slop-reader, release-auditor, workspace-sentinel, ci-posture-auditor, debt-census, code-reviewer, git-archaeologist, claim-verifier, dependency-auditor, test-gap-analyst, triskele, duplication-scout, stock-broker, ledger-analyst, librarian, data-analyst, security-auditor, charter-architect, syshealth-auditor, music-archivist, pelerine, claw, shadow, latro, assay, imprint, schedule-analyst, issue-census, fleet-sync-auditor, upstream-triage, release-executor, pixel-judge, vault-archivist, subscription-watchdog, repo-marketer). Each file is frontmatter (`name`, `description`, `color`, `tools`) plus the agent's system prompt.
+- `agents/*.md`: the forty agents (repo-cartographer, doc-drift-auditor, cascade-checker, spec-compliance-reviewer, ci-triage, slop-reader, release-auditor, workspace-sentinel, ci-posture-auditor, debt-census, code-reviewer, git-archaeologist, claim-verifier, dependency-auditor, test-gap-analyst, triskele, duplication-scout, stock-broker, ledger-analyst, librarian, data-analyst, security-auditor, charter-architect, syshealth-auditor, music-archivist, pelerine, claw, shadow, latro, assay, imprint, schedule-analyst, issue-census, fleet-sync-auditor, upstream-triage, release-executor, pixel-judge, vault-archivist, subscription-watchdog, repo-marketer). Each file is frontmatter (`name`, `description`, `color`, `tools`) plus the agent's system prompt.
 - `patchnotes.md`: release notes, newest at top (introduced at v0.2.0); release tags carry the entry verbatim per the workspace tag procedure.
 - `roadmap.md`: the forward plan; completed waves ticked, v0.5 candidates with entry conditions, the watch list, and the declined-with-reasons ledger so skips stay decided. Docs-only commits to it follow the refresh-procedure precedent (no version bump, no tag).
-- `marketplace.json`: the marketplace manifest (at the repo root; see Manifest mechanics).
+- `../marketplace.json`: the marketplace manifest (at the repo root; see Manifest mechanics).
 - `.zcode-plugin/plugin.json`: the plugin manifest (name, version, description, author, license) and nothing else.
 - `scripts/validate.py`: structural checks, with the stdlib test suite for them under `tests/`; CI runs both on every push.
 - `evals/<seat>/`: the standing eval convention (v1.6.0): per seat, a realistic dispatch prompt in `prompt.md` and output-shape assertions in `graders.md`; seeding is incremental and an empty or absent evals/ passes, while a seeded seat must name a roster charter and carry both files nonempty (enforced since v1.7.1).
@@ -35,7 +35,7 @@ Verdict (2026-11-30 review; the experiment window was 2026-11-11 → 2026-11-25)
 
 ## Manifest mechanics (verified against zcode.cjs, 2026-09-03)
 
-- `marketplace.json` MUST sit at the repo root: the directory-source loader probes `<dir>/marketplace.json` then `<dir>/.claude-plugin/marketplace.json`, and never reads `.zcode-plugin/marketplace.json`.
+- `../marketplace.json` stays at the repo root and sets `source` to `./zcode`. The directory-source loader probes `<dir>/marketplace.json` then `<dir>/.claude-plugin/marketplace.json`, and never reads `.zcode-plugin/marketplace.json`.
 - The `agents/` directory is scanned by convention. The manifest does not need an `agents` key; the component enumerator scans the conventional directory when it exists.
 - `plugin.json` stays minimal; its `version` is the single source of truth for releases, tagged as annotated `v`-prefixed tags at the release commit.
 

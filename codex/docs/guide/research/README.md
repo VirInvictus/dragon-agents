@@ -37,6 +37,6 @@ selection. The test preserved the installed CLI and user config.
    A valid TOML file proves its shape. A live canary must show that the
    named role was dispatched and returned the requested evidence.
 
-The [existing eval fixtures](../../../evals/README.md) provide a starting
-shape. The GLM measurements are preserved in the [ZCode guide](../../zcode-guide/research/README.md).
+The [existing eval fixtures](../../../../zcode/evals/README.md) provide a starting
+shape. The GLM measurements are preserved in the [ZCode guide](../../../../zcode/docs/guide/research/README.md).
 They do not set Codex model defaults.

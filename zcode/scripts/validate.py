@@ -220,7 +220,7 @@ def load_json_object(path: Path, label: str) -> dict[str, object] | None:
     return data
 
 
-def check_marketplace_manifest(root: Path = ROOT) -> None:
+def check_marketplace_manifest(root: Path = ROOT.parent) -> None:
     path = root / "marketplace.json"
     check("marketplace.json exists at repo root", path.is_file())
     if not path.is_file():
@@ -239,7 +239,7 @@ def check_marketplace_manifest(root: Path = ROOT) -> None:
         "marketplace.json lists exactly the dragon-agents plugin",
         isinstance(entry, dict)
         and entry.get("name") == "dragon-agents"
-        and entry.get("source") == ".",
+        and entry.get("source") == "./zcode",
     )
 
 
@@ -855,7 +855,16 @@ def is_version_bump(current: str, base_version: str) -> bool:
 
 
 def plugin_version_at(root: Path, base: str) -> str:
-    raw = _git(root, "show", f"{base}:.zcode-plugin/plugin.json")
+    prefix = _git(root, "rev-parse", "--show-prefix").strip()
+    manifest = ".zcode-plugin/plugin.json"
+    try:
+        raw = _git(root, "show", f"{base}:{prefix}{manifest}")
+    except RuntimeError:
+        if not prefix:
+            raise
+        # The release immediately preceding the edition split had its
+        # manifest at the repository root.
+        raw = _git(root, "show", f"{base}:{manifest}")
     try:
         version = json.loads(raw).get("version")
     except (json.JSONDecodeError, AttributeError) as error:

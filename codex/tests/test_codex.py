@@ -18,7 +18,7 @@ class CodexValidationTests(unittest.TestCase):
     def test_empty_checkout_reports_missing_release_and_routes(self):
         with tempfile.TemporaryDirectory() as temp:
             errors = validate(Path(temp))
-        self.assertTrue(any("codex/VERSION" in error for error in errors), errors)
+        self.assertTrue(any("VERSION" in error for error in errors), errors)
         self.assertTrue(any("routes.toml" in error for error in errors), errors)
 
     def test_unknown_role_and_unsafe_capability_are_reported(self):
@@ -75,4 +75,4 @@ class RouteResolutionTests(unittest.TestCase):
                     authorized=authorized, read_only=read_only,
                 )
                 self.assertEqual(result["execution"], "inline")
-                self.assertEqual(result["method"], "agents/release-auditor.md")
+                self.assertEqual(result["method"], "zcode/agents/release-auditor.md")

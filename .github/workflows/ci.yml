@@ -2,7 +2,7 @@ name: ci
 
 on:
   push:
-    branches: [main, codex/dragon-agents]
+    branches: [main]
   pull_request:
   workflow_dispatch:
 
@@ -25,9 +25,9 @@ jobs:
         with:
           python-version: "3.14"
       - name: Validate plugin structure
-        run: python scripts/validate.py
+        run: python zcode/scripts/validate.py
       - name: Validate Codex roles and routes
-        run: python scripts/validate_codex.py
+        run: python codex/scripts/validate_codex.py
       - name: Charter-bump gate (diff vs base)
         run: |
           if [ "${{ github.event_name }}" = "pull_request" ]; then
@@ -39,6 +39,10 @@ jobs:
             fi
           fi
           echo "charter-bump gate base: $BASE"
-          python scripts/validate.py --charter-diff-base "$BASE"
-      - name: Run validator tests
+          python zcode/scripts/validate.py --charter-diff-base "$BASE"
+      - name: Run ZCode validator tests
+        working-directory: zcode
+        run: python -m unittest discover -s tests -v
+      - name: Run Codex routing tests
+        working-directory: codex
         run: python -m unittest discover -s tests -v

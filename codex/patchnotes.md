@@ -1,5 +1,13 @@
 # Codex edition patch notes
 
+## codex-v0.2.0 (2026-12-05)
+
+### The Codex edition lives on main
+
+The profiles, routing skill, tests, docs, and version history now live in
+`codex/` on the default branch. Repository-scoped discovery uses links into the
+edition so copies of the profiles and skill stay in sync.
+
 ## codex-v0.1.0 (2026-12-04)
 
 ### Native Codex research roles and routing

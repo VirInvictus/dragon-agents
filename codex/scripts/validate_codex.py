@@ -31,13 +31,13 @@ def validate(root: Path) -> list[str]:
             errors.append(f"{relative}: {exc}")
             return {}
 
-    version = read("codex/VERSION").strip()
+    version = read("VERSION").strip()
     if not VERSION.fullmatch(version):
-        errors.append("codex/VERSION: expected major.minor.patch")
-    notes = read("codex/patchnotes.md")
+        errors.append("VERSION: expected major.minor.patch")
+    notes = read("patchnotes.md")
     heading = re.search(r"(?m)^## (codex-v\S+) \(\d{4}-\d{2}-\d{2}\)$", notes)
     if heading is None or heading[1] != f"codex-v{version}":
-        errors.append("codex/patchnotes.md: newest release must match codex/VERSION")
+        errors.append("patchnotes.md: newest release must match VERSION")
 
     skill = read(f"{SKILL}/SKILL.md")
     if not skill.startswith("---\nname: dragon-route\ndescription: "):
@@ -77,8 +77,8 @@ def validate(root: Path) -> list[str]:
         method = route.get("method")
         if (
             not isinstance(method, str)
-            or not re.fullmatch(r"agents/[a-z0-9-]+\.md", method)
-            or not (root / method).is_file()
+            or not re.fullmatch(r"zcode/agents/[a-z0-9-]+\.md", method)
+            or not (root.parent / method).is_file()
         ):
             errors.append(f"route {name}: missing method {method!r}")
         if not isinstance(route.get("use_for"), str) or not route["use_for"].strip():

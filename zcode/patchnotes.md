@@ -2,6 +2,14 @@
 
 Release notes for dragon-agents, newest at top.
 
+## v1.8.0 (2026-12-05)
+
+### The marketplace loads ZCode from its own edition directory
+
+The root marketplace entry points to `zcode/`. The plugin keeps its existing
+name, 40 agent identifiers, and eight skills. The Codex edition shares the
+repository while carrying its own roster and version.
+
 ## v1.7.5 (2026-12-01)
 
 CI charter-bump gate (#41), the second half of the #32 consider-clause
