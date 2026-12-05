@@ -1,0 +1,35 @@
+[routes.repo-cartography]
+profile = "dragon-repo-cartographer"
+preferred_models = ["gpt-6-luna", "gpt-6.2-sol"]
+method = "agents/repo-cartographer.md"
+use_for = "Find entry points, module boundaries, and tests in an unfamiliar repository."
+
+[routes.source-research]
+profile = "dragon-source-researcher"
+preferred_models = ["gpt-6.2-sol"]
+method = "agents/latro.md"
+use_for = "Research a scoped question using primary public sources. Return citations and evidence."
+
+[routes.issue-census]
+profile = "dragon-issue-census"
+preferred_models = ["gpt-6-luna", "gpt-6.2-sol"]
+method = "agents/issue-census.md"
+use_for = "Inventory open issues, distinguish pull requests, and flag evidence-backed duplicates or shipped fixes."
+
+[routes.ci-triage]
+profile = "dragon-ci-triage"
+preferred_models = ["gpt-6.2-sol"]
+method = "agents/ci-triage.md"
+use_for = "Trace a failing job to the first decisive diagnostic on the exact commit."
+
+[routes.claim-verification]
+profile = "dragon-claim-verifier"
+preferred_models = ["gpt-6.2-sol"]
+method = "agents/claim-verifier.md"
+use_for = "Check claims against primary evidence before a decision depends on them."
+
+[routes.release-audit]
+profile = "dragon-release-auditor"
+preferred_models = ["gpt-6.2-sol"]
+method = "agents/release-auditor.md"
+use_for = "Check release readiness or read back a published tag and release."

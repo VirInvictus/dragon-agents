@@ -1,18 +1,42 @@
-# Research appendix
+# Codex research
 
-The three full research reports behind the guide: the first two
-archived verbatim from their dispatch outputs on 2026-11-18 (the
-working copies lived in a scratch directory that does not survive
-reboots), the third written in place by its dispatch on 2026-11-23.
-Each includes its own sources table, dead-end log, and unknowns
-section; the distilled findings live one directory up, and
-[../references.md](../references.md) merges the citation lists.
+Reviewed on 2026-12-04. These pages distinguish product documentation,
+what was observed on Codex CLI, and choices to validate with fixtures.
 
-- [glm53-optimization-report.md](glm53-optimization-report.md): 42
-  sources on GLM-5.3 / GLM-5.3-Flash optimization, plan mechanics, and
-  known bugs.
-- [harness-optimization-report.md](harness-optimization-report.md): 31
-  sources on agentic-harness and subagent-fleet design prior art.
-- [glm54-release-assessment.md](glm54-release-assessment.md): 20
-  sources on GLM-5.4 release-day facts, Coding Plan economics, the
-  marathon-thinking record, and the absence of published benchmarks.
+| Question | Evidence |
+| --- | --- |
+| Which model and effort belong on each job? | [Model routing](model-routing.md) |
+| What belongs in global guidance, a skill, a profile, or a plugin? | [Codex setup](codex-setup.md) |
+
+## What worked locally
+
+Codex CLI 0.143.0 rejected GPT-6.2 Sol and GPT-6 Luna. GPT-5.6 Terra and
+GPT-6 Astra asked for a newer client. GPT-5.5 appeared in the CLI's raw
+catalog, but the account rejected a request for it. A catalog row alone
+could not verify access on this client.
+
+A scratch run with Codex CLI 0.174.0 accepted GPT-6.2 Sol and discovered
+the repo's Dragon routing skill. The dispatch tool in that run had no
+named-profile selector. A second read-only canary took the inline route
+and returned the expected marker at `sentinel.txt:1`. The named dispatch
+and model-quality comparisons still need a client that exposes profile
+selection. The test preserved the installed CLI and user config.
+
+## Evaluate a routing change
+
+1. Start with a frozen repo revision or public source set and a short brief.
+   Use a clean control, a planted finding, and an unavailable evidence case.
+2. Run the candidates on identical inputs with the same tool access. Record
+   the actual model and effort if the surface exposes them, elapsed time,
+   and token usage when reported.
+3. Grade the findings against primary evidence. Count missed findings,
+   incorrect certifications, and unsupported citations. To replace a
+   judgment profile, require zero incorrect certifications on the control
+   and recall at least as good as the current profile.
+4. Record structural tests, live canaries, and blocked runs separately.
+   A valid TOML file proves its shape. A live canary must show that the
+   named role was dispatched and returned the requested evidence.
+
+The [existing eval fixtures](../../../evals/README.md) provide a starting
+shape. The GLM measurements are preserved in the [ZCode guide](../../zcode-guide/research/README.md).
+They do not set Codex model defaults.

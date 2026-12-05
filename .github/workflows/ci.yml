@@ -2,7 +2,7 @@ name: ci
 
 on:
   push:
-    branches: [main]
+    branches: [main, codex/dragon-agents]
   pull_request:
   workflow_dispatch:
 
@@ -26,6 +26,8 @@ jobs:
           python-version: "3.14"
       - name: Validate plugin structure
         run: python scripts/validate.py
+      - name: Validate Codex roles and routes
+        run: python scripts/validate_codex.py
       - name: Charter-bump gate (diff vs base)
         run: |
           if [ "${{ github.event_name }}" = "pull_request" ]; then
