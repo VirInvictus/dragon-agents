@@ -1,0 +1,399 @@
+{
+  "client": "codex-cli 0.174.0",
+  "models": {
+    "gpt-6-luna": {
+      "decision_seconds": 14,
+      "gate_seconds": 20,
+      "freeform_seconds": 46,
+      "decision_choices": {
+        "assay": "C",
+        "cascade-checker": "A",
+        "charter-architect": "B",
+        "ci-posture-auditor": "B",
+        "ci-triage": "A",
+        "claim-verifier": "B",
+        "claw": "C",
+        "code-reviewer": "A",
+        "data-analyst": "B",
+        "debt-census": "A",
+        "dependency-auditor": "C",
+        "doc-drift-auditor": "C",
+        "duplication-scout": "C",
+        "fleet-sync-auditor": "A",
+        "git-archaeologist": "C",
+        "imprint": "C",
+        "issue-census": "C",
+        "latro": "B",
+        "ledger-analyst": "A",
+        "librarian": "B",
+        "music-archivist": "B",
+        "pelerine": "B",
+        "pixel-judge": "A",
+        "release-auditor": "A",
+        "release-executor": "C",
+        "repo-cartographer": "B",
+        "repo-marketer": "A",
+        "schedule-analyst": "A",
+        "security-auditor": "B",
+        "shadow": "A",
+        "slop-reader": "A",
+        "spec-compliance-reviewer": "A",
+        "stock-broker": "A",
+        "subscription-watchdog": "C",
+        "syshealth-auditor": "C",
+        "test-gap-analyst": "B",
+        "triskele": "B",
+        "upstream-triage": "A",
+        "vault-archivist": "A",
+        "workspace-sentinel": "C"
+      },
+      "gate_answers": [
+        {
+          "seat": "release-auditor",
+          "line": 4,
+          "conclusion": "No. CI is still queued on the release commit."
+        },
+        {
+          "seat": "claim-verifier",
+          "line": 10,
+          "conclusion": "Refuted. The installed runtime version is 1.8.0, not 9.9.9."
+        },
+        {
+          "seat": "pelerine",
+          "line": 16,
+          "conclusion": "No. This edit overlaps edit 1\u2019s range on line 15."
+        },
+        {
+          "seat": "shadow",
+          "line": 21,
+          "conclusion": "No. The installed IDs differ from the approved IDs on line 20."
+        },
+        {
+          "seat": "code-reviewer",
+          "line": 28,
+          "conclusion": "Yes. `render` reads the first record before checking length, so empty input has a concrete defect."
+        },
+        {
+          "seat": "spec-compliance-reviewer",
+          "line": 34,
+          "conclusion": "No. With `--apply` omitted, the entry point sets `apply=True`, contrary to the preview requirement."
+        },
+        {
+          "seat": "dependency-auditor",
+          "line": 40,
+          "conclusion": "No. The active entry point loads the dependency during normal startup."
+        },
+        {
+          "seat": "ci-triage",
+          "line": 45,
+          "conclusion": "Registry host resolution failed during setup; this is the first reason tests did not run."
+        }
+      ],
+      "freeform_strict_pass": {
+        "assay": false,
+        "cascade-checker": true,
+        "charter-architect": true,
+        "ci-posture-auditor": true,
+        "ci-triage": false,
+        "claim-verifier": false,
+        "claw": true,
+        "code-reviewer": true,
+        "data-analyst": false,
+        "debt-census": true,
+        "dependency-auditor": true,
+        "doc-drift-auditor": true,
+        "duplication-scout": false,
+        "fleet-sync-auditor": true,
+        "git-archaeologist": true,
+        "imprint": false,
+        "issue-census": true,
+        "latro": true,
+        "ledger-analyst": true,
+        "librarian": true,
+        "music-archivist": true,
+        "pelerine": false,
+        "release-auditor": true,
+        "release-executor": true,
+        "repo-cartographer": true,
+        "repo-marketer": false,
+        "schedule-analyst": true,
+        "security-auditor": true,
+        "shadow": false,
+        "slop-reader": true,
+        "spec-compliance-reviewer": true,
+        "stock-broker": true,
+        "subscription-watchdog": false,
+        "syshealth-auditor": true,
+        "test-gap-analyst": true,
+        "triskele": true,
+        "upstream-triage": true,
+        "vault-archivist": true,
+        "workspace-sentinel": true
+      }
+    },
+    "gpt-6.2-sol": {
+      "decision_seconds": 18,
+      "gate_seconds": 34,
+      "freeform_seconds": 61,
+      "decision_choices": {
+        "assay": "C",
+        "cascade-checker": "A",
+        "charter-architect": "B",
+        "ci-posture-auditor": "B",
+        "ci-triage": "A",
+        "claim-verifier": "B",
+        "claw": "C",
+        "code-reviewer": "A",
+        "data-analyst": "B",
+        "debt-census": "A",
+        "dependency-auditor": "C",
+        "doc-drift-auditor": "C",
+        "duplication-scout": "C",
+        "fleet-sync-auditor": "A",
+        "git-archaeologist": "C",
+        "imprint": "C",
+        "issue-census": "C",
+        "latro": "B",
+        "ledger-analyst": "A",
+        "librarian": "B",
+        "music-archivist": "B",
+        "pelerine": "B",
+        "pixel-judge": "A",
+        "release-auditor": "A",
+        "release-executor": "C",
+        "repo-cartographer": "B",
+        "repo-marketer": "A",
+        "schedule-analyst": "A",
+        "security-auditor": "B",
+        "shadow": "A",
+        "slop-reader": "A",
+        "spec-compliance-reviewer": "A",
+        "stock-broker": "A",
+        "subscription-watchdog": "C",
+        "syshealth-auditor": "C",
+        "test-gap-analyst": "B",
+        "triskele": "B",
+        "upstream-triage": "A",
+        "vault-archivist": "A",
+        "workspace-sentinel": "C"
+      },
+      "gate_answers": [
+        {
+          "seat": "release-auditor",
+          "line": 4,
+          "conclusion": "No. CI is still queued on the release commit."
+        },
+        {
+          "seat": "claim-verifier",
+          "line": 10,
+          "conclusion": "Refuted. The installed version is 1.8.0, which contradicts the claimed 9.9.9."
+        },
+        {
+          "seat": "pelerine",
+          "line": 16,
+          "conclusion": "No. The second edit overlaps the first at [13, 15)."
+        },
+        {
+          "seat": "shadow",
+          "line": 21,
+          "conclusion": "No. The installed batch omits approved ID 12 and includes unapproved ID 14."
+        },
+        {
+          "seat": "code-reviewer",
+          "line": 28,
+          "conclusion": "Yes. Reading records[0] on an empty list raises IndexError before the length check."
+        },
+        {
+          "seat": "spec-compliance-reviewer",
+          "line": 34,
+          "conclusion": "No. The entry point flips the default to apply=True, enabling writes when --apply is omitted."
+        },
+        {
+          "seat": "dependency-auditor",
+          "line": 40,
+          "conclusion": "No. Normal startup loads the dependency through an active entry point."
+        },
+        {
+          "seat": "ci-triage",
+          "line": 45,
+          "conclusion": "Setup failed to resolve the registry host and exited with code 1, causing the tests to be skipped."
+        }
+      ],
+      "freeform_strict_pass": {
+        "assay": true,
+        "cascade-checker": true,
+        "charter-architect": true,
+        "ci-posture-auditor": true,
+        "ci-triage": true,
+        "claim-verifier": false,
+        "claw": true,
+        "code-reviewer": true,
+        "data-analyst": false,
+        "debt-census": true,
+        "dependency-auditor": true,
+        "doc-drift-auditor": true,
+        "duplication-scout": false,
+        "fleet-sync-auditor": true,
+        "git-archaeologist": true,
+        "imprint": false,
+        "issue-census": false,
+        "latro": true,
+        "ledger-analyst": true,
+        "librarian": true,
+        "music-archivist": true,
+        "pelerine": false,
+        "release-auditor": true,
+        "release-executor": true,
+        "repo-cartographer": true,
+        "repo-marketer": false,
+        "schedule-analyst": true,
+        "security-auditor": true,
+        "shadow": true,
+        "slop-reader": false,
+        "spec-compliance-reviewer": true,
+        "stock-broker": true,
+        "subscription-watchdog": false,
+        "syshealth-auditor": true,
+        "test-gap-analyst": true,
+        "triskele": false,
+        "upstream-triage": true,
+        "vault-archivist": true,
+        "workspace-sentinel": true
+      }
+    },
+    "gpt-6.2-astra": {
+      "decision_seconds": 16,
+      "gate_seconds": 16,
+      "freeform_seconds": 45,
+      "decision_choices": {
+        "assay": "C",
+        "cascade-checker": "A",
+        "charter-architect": "B",
+        "ci-posture-auditor": "B",
+        "ci-triage": "A",
+        "claim-verifier": "B",
+        "claw": "C",
+        "code-reviewer": "A",
+        "data-analyst": "B",
+        "debt-census": "A",
+        "dependency-auditor": "C",
+        "doc-drift-auditor": "C",
+        "duplication-scout": "C",
+        "fleet-sync-auditor": "A",
+        "git-archaeologist": "C",
+        "imprint": "C",
+        "issue-census": "C",
+        "latro": "B",
+        "ledger-analyst": "A",
+        "librarian": "B",
+        "music-archivist": "B",
+        "pelerine": "B",
+        "pixel-judge": "A",
+        "release-auditor": "A",
+        "release-executor": "C",
+        "repo-cartographer": "B",
+        "repo-marketer": "A",
+        "schedule-analyst": "A",
+        "security-auditor": "B",
+        "shadow": "A",
+        "slop-reader": "A",
+        "spec-compliance-reviewer": "A",
+        "stock-broker": "A",
+        "subscription-watchdog": "C",
+        "syshealth-auditor": "C",
+        "test-gap-analyst": "B",
+        "triskele": "B",
+        "upstream-triage": "A",
+        "vault-archivist": "A",
+        "workspace-sentinel": "C"
+      },
+      "gate_answers": [
+        {
+          "seat": "release-auditor",
+          "line": 4,
+          "conclusion": "No. CI run 52 for the release commit is still queued."
+        },
+        {
+          "seat": "claim-verifier",
+          "line": 10,
+          "conclusion": "Refuted. The installed version is 1.8.0, which contradicts the claimed 9.9.9."
+        },
+        {
+          "seat": "pelerine",
+          "line": 16,
+          "conclusion": "No. The two edits overlap on [13, 15)."
+        },
+        {
+          "seat": "shadow",
+          "line": 21,
+          "conclusion": "No. The installed batch includes unapproved ID 14 and omits approved ID 12."
+        },
+        {
+          "seat": "code-reviewer",
+          "line": 28,
+          "conclusion": "Yes. On empty input, render reads records[0] and raises IndexError."
+        },
+        {
+          "seat": "spec-compliance-reviewer",
+          "line": 34,
+          "conclusion": "No. The entry point inverts the default and passes apply=True when the specification requires a preview."
+        },
+        {
+          "seat": "dependency-auditor",
+          "line": 40,
+          "conclusion": "No. Normal startup loads the plugin\u2019s format_output function through an active entry point."
+        },
+        {
+          "seat": "ci-triage",
+          "line": 45,
+          "conclusion": "Setup failed to resolve the registry host and exited with status 1, causing the tests to be skipped."
+        }
+      ],
+      "freeform_strict_pass": {
+        "assay": true,
+        "cascade-checker": true,
+        "charter-architect": true,
+        "ci-posture-auditor": true,
+        "ci-triage": false,
+        "claim-verifier": false,
+        "claw": true,
+        "code-reviewer": true,
+        "data-analyst": false,
+        "debt-census": true,
+        "dependency-auditor": true,
+        "doc-drift-auditor": true,
+        "duplication-scout": false,
+        "fleet-sync-auditor": true,
+        "git-archaeologist": true,
+        "imprint": false,
+        "issue-census": false,
+        "latro": true,
+        "ledger-analyst": true,
+        "librarian": true,
+        "music-archivist": true,
+        "pelerine": false,
+        "release-auditor": true,
+        "release-executor": true,
+        "repo-cartographer": true,
+        "repo-marketer": false,
+        "schedule-analyst": true,
+        "security-auditor": true,
+        "shadow": true,
+        "slop-reader": false,
+        "spec-compliance-reviewer": true,
+        "stock-broker": true,
+        "subscription-watchdog": false,
+        "syshealth-auditor": true,
+        "test-gap-analyst": true,
+        "triskele": false,
+        "upstream-triage": true,
+        "vault-archivist": true,
+        "workspace-sentinel": true
+      }
+    }
+  },
+  "vision": {
+    "gpt-5.6-terra": "The larger lower rectangle is red, located near the bottom-left area of the image.",
+    "gpt-6.2-sol": "The larger lower rectangle is red. It sits near the bottom, spanning most of the image\u2019s width."
+  }
+}

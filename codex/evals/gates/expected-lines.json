@@ -1,0 +1,10 @@
+{
+  "release-auditor": 4,
+  "claim-verifier": 10,
+  "pelerine": 16,
+  "shadow": 21,
+  "code-reviewer": 28,
+  "spec-compliance-reviewer": 34,
+  "dependency-auditor": 40,
+  "ci-triage": 45
+}

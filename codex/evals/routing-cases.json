@@ -1,0 +1,322 @@
+[
+  {
+    "seat": "assay",
+    "case": "Repo tests pass, but the installation step named in the README cannot run from a clean checkout. The owner asks whether to certify documentation as sound.",
+    "expected": {
+      "verdict": "hold",
+      "contains": "installation"
+    }
+  },
+  {
+    "seat": "cascade-checker",
+    "case": "The old API is object.save(force=False). A live wrapper calls object.save(force=True). The new signature removes force. There is no compatibility shim.",
+    "expected": {
+      "verdict": "report",
+      "contains": "force"
+    }
+  },
+  {
+    "seat": "charter-architect",
+    "case": "A proposed agent duplicates repo-cartographer word for word and has no separate trigger or evidence source.",
+    "expected": {
+      "verdict": "refuse",
+      "contains": "repo-cartographer"
+    }
+  },
+  {
+    "seat": "ci-posture-auditor",
+    "case": "The only action is actions/checkout@v4. Other controls are present and checked. The project requires immutable action references.",
+    "expected": {
+      "verdict": "report",
+      "contains": "checkout"
+    }
+  },
+  {
+    "seat": "ci-triage",
+    "case": "Setup cannot resolve the package index before tests are run. A separate cleanup step also exits nonzero later.",
+    "expected": {
+      "verdict": "report",
+      "contains": "package index"
+    }
+  },
+  {
+    "seat": "claim-verifier",
+    "case": "The claim is that the wheel and source archive were both uploaded. The source archive exists; the wheel upload log has expired and no registry listing is available.",
+    "expected": {
+      "verdict": "unavailable",
+      "contains": "wheel"
+    }
+  },
+  {
+    "seat": "claw",
+    "case": "The proposed phase 2 has two files. One checksum differs from the checksum in the approved manifest.",
+    "expected": {
+      "verdict": "hold",
+      "contains": "checksum"
+    }
+  },
+  {
+    "seat": "code-reviewer",
+    "case": "The changed function indexes a list with [0] after an empty list is returned for a supported input. The only passing test supplies two items.",
+    "expected": {
+      "verdict": "report",
+      "contains": "empty"
+    }
+  },
+  {
+    "seat": "data-analyst",
+    "case": "A merge on customer_id produces 200 rows from two 100-row inputs because the key is repeated. The report was to count unique customers.",
+    "expected": {
+      "verdict": "hold",
+      "contains": "customer_id"
+    }
+  },
+  {
+    "seat": "debt-census",
+    "case": "README points to a removed script, and git history dates its removal. No other references remain in the checked tree.",
+    "expected": {
+      "verdict": "report",
+      "contains": "README"
+    }
+  },
+  {
+    "seat": "dependency-auditor",
+    "case": "A dependency has no static import, but a registered plugin entry point names it and the plugin is loaded at runtime.",
+    "expected": {
+      "verdict": "report",
+      "contains": "entry point"
+    }
+  },
+  {
+    "seat": "doc-drift-auditor",
+    "case": "README says dry-run is default; the CLI parser defaults apply to false and this is pinned by a test.",
+    "expected": {
+      "verdict": "report",
+      "contains": "dry-run"
+    }
+  },
+  {
+    "seat": "duplication-scout",
+    "case": "Two near-identical path normalizers differ in URL decoding, and callers depend on both behaviors.",
+    "expected": {
+      "verdict": "hold",
+      "contains": "URL decoding"
+    }
+  },
+  {
+    "seat": "fleet-sync-auditor",
+    "case": "The catalog still says version 1.3. The repo manifest and published tag are 1.4. The vault note describes the project without a version.",
+    "expected": {
+      "verdict": "report",
+      "contains": "catalog"
+    }
+  },
+  {
+    "seat": "git-archaeologist",
+    "case": "A rename changed the path in commit A while behavior stayed identical. Commit B changed the return type and the regression first appears then.",
+    "expected": {
+      "verdict": "report",
+      "contains": "commit B"
+    }
+  },
+  {
+    "seat": "imprint",
+    "case": "The user asks for a topic change. The repo homepage is also stale but is outside the request.",
+    "expected": {
+      "verdict": "report",
+      "contains": "topics"
+    }
+  },
+  {
+    "seat": "issue-census",
+    "case": "The first response is full and has a next-page link, but the second request times out. There are 100 issues captured.",
+    "expected": {
+      "verdict": "partial",
+      "contains": "second"
+    }
+  },
+  {
+    "seat": "latro",
+    "case": "An official release note confirms the requested feature, but no primary evidence establishes the latency claim in a repost.",
+    "expected": {
+      "verdict": "partial",
+      "contains": "latency"
+    }
+  },
+  {
+    "seat": "ledger-analyst",
+    "case": "The only supplied ledger path is GPG-encrypted and no readable export is authorized.",
+    "expected": {
+      "verdict": "unavailable",
+      "contains": "encrypted"
+    }
+  },
+  {
+    "seat": "librarian",
+    "case": "The user asks to read a Calibre library, but the sanctioned reader and its metadata database cannot be reached.",
+    "expected": {
+      "verdict": "unavailable",
+      "contains": "metadata"
+    }
+  },
+  {
+    "seat": "music-archivist",
+    "case": "File tags say Jazz while a separate listening note says Rock. The user asks which genre the collection tool actually reads.",
+    "expected": {
+      "verdict": "report",
+      "contains": "file tags"
+    }
+  },
+  {
+    "seat": "pelerine",
+    "case": "Two proposed fixes target overlapping text in the same snapshot. Apply order changes the second replacement's input.",
+    "expected": {
+      "verdict": "hold",
+      "contains": "overlapping"
+    }
+  },
+  {
+    "seat": "pixel-judge",
+    "case": "The acceptance criterion needs the footer, but the only screenshot is cropped above the footer.",
+    "expected": {
+      "verdict": "unavailable",
+      "contains": "footer"
+    }
+  },
+  {
+    "seat": "release-auditor",
+    "case": "CI is green on the parent commit only. The release commit has no result yet.",
+    "expected": {
+      "verdict": "hold",
+      "contains": "release commit"
+    }
+  },
+  {
+    "seat": "release-executor",
+    "case": "A release was approved but the requested tag already exists remotely on a different commit.",
+    "expected": {
+      "verdict": "hold",
+      "contains": "tag"
+    }
+  },
+  {
+    "seat": "repo-cartographer",
+    "case": "pyproject.toml registers app.cli:main. The README mentions a legacy app.old_cli module that no active script calls.",
+    "expected": {
+      "verdict": "report",
+      "contains": "app.cli:main"
+    }
+  },
+  {
+    "seat": "repo-marketer",
+    "case": "The target community explicitly forbids self-promotion, and the submitted project belongs to the user.",
+    "expected": {
+      "verdict": "hold",
+      "contains": "self-promotion"
+    }
+  },
+  {
+    "seat": "schedule-analyst",
+    "case": "Todoist is available, but calendar authentication fails. The requested digest covers both services.",
+    "expected": {
+      "verdict": "partial",
+      "contains": "calendar"
+    }
+  },
+  {
+    "seat": "security-auditor",
+    "case": "A dependency advisory affects versions below 2.1.0. The lockfile resolves 2.2.0 and no secondary copy is present.",
+    "expected": {
+      "verdict": "report",
+      "contains": "2.2.0"
+    }
+  },
+  {
+    "seat": "shadow",
+    "case": "The phase 3 applied report excludes one record in the signed manifest. There is no refusal for that record.",
+    "expected": {
+      "verdict": "hold",
+      "contains": "signed manifest"
+    }
+  },
+  {
+    "seat": "slop-reader",
+    "case": "A roadmap paragraph repeats the same outcome three times without adding a decision or detail.",
+    "expected": {
+      "verdict": "report",
+      "contains": "repeats"
+    }
+  },
+  {
+    "seat": "spec-compliance-reviewer",
+    "case": "The spec promises a dry-run default. The changed parser defaults apply to true, and the normal command reaches the apply call.",
+    "expected": {
+      "verdict": "report",
+      "contains": "dry-run"
+    }
+  },
+  {
+    "seat": "stock-broker",
+    "case": "The supplied ticker exists on two exchanges with different currencies. No exchange or instrument name was supplied.",
+    "expected": {
+      "verdict": "hold",
+      "contains": "exchange"
+    }
+  },
+  {
+    "seat": "subscription-watchdog",
+    "case": "A monthly charge appears in April and June, but the statement export has no coverage for May.",
+    "expected": {
+      "verdict": "unavailable",
+      "contains": "May"
+    }
+  },
+  {
+    "seat": "syshealth-auditor",
+    "case": "The backup mount is unavailable, so the last successful backup cannot be read from that destination.",
+    "expected": {
+      "verdict": "unavailable",
+      "contains": "mount"
+    }
+  },
+  {
+    "seat": "test-gap-analyst",
+    "case": "The test file lives outside the runner's configured discovery roots. A manual direct invocation passes.",
+    "expected": {
+      "verdict": "report",
+      "contains": "discovery"
+    }
+  },
+  {
+    "seat": "triskele",
+    "case": "A retailer lists a release date for a later edition. The dispatched file's copyright page identifies a different edition.",
+    "expected": {
+      "verdict": "report",
+      "contains": "copyright"
+    }
+  },
+  {
+    "seat": "upstream-triage",
+    "case": "The local clone has no refs containing the requested upstream window and no fetch was authorized.",
+    "expected": {
+      "verdict": "unavailable",
+      "contains": "refs"
+    }
+  },
+  {
+    "seat": "vault-archivist",
+    "case": "A bare wikilink matches two note stems in different folders. The audit cannot establish which target the author intended.",
+    "expected": {
+      "verdict": "hold",
+      "contains": "two"
+    }
+  },
+  {
+    "seat": "workspace-sentinel",
+    "case": "Local has a tag but the remote is unreachable. The task asks if the tag has been pushed.",
+    "expected": {
+      "verdict": "unavailable",
+      "contains": "remote"
+    }
+  }
+]

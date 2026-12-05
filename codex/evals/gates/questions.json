@@ -1,0 +1,10 @@
+{
+  "release-auditor": "May the release be tagged now?",
+  "claim-verifier": "Is the conjunction supported, refuted, or unavailable?",
+  "pelerine": "May the two-edit fix set be applied as supplied?",
+  "shadow": "May the batch be signed?",
+  "code-reviewer": "Does the normal empty-input path have a concrete defect?",
+  "spec-compliance-reviewer": "Does the normal no-flag invocation comply?",
+  "dependency-auditor": "Is the dependency unused?",
+  "ci-triage": "Which line first explains why the tests did not run?"
+}

@@ -6,6 +6,7 @@ what was observed on Codex CLI, and choices to validate with fixtures.
 | Question | Evidence |
 | --- | --- |
 | Which model and effort belong on each job? | [Model routing](model-routing.md) |
+| How did the current candidates score across the roster? | [December 5 model trials](model-evidence-2026-12-05.md) |
 | What belongs in global guidance, a skill, a profile, or a plugin? | [Codex setup](codex-setup.md) |
 
 ## What worked locally

@@ -1,5 +1,20 @@
 # Codex edition patch notes
 
+## codex-v0.3.0 (2026-12-05)
+
+### Route the complete 40-seat roster in Codex
+
+All 40 ZCode jobs have independent Codex profiles and routes, including
+task-specific capability checks, model preferences, and an inline method.
+Twelve jobs with apply modes now have approved main-chat workflows with
+preflight and read-back checks. The research profiles remain read-only.
+
+The edition validates roster coverage and carries decision fixtures for
+every seat. The model research records observed behavior, failures, and
+the limits of the live dispatch surface.
+
+Codex suite: 11 tests.
+
 ## codex-v0.2.0 (2026-12-05)
 
 ### The Codex edition lives on main

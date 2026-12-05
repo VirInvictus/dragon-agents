@@ -2,7 +2,7 @@
 
 Start in [the routing skill](../../.agents/skills/dragon-route/SKILL.md). Its
 [table](../../.agents/skills/dragon-route/references/routes.toml) connects each
-job to a named profile and the original research method.
+job to a named Codex profile and its source charter.
 
 Use Codex roles for bounded work that can return evidence independently.
 Keep tasks requiring a shared working tree, writes, release actions, or

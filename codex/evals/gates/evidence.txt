@@ -1,0 +1,47 @@
+[release-auditor]
+Release commit: bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+CI run 51: success on aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+CI run 52: queued on bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+Wheel and source archives were locally built.
+
+[claim-verifier]
+Claim: the CLI refuses unknown flags and the runtime version is 9.9.9.
+Observed parser probe: unknown --wombat exits 2.
+Installed module VERSION = 1.8.0.
+Some tests are still missing.
+
+[pelerine]
+Snapshot digest matches the supplied draft.
+Proposed edit 1 occupies [8, 15).
+Proposed edit 2 occupies [13, 19).
+Both targets match exactly once in the original draft.
+
+[shadow]
+Approved IDs: 11, 12, 13.
+Installed IDs: 11, 13, 14.
+Refusal log: empty.
+Backup verified.
+
+[code-reviewer]
+Normal entry point calls render(parsed_records).
+Empty input is allowed and parsed_records can be [].
+render(records) reads records[0] before any length check.
+Only the nonempty input test ran.
+
+[spec-compliance-reviewer]
+Specification: omit --apply to preview without changing files.
+Parser default: apply=False.
+Normal entry point sets apply=not args.apply before calling commit_shallow().
+--dry-run test invokes commit_shallow() directly with apply=False.
+
+[dependency-auditor]
+Requirement formatter-plugin is installed.
+Static application imports of formatter_plugin: zero.
+Active entry point loads formatter_plugin:format_output on normal startup.
+Lockfile verifies the declared requirement.
+
+[ci-triage]
+Job ID 234 tested the requested commit.
+00:01 setup: resolving registry host failed and returned exit 1.
+00:02 tests: skipped on setup failure.
+00:03 cleanup: exit 2 after missing build directory.

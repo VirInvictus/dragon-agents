@@ -1,6 +1,6 @@
 ---
 name: dragon-route
-description: Route Codex research, unfamiliar repo mapping, issue census, CI triage, claim verification, and release audits to a Dragon Agents role or its inline method.
+description: Route Codex research, or route a named Dragon job, from repository audits to intake and collection work to a Dragon Agents role or its inline method.
 ---
 
 # Dragon Agents routing
@@ -31,13 +31,19 @@ responsible for the decision, implementation, tests, and release.
    part, once, with a narrower brief if it helps. Use the inline method if
    the route is still blocked. State which evidence could not be recovered.
 
-The recorded method paths refer to the Dragon Agents repository root. Read
-the relevant method for its evidence checklist. For Codex, apply only the
-research method and output shape. Tool lists, write seats, publication
-grants, and ZCode recovery commands in those charters belong to ZCode.
-In particular, the source researcher returns material to the main chat
-instead of writing Latro's report, and a release audit returns evidence for
-the main chat's release decision.
+The route's method is the Codex TOML profile, relative to the Codex edition.
+Its `developer_instructions` are also the inline method. The route's source
+points to the corresponding ZCode charter for provenance. Codex applies its
+own permissions and output contract.
+
+When a request includes writes, open [main-chat apply workflows](references/apply-workflows.md).
+Run the named workflow only after confirming the explicit scope, authority,
+required tools, and read-back steps. A research role returns its evidence
+and plan with no changes. A role with no apply entry has no write lane.
+
+The resolver is an optional read-only check. Use it with evidence of the
+current surface's capabilities. A role requiring several inputs can run
+inline with a partial result when only some inputs are reachable.
 
 When the chat can't select installed profiles, do the work inline with
 those methods. Do not report that a named profile or model ran unless the

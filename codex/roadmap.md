@@ -1,33 +1,29 @@
 # Dragon Agents for Codex roadmap
 
-This directory carries the Codex edition's plan. Both editions ship from
-`main`, with separate [ZCode charters and roadmap](../zcode/roadmap.md).
+Both editions ship from `main`. The [ZCode plan](../zcode/roadmap.md)
+tracks the separate marketplace plugin.
 
-## First release
+## Shipped
 
-- [x] Port six research seats and map their jobs to named Codex profiles.
-- [x] Provide the Dragon routing skill and an inline path for unavailable roles.
-- [x] Give the branch independent CI, versioning, and release metadata.
-- [x] Document Codex routing, permissions, instruction discovery, and plugin selection.
-- [ ] Record enough repeated live evaluations to promote the initial model choices.
+- `codex-v0.1.0`, 2026-12-04. Six-role pilot, routing skill, and Codex guide.
+- `codex-v0.2.0`, 2026-12-05. Moved the Codex and ZCode editions onto main.
+- `codex-v0.3.0`, 2026-12-05. Ported 40 jobs and 12 apply workflows, with
+  capability routing and one decision fixture per job.
 
-## Next candidates
+## Open
 
-- Compare Luna and Sol on the same cartography and census fixtures. Add Sol
-  versus Astra on claim verification only where a wrong verdict would
-  change the release or engineering decision.
-- Add test-gap analysis and downstream API checks when real work shows a
-  distinct trigger and a measurable context benefit. Reuse the established
-  fixture format and log false certifications.
-- Exercise interrupted-agent recovery in each supported desktop or CLI
-  surface before documenting a recovery command as reliable.
-- Evaluate distribution as an installable skill plugin if there is demand
-  beyond a project checkout and personal TOML installation. Verify how the
-  target client discovers named agents before packaging.
+- Run a named-profile launch on a host that exposes the selector. Verify
+  selected role, model, effort, required tools, and permission behavior.
+- Add harder real-job comparisons where errors would cause a wrong release
+  or write. Use scratch fixtures and compare candidates with the same briefs,
+  effort, tools, and permission mode. Promote pins only on repeatable evidence.
+- Exercise interrupted-agent recovery with the supported desktop and CLI
+  controls before relying on a specific restart command.
+- Revisit publishing a reusable plugin when the target clients can discover
+  both the skill and native profiles from its installation.
 
-## Rules for expanding the roster
+## Roster changes
 
-Each role needs a distinct job, bounded evidence, and a case that shows what
-the role catches. Keep permissions with the parent session, control model
-defaults in the profiles, and update tests when the routing table changes.
-Prefer a project or workflow rule for mechanical checks that CI can enforce.
+Each role needs a distinct job, bounded evidence, and a fixture that shows
+what the role catches. Keep permissions with the parent session and record
+client differences and measured results in the research guide.

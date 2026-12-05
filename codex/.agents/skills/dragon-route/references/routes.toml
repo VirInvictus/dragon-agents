@@ -1,35 +1,377 @@
-[routes.repo-cartography]
-profile = "dragon-repo-cartographer"
-preferred_models = ["gpt-6-luna", "gpt-6.2-sol"]
-method = "zcode/agents/repo-cartographer.md"
-use_for = "Find entry points, module boundaries, and tests in an unfamiliar repository."
+[routes.assay]
+profile = "dragon-assay"
+method = ".codex/agents/dragon-assay.toml"
+source = "zcode/agents/assay.md"
+preferred_models = ["gpt-6.2-sol", "gpt-6.2-astra"]
+requires = ["repo", "public-web"]
+evaluation_group = "deep"
+use_for = "Grade a repository or a concrete idea against the stated criteria."
+apply = "assay"
 
-[routes.source-research]
-profile = "dragon-source-researcher"
-preferred_models = ["gpt-6.2-sol"]
-method = "zcode/agents/latro.md"
-use_for = "Research a scoped question using primary public sources. Return citations and evidence."
+[routes.cascade-checker]
+profile = "dragon-cascade-checker"
+method = ".codex/agents/dragon-cascade-checker.toml"
+source = "zcode/agents/cascade-checker.md"
+preferred_models = ["gpt-6.2-sol", "gpt-6.2-astra"]
+requires = ["repo"]
+evaluation_group = "deep"
+use_for = "Trace a specified shared change through named downstream repositories."
 
-[routes.issue-census]
-profile = "dragon-issue-census"
-preferred_models = ["gpt-6-luna", "gpt-6.2-sol"]
-method = "zcode/agents/issue-census.md"
-use_for = "Inventory open issues, distinguish pull requests, and flag evidence-backed duplicates or shipped fixes."
+[routes.charter-architect]
+profile = "dragon-charter-architect"
+method = ".codex/agents/dragon-charter-architect.toml"
+source = "zcode/agents/charter-architect.md"
+preferred_models = ["gpt-6.2-sol", "gpt-6.2-astra"]
+requires = ["repo"]
+evaluation_group = "deep"
+use_for = "Design a bounded new research role and test its useful boundary."
+apply = "charter-architect"
+
+[routes.ci-posture-auditor]
+profile = "dragon-ci-posture-auditor"
+method = ".codex/agents/dragon-ci-posture-auditor.toml"
+source = "zcode/agents/ci-posture-auditor.md"
+preferred_models = ["gpt-6.2-sol", "gpt-6.2-astra"]
+requires = ["repo"]
+evaluation_group = "judgment"
+use_for = "Audit CI controls and identify the smallest justified change."
+apply = "ci-posture-auditor"
 
 [routes.ci-triage]
 profile = "dragon-ci-triage"
-preferred_models = ["gpt-6.2-sol"]
-method = "zcode/agents/ci-triage.md"
-use_for = "Trace a failing job to the first decisive diagnostic on the exact commit."
+method = ".codex/agents/dragon-ci-triage.toml"
+source = "zcode/agents/ci-triage.md"
+preferred_models = ["gpt-6.2-sol", "gpt-6.2-astra"]
+requires = ["github-read"]
+evaluation_group = "judgment"
+use_for = "Find the earliest causal CI failure on an exact commit."
 
-[routes.claim-verification]
+[routes.claim-verifier]
 profile = "dragon-claim-verifier"
-preferred_models = ["gpt-6.2-sol"]
-method = "zcode/agents/claim-verifier.md"
-use_for = "Check claims against primary evidence before a decision depends on them."
+method = ".codex/agents/dragon-claim-verifier.toml"
+source = "zcode/agents/claim-verifier.md"
+preferred_models = ["gpt-6.2-sol", "gpt-6.2-astra"]
+requires = ["repo"]
+evaluation_group = "deep"
+use_for = "Verify consequential claims against primary artifacts."
 
-[routes.release-audit]
+[routes.claw]
+profile = "dragon-claw"
+method = ".codex/agents/dragon-claw.toml"
+source = "zcode/agents/claw.md"
+preferred_models = ["gpt-6.2-sol", "gpt-6.2-astra"]
+requires = ["calibre"]
+evaluation_group = "deep"
+use_for = "Prepare or verify a gated Calibre acquisition phase."
+apply = "claw"
+
+[routes.code-reviewer]
+profile = "dragon-code-reviewer"
+method = ".codex/agents/dragon-code-reviewer.toml"
+source = "zcode/agents/code-reviewer.md"
+preferred_models = ["gpt-6.2-sol", "gpt-6.2-astra"]
+requires = ["repo"]
+evaluation_group = "deep"
+use_for = "Review a diff for behavioral defects, regression risk, and missing tests."
+
+[routes.data-analyst]
+profile = "dragon-data-analyst"
+method = ".codex/agents/dragon-data-analyst.toml"
+source = "zcode/agents/data-analyst.md"
+preferred_models = ["gpt-6.2-sol", "gpt-6.2-astra"]
+requires = ["local-data"]
+evaluation_group = "judgment"
+use_for = "Analyze explicitly named local data with reproducible queries."
+
+[routes.debt-census]
+profile = "dragon-debt-census"
+method = ".codex/agents/dragon-debt-census.toml"
+source = "zcode/agents/debt-census.md"
+preferred_models = ["gpt-6-luna", "gpt-6.2-sol"]
+requires = ["repo"]
+evaluation_group = "scan"
+use_for = "Inventory and date concrete maintenance debt in a scoped tree."
+apply = "debt-census"
+
+[routes.dependency-auditor]
+profile = "dragon-dependency-auditor"
+method = ".codex/agents/dragon-dependency-auditor.toml"
+source = "zcode/agents/dependency-auditor.md"
+preferred_models = ["gpt-6.2-sol", "gpt-6.2-astra"]
+requires = ["repo"]
+evaluation_group = "deep"
+use_for = "Trace declared dependencies, support floors, and runtime consumers."
+
+[routes.doc-drift-auditor]
+profile = "dragon-doc-drift-auditor"
+method = ".codex/agents/dragon-doc-drift-auditor.toml"
+source = "zcode/agents/doc-drift-auditor.md"
+preferred_models = ["gpt-6.2-sol", "gpt-6.2-astra"]
+requires = ["repo"]
+evaluation_group = "judgment"
+use_for = "Check current documentation and version carriers against actual behavior."
+apply = "doc-drift-auditor"
+
+[routes.duplication-scout]
+profile = "dragon-duplication-scout"
+method = ".codex/agents/dragon-duplication-scout.toml"
+source = "zcode/agents/duplication-scout.md"
+preferred_models = ["gpt-6-luna", "gpt-6.2-sol"]
+requires = ["repo"]
+evaluation_group = "scan"
+use_for = "Find duplicated code and distinguish intentional divergence."
+
+[routes.fleet-sync-auditor]
+profile = "dragon-fleet-sync-auditor"
+method = ".codex/agents/dragon-fleet-sync-auditor.toml"
+source = "zcode/agents/fleet-sync-auditor.md"
+preferred_models = ["gpt-6.2-sol", "gpt-6.2-astra"]
+requires = ["repo"]
+evaluation_group = "judgment"
+use_for = "Audit propagation of changed project identity or version across reference surfaces."
+
+[routes.git-archaeologist]
+profile = "dragon-git-archaeologist"
+method = ".codex/agents/dragon-git-archaeologist.toml"
+source = "zcode/agents/git-archaeologist.md"
+preferred_models = ["gpt-6-luna", "gpt-6.2-sol"]
+requires = ["repo"]
+evaluation_group = "scan"
+use_for = "Trace when behavior changed and what the history establishes."
+
+[routes.imprint]
+profile = "dragon-imprint"
+method = ".codex/agents/dragon-imprint.toml"
+source = "zcode/agents/imprint.md"
+preferred_models = ["gpt-6.2-sol", "gpt-6.2-astra"]
+requires = ["github-read", "repo"]
+evaluation_group = "judgment"
+use_for = "Review repository description, topics, and an explicitly scoped homepage."
+apply = "imprint"
+
+[routes.issue-census]
+profile = "dragon-issue-census"
+method = ".codex/agents/dragon-issue-census.toml"
+source = "zcode/agents/issue-census.md"
+preferred_models = ["gpt-6-luna", "gpt-6.2-sol"]
+requires = ["github-read"]
+evaluation_group = "scan"
+use_for = "Inventory open issues with complete pagination and evidence-backed triage."
+
+[routes.latro]
+profile = "dragon-source-researcher"
+method = ".codex/agents/dragon-source-researcher.toml"
+source = "zcode/agents/latro.md"
+preferred_models = ["gpt-6.2-sol", "gpt-6.2-astra"]
+requires = ["public-web"]
+evaluation_group = "judgment"
+use_for = "Answer a research question using primary public evidence and exact citations."
+apply = "latro"
+
+[routes.ledger-analyst]
+profile = "dragon-ledger-analyst"
+method = ".codex/agents/dragon-ledger-analyst.toml"
+source = "zcode/agents/ledger-analyst.md"
+preferred_models = ["gpt-6.2-sol", "gpt-6.2-astra"]
+requires = ["ledger"]
+evaluation_group = "judgment"
+use_for = "Analyze a named readable local ledger and state data limitations."
+
+[routes.librarian]
+profile = "dragon-librarian"
+method = ".codex/agents/dragon-librarian.toml"
+source = "zcode/agents/librarian.md"
+preferred_models = ["gpt-6.2-sol", "gpt-6.2-astra"]
+requires = ["calibre"]
+evaluation_group = "judgment"
+use_for = "Audit a scoped book collection using its approved read tools."
+
+[routes.music-archivist]
+profile = "dragon-music-archivist"
+method = ".codex/agents/dragon-music-archivist.toml"
+source = "zcode/agents/music-archivist.md"
+preferred_models = ["gpt-6.2-sol", "gpt-6.2-astra"]
+requires = ["music"]
+evaluation_group = "judgment"
+use_for = "Audit the music collection using its filesystem and metadata authorities."
+
+[routes.pelerine]
+profile = "dragon-pelerine"
+method = ".codex/agents/dragon-pelerine.toml"
+source = "zcode/agents/pelerine.md"
+preferred_models = ["gpt-6.2-sol", "gpt-6.2-astra"]
+requires = ["local-data"]
+evaluation_group = "deep"
+use_for = "Fact-check a fixed batch of acquisition descriptions independently."
+apply = "pelerine"
+
+[routes.pixel-judge]
+profile = "dragon-pixel-judge"
+method = ".codex/agents/dragon-pixel-judge.toml"
+source = "zcode/agents/pixel-judge.md"
+preferred_models = ["gpt-5.6-terra", "gpt-6.2-sol"]
+requires = ["vision"]
+evaluation_group = "vision"
+use_for = "Judge supplied images against an explicit visual acceptance bar."
+
+[routes.release-auditor]
 profile = "dragon-release-auditor"
-preferred_models = ["gpt-6.2-sol"]
-method = "zcode/agents/release-auditor.md"
-use_for = "Check release readiness or read back a published tag and release."
+method = ".codex/agents/dragon-release-auditor.toml"
+source = "zcode/agents/release-auditor.md"
+preferred_models = ["gpt-6.2-sol", "gpt-6.2-astra"]
+requires = ["github-read", "repo"]
+evaluation_group = "deep"
+use_for = "Audit a release on an exact SHA and check published artifacts against source."
+
+[routes.release-executor]
+profile = "dragon-release-executor"
+method = ".codex/agents/dragon-release-executor.toml"
+source = "zcode/agents/release-executor.md"
+preferred_models = ["gpt-6.2-sol", "gpt-6.2-astra"]
+requires = ["github-read", "repo"]
+evaluation_group = "deep"
+use_for = "Produce the verified plan for tag and release mechanics."
+apply = "release-executor"
+
+[routes.repo-cartographer]
+profile = "dragon-repo-cartographer"
+method = ".codex/agents/dragon-repo-cartographer.toml"
+source = "zcode/agents/repo-cartographer.md"
+preferred_models = ["gpt-6-luna", "gpt-6.2-sol"]
+requires = ["repo"]
+evaluation_group = "scan"
+use_for = "Map an unfamiliar repository from its normal entry point to the tests."
+
+[routes.repo-marketer]
+profile = "dragon-repo-marketer"
+method = ".codex/agents/dragon-repo-marketer.toml"
+source = "zcode/agents/repo-marketer.md"
+preferred_models = ["gpt-6.2-sol", "gpt-6.2-astra"]
+requires = ["repo", "public-web"]
+evaluation_group = "judgment"
+use_for = "Assess launch readiness and prepare compliant channel-specific drafts."
+
+[routes.schedule-analyst]
+profile = "dragon-schedule-analyst"
+method = ".codex/agents/dragon-schedule-analyst.toml"
+source = "zcode/agents/schedule-analyst.md"
+preferred_models = ["gpt-6.2-sol", "gpt-6.2-astra"]
+requires = ["tasks", "calendar"]
+evaluation_group = "judgment"
+use_for = "Build a read-only weekly digest across tasks and calendar events."
+
+[routes.security-auditor]
+profile = "dragon-security-auditor"
+method = ".codex/agents/dragon-security-auditor.toml"
+source = "zcode/agents/security-auditor.md"
+preferred_models = ["gpt-6.2-sol", "gpt-6.2-astra"]
+requires = ["repo"]
+evaluation_group = "deep"
+use_for = "Audit owned code defensively and report grounded mitigations."
+
+[routes.shadow]
+profile = "dragon-shadow"
+method = ".codex/agents/dragon-shadow.toml"
+source = "zcode/agents/shadow.md"
+preferred_models = ["gpt-6.2-sol", "gpt-6.2-astra"]
+requires = ["calibre"]
+evaluation_group = "deep"
+use_for = "Independently verify a Calibre handoff before sign-off, commit, or closure."
+
+[routes.slop-reader]
+profile = "dragon-slop-reader"
+method = ".codex/agents/dragon-slop-reader.toml"
+source = "zcode/agents/slop-reader.md"
+preferred_models = ["gpt-6.2-sol", "gpt-6.2-astra"]
+requires = ["local-data"]
+evaluation_group = "judgment"
+use_for = "Review commissioned prose against its author's voice and audience."
+
+[routes.spec-compliance-reviewer]
+profile = "dragon-spec-compliance-reviewer"
+method = ".codex/agents/dragon-spec-compliance-reviewer.toml"
+source = "zcode/agents/spec-compliance-reviewer.md"
+preferred_models = ["gpt-6.2-sol", "gpt-6.2-astra"]
+requires = ["repo"]
+evaluation_group = "deep"
+use_for = "Check a diff against specific promises in spec.md."
+
+[routes.stock-broker]
+profile = "dragon-stock-broker"
+method = ".codex/agents/dragon-stock-broker.toml"
+source = "zcode/agents/stock-broker.md"
+preferred_models = ["gpt-6.2-sol", "gpt-6.2-astra"]
+requires = ["public-web"]
+evaluation_group = "judgment"
+use_for = "Research a named market instrument with sourced and dated context."
+
+[routes.subscription-watchdog]
+profile = "dragon-subscription-watchdog"
+method = ".codex/agents/dragon-subscription-watchdog.toml"
+source = "zcode/agents/subscription-watchdog.md"
+preferred_models = ["gpt-6.2-sol", "gpt-6.2-astra"]
+requires = ["local-data"]
+evaluation_group = "judgment"
+use_for = "Assess renewals using only authorized exported statements."
+
+[routes.syshealth-auditor]
+profile = "dragon-syshealth-auditor"
+method = ".codex/agents/dragon-syshealth-auditor.toml"
+source = "zcode/agents/syshealth-auditor.md"
+preferred_models = ["gpt-6-luna", "gpt-6.2-sol"]
+requires = ["host"]
+evaluation_group = "scan"
+use_for = "Check scoped workstation health through safe read-only probes."
+
+[routes.test-gap-analyst]
+profile = "dragon-test-gap-analyst"
+method = ".codex/agents/dragon-test-gap-analyst.toml"
+source = "zcode/agents/test-gap-analyst.md"
+preferred_models = ["gpt-6.2-sol", "gpt-6.2-astra"]
+requires = ["repo"]
+evaluation_group = "deep"
+use_for = "Find coverage gaps and tests the configured runner misses."
+apply = "test-gap-analyst"
+
+[routes.triskele]
+profile = "dragon-triskele"
+method = ".codex/agents/dragon-triskele.toml"
+source = "zcode/agents/triskele.md"
+preferred_models = ["gpt-6.2-sol", "gpt-6.2-astra"]
+requires = ["local-data"]
+evaluation_group = "deep"
+use_for = "Ground batch stamp values and description drafts in the named sources."
+apply = "triskele"
+
+[routes.upstream-triage]
+profile = "dragon-upstream-triage"
+method = ".codex/agents/dragon-upstream-triage.toml"
+source = "zcode/agents/upstream-triage.md"
+preferred_models = ["gpt-6.2-sol", "gpt-6.2-astra"]
+requires = ["repo"]
+evaluation_group = "judgment"
+use_for = "Triage a named upstream window for a maintained reference clone."
+
+[routes.vault-archivist]
+profile = "dragon-vault-archivist"
+method = ".codex/agents/dragon-vault-archivist.toml"
+source = "zcode/agents/vault-archivist.md"
+preferred_models = ["gpt-6.2-sol", "gpt-6.2-astra"]
+requires = ["local-data"]
+evaluation_group = "judgment"
+use_for = "Audit links, tags, and structure in the explicitly scoped Obsidian vault."
+
+[routes.workspace-sentinel]
+profile = "dragon-workspace-sentinel"
+method = ".codex/agents/dragon-workspace-sentinel.toml"
+source = "zcode/agents/workspace-sentinel.md"
+preferred_models = ["gpt-6-luna", "gpt-6.2-sol"]
+requires = ["github-read", "repo"]
+evaluation_group = "scan"
+use_for = "Inventory release and worktree state across scoped owned repositories."
+
+[aliases]
+repo-cartography = "repo-cartographer"
+source-research = "latro"
+claim-verification = "claim-verifier"
+release-audit = "release-auditor"
