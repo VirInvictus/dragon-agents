@@ -12,6 +12,15 @@ The root marketplace entry loads the plugin from `zcode/`. The root
 `.codex` and `.agents` links give Codex one repo-scoped discovery path for
 the content in `codex/`.
 
+## Architecture and evaluation
+
+The editions share a repository, not a runtime. Codex separates research profiles, routing decisions and approved write handoffs; the main chat owns edits and publication. Routing inputs describe permissions already granted by the host rather than granting permissions themselves.
+
+- [Routing table](codex/.agents/skills/dragon-route/references/routes.toml): roles, capabilities and model preferences.
+- [Apply workflows](codex/.agents/skills/dragon-route/references/apply-workflows.md): scoped write handoffs.
+- [Research and evaluation protocol](codex/docs/guide/research/README.md): how model and role choices are evaluated.
+- [ZCode edition](zcode/README.md): marketplace plugin and charters.
+
 ## Verify both editions
 
 ```sh
