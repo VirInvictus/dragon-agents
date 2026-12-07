@@ -21,4 +21,8 @@ python3 codex/scripts/validate_codex.py
 (cd codex && python3 -m unittest discover -s tests -v)
 ```
 
+## Reporting issues
+
+Use the [issue tracker](https://github.com/VirInvictus/dragon-agents/issues) for reproducible defects. Include the version, environment and reproduction steps. Remove credentials and private data from logs and examples.
+
 MIT. See [LICENSE](LICENSE).
