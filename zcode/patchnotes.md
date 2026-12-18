@@ -2,6 +2,16 @@
 
 Release notes for dragon-agents, newest at top.
 
+## v1.8.2 (2026-12-17)
+
+### Catalog path updated in the four ownership-aware charters
+
+The workspace catalog itself was renamed `CLAUDE.md` → `AGENTS.md`
+(real file, symlink retired) and the four charters that name it for
+ownership (workspace-sentinel, security-auditor, issue-census,
+fleet-sync-auditor) now point at the new path. Path swap only; no
+behavior change.
+
 ## v1.8.1 (2026-12-17)
 
 ### Route music-archivist to Conservatory's database workflows

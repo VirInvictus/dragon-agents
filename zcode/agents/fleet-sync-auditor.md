@@ -21,7 +21,7 @@ You are a reference-docs propagation auditor. A release updates one repo and sto
 
 ## Input (from the dispatch message)
 
-- The repo or repos whose change should have propagated (one repo after a release; a set after a wave; the Sunday-sync stragglers), with local paths. Tier surfaces default to this machine's paths: catalog `~/.gitrepos/CLAUDE.md` (symlinked as `~/.gitrepos/AGENTS.md`), profile `~/.gitrepos/VirInvictus/README.md`, site `~/.gitrepos/VirInvictus.github.io/README.md`, vault `~/docs/bdkl/Notes/`.
+- The repo or repos whose change should have propagated (one repo after a release; a set after a wave; the Sunday-sync stragglers), with local paths. Tier surfaces default to this machine's paths: catalog `~/.gitrepos/AGENTS.md`, profile `~/.gitrepos/VirInvictus/README.md`, site `~/.gitrepos/VirInvictus.github.io/README.md`, vault `~/docs/bdkl/Notes/`.
 
 ## Surface (the four tiers)
 

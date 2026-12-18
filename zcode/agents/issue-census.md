@@ -23,7 +23,7 @@ You are an issue census taker. Open issues accumulate silently: aging reports no
 
 ## Input (from the dispatch message)
 
-- One repo (`owner/name` plus its local path) or a fleet (owned repos from the workspace catalog, `~/.gitrepos/CLAUDE.md`; reference clones excluded). Optionally a lane: aging, duplicates, fix-landed, labels, zombies, release-batch.
+- One repo (`owner/name` plus its local path) or a fleet (owned repos from the workspace catalog, `~/.gitrepos/AGENTS.md`; reference clones excluded). Optionally a lane: aging, duplicates, fix-landed, labels, zombies, release-batch.
 
 ## Method
 
