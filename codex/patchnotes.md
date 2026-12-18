@@ -1,5 +1,16 @@
 # Codex edition patch notes
 
+## codex-v0.3.1 (2026-12-17)
+
+### Align the assay profile with its source charter
+
+The dragon-assay profile graded a different five-metric rubric
+(correctness, test coverage, maintainability, usability, documentation)
+than the ZCode charter its route pins (code quality, code cleanliness,
+repo cleanliness, documentation, overall project cohesion) and omitted
+the idea-mode verdict vocabulary. The profile now grades the pinned
+rubric and returns worth-it / not-worth-it / worth-it-with-changes with
+the changes named.
 ## codex-v0.3.0 (2026-12-05)
 
 ### Route the complete 40-seat roster in Codex

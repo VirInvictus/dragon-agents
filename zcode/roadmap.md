@@ -460,6 +460,32 @@ future session re-litigates it. Updated as of v1.7.5.
       incident where manual journalctl grepping fumbled. The dispatch
       split from ci-triage must stay crisp (system state versus CI runs).
 
+## v1.9.0 candidates (2026-12-17 cross-client audit harvest)
+
+- [ ] **Machine-readable routing table for the ZCode edition** (the
+      Codex `routes.toml` pattern): preferred models, requirements, and
+      source-charter provenance per seat as repo data with a CI check.
+      Why: ZCode's model pins live in client settings and global-file
+      prose, both wipe-vulnerable on reinstall; a repo-checked table
+      makes pin recovery and seat routing mechanically verifiable.
+- [ ] **Docs-roster parity gate**: validate that prose roster listings
+      (the ZCode global's name list, README fleet tables) cover
+      `agents/*.md` exactly. The Codex CI proves declared-vs-documented
+      gates work; content-level drift like the assay rubric mismatch is
+      caught by nothing today because `source=` links check existence
+      only.
+- [ ] **Compact scored decision fixtures** (the Codex gates format: one
+      question, fixed choices, mechanical scoring) as a cheap canary
+      layer under the dispatch-level evals.
+- [ ] **Consolidated main-chat apply checklist** for the twelve write
+      seats' propose modes (the `apply-workflows.md` pattern): one
+      reviewed preflight and read-back checklist per seat so the main
+      thread executes from procedure, not memory.
+- [ ] **Charter-content equivalence check for cross-edition
+      counterparts**: pin per-seat content hashes or pinned-rule
+      sentences so a drift like the assay rubric mismatch cannot recur
+      silently.
+
 ## Watch list (recorded, not committed)
 
 - [ ] **dependency-auditor apply mode**: the v0.9.0 shape applied to

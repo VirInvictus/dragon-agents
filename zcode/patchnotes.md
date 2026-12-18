@@ -2,6 +2,16 @@
 
 Release notes for dragon-agents, newest at top.
 
+## v1.8.1 (2026-12-17)
+
+### Route music-archivist to Conservatory's database workflows
+
+The music-archivist charter now names Conservatory as the second
+collection surface: spoken-media database questions (audiobooks,
+podcasts) read its own databases read-only through its CLI instead of
+improvising against files, with its write paths fenced like lattice's.
+Cross-client audit finding: the Codex profile carried this routing and
+the ZCode charter did not.
 ## v1.8.0 (2026-12-05)
 
 ### The marketplace loads ZCode from its own edition directory
