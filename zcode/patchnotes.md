@@ -2,6 +2,24 @@
 
 Release notes for dragon-agents, newest at top.
 
+## v1.9.1 (2026-12-18)
+
+### claw executes dispatch-recorded pre-authorization classes
+
+Batch 36 and 37 evidence: every mid-flow decision prompt was answered
+with the recommended option, so session-kickoff pre-authorization
+replaces the per-file rubber stamp (#61). A dispatch may carry a
+decisions_answered-shaped block of Brandon's recorded answers; claw
+validates the block up front (a non-decisions_answered shape, an unknown
+class, or an out-of-batch file is a REFUSED line that falls back to
+all-prompt), executes named classes as recorded only when the file's
+situation matches the recorded answer, relays the answer verbatim into
+decisions_answered, and still prompts every mandatory stop (wrong-book
+identity, evidence conflicts, library-side deletions, out-of-scope
+files); lossy consent stays fence-governed (per-file consent, the
+image-carrier check, never a class-level blanket). Sign and approve
+stay main-thread.
+
 ## v1.9.0 (2026-12-18)
 
 ### A --quiet failures-only mode for the validator

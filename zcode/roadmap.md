@@ -460,7 +460,7 @@ future session re-litigates it. Updated as of v1.8.3.
       incident where manual journalctl grepping fumbled. The dispatch
       split from ci-triage must stay crisp (system state versus CI runs).
 
-## v1.9.0 candidates (2026-12-17 cross-client audit harvest)
+## Tooling and platform candidates (2026-12-17 cross-client audit harvest)
 
 - [ ] **Machine-readable routing table for the ZCode edition** (the
       Codex `routes.toml` pattern): preferred models, requirements, and
