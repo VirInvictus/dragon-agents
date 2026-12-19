@@ -4,14 +4,14 @@
 [![Release](https://img.shields.io/github/v/tag/VirInvictus/dragon-agents)](https://github.com/VirInvictus/dragon-agents/releases)
 [![ci](https://github.com/VirInvictus/dragon-agents/actions/workflows/ci.yml/badge.svg)](https://github.com/VirInvictus/dragon-agents/actions/workflows/ci.yml)
 
-A local ZCode plugin of research subagents: **forty agents** (twenty-seven read-only, twelve chartered write seats, one multimodal judge) and **eight skills**, installed through a directory marketplace. Read-only agents gather and report; the main thread decides and edits. Write seats exist only under chartered fences: propose-first, enumerated apply, read-back verification, never a commit. No agent spawns subagents. Every dispatch ends with a debug report of the friction it hit, filed by the dispatcher as issues so the roster keeps a dated improvement record.
+A local ZCode plugin of research subagents: **forty-one agents** (twenty-seven read-only, thirteen chartered write seats, one multimodal judge) and **eight skills**, installed through a directory marketplace. Read-only agents gather and report; the main thread decides and edits. Write seats exist only under chartered fences: propose-first, enumerated apply, read-back verification, never a commit. No agent spawns subagents. Every dispatch ends with a debug report of the friction it hit, filed by the dispatcher as issues so the roster keeps a dated improvement record.
 
 **Fleet at a glance**
 
 | | |
 |---|---|
 | Read-only seats | 27 |
-| Chartered write seats | 12 |
+| Chartered write seats | 13 |
 | Multimodal judge | 1 (pixel-judge) |
 | Skills | 8 (7 vendored official Obsidian skills + herald) |
 | Design doc | [docs/guide/](docs/guide/README.md): model routing, platform settings, fleet operations |
@@ -37,6 +37,7 @@ A local ZCode plugin of research subagents: **forty agents** (twenty-seven read-
 | `duplication-scout` | Cross-repo duplicate detection feeding the library-graduation rule. |
 | `cascade-checker` | Downstream call-site inventory for a changed shared-library API. |
 | `workspace-sentinel` | One sweep, every owned repo: dirty trees, unpushed commits and tags, untagged releases, stale catalog rows. |
+| `deep-auditor` ✍ | Deep end-to-end audit of one repo at rest: runs the workflows, verifies findings by execution, files issues only under explicit dispatch authorization. |
 
 ### Issues, marketing, and the web
 
@@ -83,7 +84,7 @@ A local ZCode plugin of research subagents: **forty agents** (twenty-seven read-
 | `assay` ✍ | Five-metric repo report card; goals append to roadmap.md with zero deletions. Idea mode is read-only. |
 | `imprint` ✍ | GitHub metadata tender: description and topics via two gh verbs, read back; never tags, releases, or issues. |
 
-✍ = chartered write seat (12 total; every write fenced, read back, and reported; never a commit).
+✍ = chartered write seat (13 total; every write fenced, read back, and reported; never a commit).
 
 ## Skills
 
@@ -129,7 +130,11 @@ Any text model works; the roster was written for text-only subagents
 (one seat, `pixel-judge`, is the exception and needs an image-capable
 pin). The routing principle: fast-tier models for rubric-driven
 sweeps, the strong tier for judgment that gates work and for anything
-that writes. The full rationale lives in
+that writes.
+The audit tier (GLM-5.4) carries claim-verifier, security-auditor, and
+deep-auditor; deep-auditor's dispatch-authorized issue filing is the tier's
+one chartered write lane, the recorded exception to the strong-tier-writes
+rule. The full rationale lives in
 [docs/guide/model-routing.md](docs/guide/model-routing.md); per-agent
 picks live in Settings → Subagents.
 
@@ -142,11 +147,11 @@ heading), every charter's frontmatter and tool class, and
 the pinned fence lines each charter must carry (read-only lines,
 never-commit fences, the shell and language discipline rules, per-seat
 method pins such as the census's never-post fence), the exact roster
-of forty, the eight-skill set, and the evals convention. Run both
+of forty-one, the eight-skill set, and the evals convention. Run both
 before committing; CI runs the validator and the test suite on every push.
 
 `evals/<seat>/` holds per-seat dispatch prompts and output-shape
-graders; the convention is documented and seeded incrementally (eleven
+graders; the convention is documented and seeded incrementally (twelve
 seats seeded so far); an empty or absent directory passes
 validation,
 while a seeded seat must name a roster charter and carry both files

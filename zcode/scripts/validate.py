@@ -47,6 +47,18 @@ The v1.7.4 debug-duty patch pins four search-and-probe craft rules from the vir-
 The v1.7.5 patch (issue #41) adds the charter-bump gate: --charter-diff-base REF runs a diff-vs-base check that requires a plugin.json version bump across charter-content changes, with a .charter-no-bump-ack acknowledge file (or --charter-no-bump-ack PATH) for wording-only edits, loud failures on an unreadable base, and main() grows the argparse surface for it; the CI workflow wires the gate to the pull_request base sha (github.event.before, then HEAD~1, on push and dispatch) with a full-depth checkout.
 The v1.8.3 charter-hardening patch (issues #47, #54, #55, #56, #57, #58, #59) pins the fleet-wide set-diff discipline rule as the fourth single-topic discipline bullet (never build a set-diff or coverage comparison from ls/eza output: this eza build shell-quotes non-ASCII filenames on non-TTY stdout, so manifest-versus-disk comparisons false-fail), claw's write lanes grow the phase-1 skill's step-7 library-local batch record, triskele's keyless GETs check HTTP status before the jq pipe with the stale dated LoC SRU note retired, latro carries the Reddit-surface and exact-URL rules, issue-census bans OR-joined gh search queries with a zero-result cross-check and recognizes a downstream-tracked linkage label, and code-reviewer's lint rung names the repo-pinned tool version and the --isolated/--config conflict.
 The v1.9.0 patch (issue #45) adds --quiet: a failures-only mode that suppresses the per-check [ok] lines and prints failures plus the final verdict, so long validator runs fit inline tool-output caps; the default verbose output is unchanged.
+The v1.10.0 roster wave adds deep-auditor, the GLM-5.4 deep-repository audit
+tier: tools [Read, Bash, WebSearch, WebFetch] with no Write or Edit,
+read-only until a dispatch explicitly authorizes filing, and then confined
+to the one issue-filing verb (gh issue create with GH_PROMPT_DISABLED=1 and
+--body-file scratch files, deduped against open and closed issues, merged
+pull requests, and release notes, one issue per actionable root cause,
+every filing read back). Its pinned fences: the
+never-comment-close-edit-relabel rule on the issue surface, the execution
+fences (public entry point and documented test suite only, disposable
+state, never install), the exploit-payload ban, the ledger outside tracked
+files, and never-authenticate on the web lane. The roster grows to
+forty-one.
 """
 
 from __future__ import annotations
@@ -78,6 +90,7 @@ GH_META_AGENTS = {"imprint"}
 RELEASE_EXEC_AGENTS = {"release-executor"}
 VISUAL_JUDGE_AGENTS = {"pixel-judge"}
 BATCH_RESEARCH_AGENTS = {"pelerine", "triskele"}
+GH_FILE_AGENTS = {"deep-auditor"}
 SKILLS_DIR = ROOT / "skills"
 EXPECTED_SKILLS = {
     "defuddle",
@@ -99,6 +112,7 @@ EXPECTED_AGENTS = {
     "code-reviewer",
     "debt-census",
     "data-analyst",
+    "deep-auditor",
     "dependency-auditor",
     "doc-drift-auditor",
     "duplication-scout",
@@ -300,7 +314,7 @@ def check_agents() -> None:
     files = sorted(AGENTS_DIR.glob("*.md"))
     found = {f.stem for f in files}
     check(
-        "roster is exactly the expected forty agents",
+        "roster is exactly the expected forty-one agents",
         found == EXPECTED_AGENTS,
         f"found {sorted(found)}",
     )
@@ -325,6 +339,8 @@ def check_agents() -> None:
         elif stem in WEB_WRITE_AGENTS:
             expected_tools = WEB_WRITE_TOOLS
         elif stem in WEB_APPEND_AGENTS or stem in WEB_RESEARCH_AGENTS:
+            expected_tools = WEB_READ_TOOLS
+        elif stem in GH_FILE_AGENTS:
             expected_tools = WEB_READ_TOOLS
         elif (
             stem in GH_META_AGENTS
@@ -495,6 +511,56 @@ def check_agents() -> None:
             check(
                 f"{stem}: charter carries the ledger append-exception rule",
                 "dispatch-named campaign ledger" in norm and "append-only" in lowered,
+            )
+        elif stem in GH_FILE_AGENTS:
+            check(
+                f"{stem}: charter is read-only until filing is authorized",
+                "read-only until the dispatch authorizes filing" in lowered,
+            )
+            check(
+                f"{stem}: charter carries the one-mutation filing allowlist",
+                "the one issue-filing verb" in lowered,
+            )
+            check(
+                f"{stem}: charter files one issue per actionable root cause",
+                "one issue per actionable root cause" in lowered,
+            )
+            check(
+                f"{stem}: charter dedupes before filing",
+                "open and closed issues" in lowered
+                and "merged pull requests" in lowered
+                and "release notes" in lowered,
+            )
+            check(
+                f"{stem}: charter mandates body files and the prompt guard",
+                "--body-file" in lowered and "gh_prompt_disabled=1" in lowered,
+            )
+            check(
+                f"{stem}: charter read back every filed issue",
+                "read back every filed issue" in lowered,
+            )
+            check(
+                f"{stem}: charter fences the rest of the issue surface",
+                "never comment on, close, edit, or relabel" in lowered,
+            )
+            check(f"{stem}: charter forbids committing", "never commit" in lowered)
+            check(
+                f"{stem}: charter pins the execution fences",
+                "public entry point" in lowered
+                and "never install" in lowered
+                and "disposable state" in lowered,
+            )
+            check(
+                f"{stem}: charter bans offensive testing",
+                "exploit payloads" in lowered,
+            )
+            check(
+                f"{stem}: charter keeps the ledger outside tracked files",
+                "outside tracked files" in lowered,
+            )
+            check(
+                f"{stem}: charter forbids authenticating",
+                "never authenticate" in lowered,
             )
         else:
             check(f"{stem}: charter declares read-only", "Read-only" in text)

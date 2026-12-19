@@ -2,6 +2,48 @@
 
 Release notes for dragon-agents, newest at top.
 
+## v1.10.0 (2026-12-19)
+
+### deep-auditor, the GLM-5.4 deep audit seat; the #62-#66 charter wave
+
+The roster's forty-first seat and the audit tier's first write lane.
+deep-auditor audits one repository at rest end to end: it runs the
+documented workflows through their public entry points (disposable state
+under /tmp, never production data, never an install), verifies every
+finding by execution or code trace with expected versus observed, rotates
+the operator, contract, data-integrity, interoperability, boundaries, and
+release lenses, and researches comparables over keyless web sources. Its
+one write is filing: report-only by default, and on a dispatch that
+explicitly authorizes filing and names the repo, one GitHub issue per
+actionable root cause, deduped against open and closed issues, merged pull
+requests, and release notes, bodies from scratch files with
+GH_PROMPT_DISABLED=1, every filing read back, never a comment, closure,
+edit, or relabel, never a commit. Pinned GLM-5.4 alongside claim-verifier
+and security-auditor; the global audit-tier "never a write line" policy is
+amended narrowly for this one verb (the amendment is recorded in the
+global AGENTS.md and the dragon-agents reference, outside this repo). The
+2026-11-23 decline of a dedicated GLM-5.4 deep-audit seat is superseded
+for this candidate (roadmap ledger amended): the decline ruled a
+consolidation seat whose surfaces were owned, while this seat's two core
+surfaces, execution-backed audit at rest (open issues #62 and #63 are the
+live charter friction of read-only seats improvising execution) and the
+issue queue's write side, were never owned. validate.py pins the new class
+(twelve fence literals) and the roster label moves to forty-one; the eval
+canary is seeded.
+
+The same release carries the 2026-12-19 debug wave's five charter fixes.
+code-reviewer names the sanctioned substitutes outside its probe carve-out
+(static reads, `ast` parsing, git plumbing) and bars `uv run` as a probe
+vehicle because it can sync the project's git-ignored venv (#62).
+claim-verifier sanctions the repo's own prebuilt binaries as read tools
+over dispatch-named data with memory-only output (#63) and moves
+binary-pattern verification to byte-exact readers away from `grep -abo`'s
+silent false negatives on NUL-bearing patterns (#64). issue-census gains
+the zero-match discipline (a `||` fallback after a pipe never fires
+because `||` binds to the last stage; echo the searcher's own exit or
+count instead, #65) and an all-labels scan rule for every label census on
+the open and closed sides alike (#66).
+
 ## v1.9.3 (2026-12-19)
 
 ### Research appendix refreshed against December state; vendored herald skill invocation-locked

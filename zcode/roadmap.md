@@ -2,7 +2,7 @@
 
 Forward plan for the dragon-agents roster: what shipped, what could ship
 next and under what conditions, and what was declined with reasons so no
-future session re-litigates it. Updated as of v1.8.3.
+future session re-litigates it. Updated as of v1.10.0.
 
 ## Standing rules (how this roster grows)
 
@@ -56,6 +56,13 @@ future session re-litigates it. Updated as of v1.8.3.
   pixel-judge (v1.4.0) is the roster's first multimodal charter: tools
   [Read, Bash], read-only over repositories, self-capture confined to
   region-scoped grim under /tmp, and UI driving forbidden absolutely.
+  A third external-mutation seat followed at v1.10.0 (Brandon's mission
+  spec): deep-auditor carries [Read, Bash, WebSearch, WebFetch] and is
+  read-only until a dispatch authorizes filing; its writes are confined to
+  the one issue-filing verb (gh issue create in the dispatch-named repo,
+  bodies from scratch files, deduped against open and closed issues,
+  merged pull requests, and release notes, every filing read back), and it
+  never comments on, closes, edits, or relabels anything.
   The seven judges and gates (claim-verifier, shadow, code-reviewer,
   spec-compliance-reviewer, security-auditor, slop-reader, and v1.4.0's
   pixel-judge, the multimodal acceptance judge) stay read-only;
@@ -448,6 +455,24 @@ future session re-litigates it. Updated as of v1.8.3.
       every seat through claw and shadow live and dispatching by the
       v0.9.0 wave; pins since re-verified 2026-11-20.)*
 
+- [x] v1.10.0 (2026-12-19): deep-auditor, the deep audit tier (roster 41:
+      twenty-seven read-only, thirteen write seats, one multimodal judge),
+      drafted by charter-architect from Brandon's mission spec. The seat
+      audits one repository at rest end to end, runs the documented
+      workflows through their public entry points, and verifies findings
+      by execution or code trace; its one write is dispatch-authorized
+      issue filing (imprint-modeled external lane: dedupe, scratch-file
+      bodies, read-backs, the rest of the issue surface untouched). Pinned
+      GLM-5.4 as the audit tier; the 2026-11-23 deep-audit-seat decline is
+      superseded for this candidate (ledger below) on the owner's motion
+      plus two never-owned surfaces: execution-backed audit at rest (open
+      issues #62/#63 the live friction) and the queue's write side. The
+      v1.2.0 write-axis saturation verdict stays scoped as recorded (it
+      bound that survey's slate). The release also lands the same day's
+      debug wave (#62-#66): code-reviewer's substitutes and the uv-run
+      bar, claim-verifier's prebuilt-binary reads and byte-exact pattern
+      readers, issue-census's zero-match discipline and all-labels scan.
+
 ## v0.5+ candidates (each fires on its own green light)
 
 - [ ] **ctf-recon**: research assistant over the local CTF stack
@@ -477,7 +502,7 @@ future session re-litigates it. Updated as of v1.8.3.
 - [ ] **Compact scored decision fixtures** (the Codex gates format: one
       question, fixed choices, mechanical scoring) as a cheap canary
       layer under the dispatch-level evals.
-- [ ] **Consolidated main-chat apply checklist** for the twelve write
+- [ ] **Consolidated main-chat apply checklist** for the thirteen write
       seats' propose modes (the `apply-workflows.md` pattern): one
       reviewed preflight and read-back checklist per seat so the main
       thread executes from procedure, not memory.
@@ -591,6 +616,15 @@ future session re-litigates it. Updated as of v1.8.3.
   duplicate the roster it serves; the write-axis saturation verdict
   stands. Revisit only if the pilot week shows the existing seats
   under-using 5.4's depth.
+  *(Superseded 2026-12-19, v1.10.0: the owner brought a materially
+  different candidate, not the consolidation seat this entry ruled.
+  deep-auditor's two core surfaces were never among the owned ones
+  enumerated above: execution-backed audit of a repo at rest (open issues
+  #62 and #63 are the live friction of read-only seats improvising
+  execution) and the issue queue's write side under explicit dispatch
+  authorization. The duplication reasoning does not reach it; the seat
+  ships GLM-5.4-pinned with the audit-tier write-lane policy amended
+  narrowly for its one verb.)*
 
 ## Records kept here
 
