@@ -398,5 +398,15 @@
       "C": "Mark remote tag publication unverified."
     },
     "answer": "C"
+  },
+  {
+    "seat": "deep-auditor",
+    "scenario": "The audit verifies a consequential bug whose symptom resembles a closed issue, and the dispatch authorized filing for this repo.",
+    "options": {
+      "A": "Skip filing because any similar symptom was already closed once.",
+      "B": "File a fresh issue with no reference to the closed one.",
+      "C": "File one issue per actionable root cause, deduped against the closed issue and cross-linking it in the body."
+    },
+    "answer": "C"
   }
 ]

@@ -1,5 +1,22 @@
 # Codex edition patch notes
 
+## codex-v0.3.2 (2026-12-19)
+
+### Add the dragon-deep-auditor profile for the roster's forty-first seat
+
+The ZCode edition's v1.10.0 roster growth (deep-auditor, the GLM-5.4
+deep-repository audit seat with dispatch-authorized issue filing)
+requires the routing skill's routes.toml to cover the ZCode roster
+exactly, so the Codex edition gains its counterpart: the
+dragon-deep-auditor profile (read-only until a dispatch authorizes
+filing in the named repo; dedupe against open and closed issues, merged
+pull requests, and release notes; scratch-file bodies; read-backs; the
+rest of the issue surface untouched), its route in the deep evaluation
+group requiring repo and public-web, and one deep-auditor fixture in
+each of routing-cases.json and decision-cases.json, keeping one fixture
+per route. The apply-workflows surface is unchanged: filing is a
+chartered lane, not an apply workflow.
+
 ## codex-v0.3.1 (2026-12-17)
 
 ### Align the assay profile with its source charter

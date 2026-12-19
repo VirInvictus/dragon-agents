@@ -93,6 +93,15 @@ evaluation_group = "scan"
 use_for = "Inventory and date concrete maintenance debt in a scoped tree."
 apply = "debt-census"
 
+[routes.deep-auditor]
+profile = "dragon-deep-auditor"
+method = ".codex/agents/dragon-deep-auditor.toml"
+source = "zcode/agents/deep-auditor.md"
+preferred_models = ["gpt-6.2-sol", "gpt-6.2-astra"]
+requires = ["repo", "public-web"]
+evaluation_group = "deep"
+use_for = "Audit one repository at rest end to end, verify findings by execution, and file issues only when the dispatch authorizes it."
+
 [routes.dependency-auditor]
 profile = "dragon-dependency-auditor"
 method = ".codex/agents/dragon-dependency-auditor.toml"

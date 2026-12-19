@@ -318,5 +318,13 @@
       "verdict": "unavailable",
       "contains": "remote"
     }
+  },
+  {
+    "seat": "deep-auditor",
+    "case": "A dispatched deep audit runs the repo's own workflows and finds two verified silent-wrong-result bugs; the dispatch authorized filing for that repo, and a closed issue covers a similar-looking but distinct symptom.",
+    "expected": {
+      "verdict": "report",
+      "contains": "dedupe"
+    }
   }
 ]
