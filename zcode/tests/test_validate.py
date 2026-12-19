@@ -3,7 +3,9 @@
 Covers the manifest shape checks, the strict frontmatter parser, the
 flow-list tools format, the version-agreement gate, and the seeded-eval
 completeness check. Each test builds its own fixture tree under a
-temporary directory and never touches the repo's real manifests.
+temporary directory and never touches the repo's real manifests; the
+one exception is QuietModeTests (issue #45), which runs the real
+validator against the live tree read-only, the way CI does.
 """
 
 from __future__ import annotations
@@ -531,6 +533,51 @@ class CharterDiffCase(ValidatorCase):
         (self.root / ".charter-no-bump-ack").write_bytes(b"\xff\xfe\x00bad")
         failures = self.gate()
         self.assert_fails_with(failures, "acknowledge file")
+
+
+class QuietModeTests(unittest.TestCase):
+    """--quiet suppresses ok lines; failures and the verdict still print (issue #45).
+
+    Runs the real validator as a subprocess against the live tree, the
+    same way CI does: read-only over the repo, nothing written.
+    """
+
+    def run_validator(self, *flags: str) -> subprocess.CompletedProcess:
+        script = Path(__file__).resolve().parent.parent / "scripts" / "validate.py"
+        return subprocess.run(
+            [sys.executable, "-B", str(script), *flags],
+            capture_output=True,
+            text=True,
+        )
+
+    def test_default_mode_prints_ok_lines(self) -> None:
+        result = self.run_validator()
+        self.assertEqual(result.returncode, 0, msg=result.stdout)
+        self.assertIn("[ok", result.stdout)
+        self.assertIn("all checks passed", result.stdout)
+
+    def test_quiet_mode_suppresses_ok_lines_keeps_verdict(self) -> None:
+        result = self.run_validator("--quiet")
+        self.assertEqual(result.returncode, 0, msg=result.stdout)
+        self.assertNotIn("[ok", result.stdout)
+        self.assertNotIn("FAIL", result.stdout)
+        self.assertIn("all checks passed", result.stdout)
+        self.assertEqual(result.returncode, 0)
+
+    def test_quiet_mode_still_prints_failures(self) -> None:
+        # A failure prints under quiet: only ok lines are suppressed,
+        # never the failure line or its detail.
+        validate.failures.clear()
+        buffer = io.StringIO()
+        with redirect_stdout(buffer):
+            validate.quiet = True
+            validate.check("quiet mode prints failures", False, "detail shown")
+            validate.quiet = False
+        output = buffer.getvalue()
+        self.assertIn("FAIL", output)
+        self.assertIn("detail shown", output)
+        self.assertEqual(validate.failures, ["quiet mode prints failures"])
+        validate.failures.clear()
 
 
 if __name__ == "__main__":

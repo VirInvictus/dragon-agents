@@ -2,6 +2,16 @@
 
 Release notes for dragon-agents, newest at top.
 
+## v1.9.0 (2026-12-18)
+
+### A --quiet failures-only mode for the validator
+
+Long validate.py runs print 400+ [ok] lines and have twice overflowed
+inline tool-output caps, swallowing the exit-code and verdict lines
+(#45). --quiet prints failures and the final verdict only and suppresses
+the [ok] lines; the default verbose output is unchanged. Minor bump: a
+new CLI flag is behavior-additive.
+
 ## v1.8.3 (2026-12-18)
 
 ### Charter-hardening wave from the debug filings

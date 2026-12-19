@@ -46,6 +46,7 @@ The v1.7.1 validation-hardening patch (issues #28, #29, #30, #32) makes the mani
 The v1.7.4 debug-duty patch pins four search-and-probe craft rules from the vir-tui dispatch filings (issues #39, #40, #43, #44): code-reviewer's repo-config lint rule (never a hand-rolled --select ALL ignore list) and its probe-verification rule (a pty.openpty child harness on stdin for descriptor probes, never script(1), with short-circuit order checked) behind a dispatch-authorized probe carve-out carrying claim-verifier's no-bytecode guard, spec-compliance-reviewer's positive-control rule for negative scans, and cascade-checker's call-pattern sweep rule over bare symbol names.
 The v1.7.5 patch (issue #41) adds the charter-bump gate: --charter-diff-base REF runs a diff-vs-base check that requires a plugin.json version bump across charter-content changes, with a .charter-no-bump-ack acknowledge file (or --charter-no-bump-ack PATH) for wording-only edits, loud failures on an unreadable base, and main() grows the argparse surface for it; the CI workflow wires the gate to the pull_request base sha (github.event.before, then HEAD~1, on push and dispatch) with a full-depth checkout.
 The v1.8.3 charter-hardening patch (issues #47, #54, #55, #56, #57, #58, #59) pins the fleet-wide set-diff discipline rule as the fourth single-topic discipline bullet (never build a set-diff or coverage comparison from ls/eza output: this eza build shell-quotes non-ASCII filenames on non-TTY stdout, so manifest-versus-disk comparisons false-fail), claw's write lanes grow the phase-1 skill's step-7 library-local batch record, triskele's keyless GETs check HTTP status before the jq pipe with the stale dated LoC SRU note retired, latro carries the Reddit-surface and exact-URL rules, issue-census bans OR-joined gh search queries with a zero-result cross-check and recognizes a downstream-tracked linkage label, and code-reviewer's lint rung names the repo-pinned tool version and the --isolated/--config conflict.
+The v1.9.0 patch (issue #45) adds --quiet: a failures-only mode that suppresses the per-check [ok] lines and prints failures plus the final verdict, so long validator runs fit inline tool-output caps; the default verbose output is unchanged.
 """
 
 from __future__ import annotations
@@ -133,9 +134,12 @@ EXPECTED_AGENTS = {
 SEMVER = re.compile(r"^\d+\.\d+\.\d+$")
 
 failures: list[str] = []
+quiet = False
 
 
 def check(label: str, ok: bool, detail: str = "") -> None:
+    if ok and quiet:
+        return
     mark = "ok  " if ok else "FAIL"
     print(f"[{mark}] {label}" + (f" ({detail})" if detail and not ok else ""))
     if not ok:
@@ -977,7 +981,17 @@ def main(argv: list[str] | None = None) -> int:
             f"bump (default: {ACK_FILE_DEFAULT} at the repo root)"
         ),
     )
+    parser.add_argument(
+        "--quiet",
+        action="store_true",
+        help=(
+            "print failures and the final verdict only; suppress the "
+            "per-check ok lines (issue #45)"
+        ),
+    )
     args = parser.parse_args(argv)
+    global quiet
+    quiet = args.quiet
     check_marketplace_manifest()
     check_plugin_manifest()
     check_version_agreement()
