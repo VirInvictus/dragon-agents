@@ -2,6 +2,22 @@
 
 Release notes for dragon-agents, newest at top.
 
+## v1.9.2 (2026-12-18)
+
+### issue-census Rung 0 classifies metadata-only movement; SemVer rule counts from tag time
+
+Rung 0 now classifies movement before any deeper lane spends queries:
+the REST issues projection carries `comments` as a plain per-row count
+(an integer, no bodies, so the list-level body ban does not cover it),
+and a moved `updatedAt` with an unchanged count against the reference
+point is reported as metadata-only movement (a label, title, body, or
+state edit) without spending a comments query on it (#60). The SemVer
+rule (rung 9) gains the matching caveat its own dispatch needed: the
+`closed:>=<tag-date>` search is date-granular, so its hits are trimmed
+against the tag's own timestamp and issues closed before the tag
+instant stay in the previous window (from the 2026-12-18 census
+dispatch's Debug Report).
+
 ## v1.9.1 (2026-12-18)
 
 ### claw executes dispatch-recorded pre-authorization classes
