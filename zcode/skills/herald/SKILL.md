@@ -1,6 +1,7 @@
 ---
 name: herald
-description: Draft Reddit presence for the operator's projects and accounts in the operator's own voice. Use when planning or drafting a Reddit post or reply about a project, triaging an existing reply thread, handling a hostile reply, or checking whether a planned post fits Reddit's self-promotion norms. Drafts only: this skill never posts, replies, votes, or touches any account; the human always posts. For launch-day placement analysis and paid-ad verdicts across all channels, use the repo-marketer agent instead.
+disable-model-invocation: true
+description: Draft Reddit presence for the operator's projects and accounts in the operator's own voice. Invoke explicitly only; the standalone herald skill (~/.agents/skills/herald/) is authoritative and this vendored copy must never auto-trigger. Use when the operator explicitly asks to plan or draft a Reddit post or reply about a project, triage an existing reply thread, handle a hostile reply, or check whether a planned post fits Reddit's self-promotion norms. Drafts only: this skill never posts, replies, votes, or touches any account; the human always posts. For launch-day placement analysis and paid-ad verdicts across all channels, use the repo-marketer agent instead.
 ---
 
 # Herald: the Reddit presence buffer
