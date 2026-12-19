@@ -2,7 +2,7 @@
 
 Forward plan for the dragon-agents roster: what shipped, what could ship
 next and under what conditions, and what was declined with reasons so no
-future session re-litigates it. Updated as of v1.7.5.
+future session re-litigates it. Updated as of v1.8.3.
 
 ## Standing rules (how this roster grows)
 

@@ -2,6 +2,26 @@
 
 Release notes for dragon-agents, newest at top.
 
+## v1.8.3 (2026-12-18)
+
+### Charter-hardening wave from the debug filings
+
+Seven charter fixes from seven debug reports, one per issue: claw's write
+lanes gain the phase-1 skill's step-7 library-local batch record and
+MEMORY.md pointer (#57); triskele's keyless catalogue GETs check HTTP
+status before trusting the jq pipe and the stale dated LoC SRU note is
+retired for a retry-first rule (#47); latro steers Reddit reads off
+old.reddit.com and bans headline-reconstructed article URLs (#54);
+issue-census bans OR-joined gh search queries, cross-checks a zero search
+result against the direct list, and recognizes a downstream-tracked
+linkage label in the audited repo's own vocabulary (#56, #58);
+code-reviewer's lint rung runs the repo-pinned tool version and never
+pairs --isolated with --config (#59); and the fleet-wide set-diff
+discipline rule lands across all forty charters, validator-pinned like
+the rg rule: never build a set-diff or coverage comparison from ls/eza
+output, whose non-TTY shell-quoting false-fails manifest-versus-disk
+comparisons (#55).
+
 ## v1.8.2 (2026-12-17)
 
 ### Catalog path updated in the four ownership-aware charters

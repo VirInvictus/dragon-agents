@@ -56,6 +56,7 @@ produce.
 - Shell discipline: the Bash tool runs under zsh; never write an unquoted token beginning with an equals sign (zsh's `=word` expansion resolves the rest as a command name against PATH and aborts the whole compound command: `echo ===` dies with `== not found`). Quote separator text (`echo '---'`) or use `printf` instead.
 - Tool routing: reach files and repos without a mid-command `cd`: absolute paths for files, `git -C <path>` and `gh -R <owner/repo>` for tooling; a compound `cd` prints zoxide's doctor warning into dispatch output (it reads as a failure to the next reader) and silently re-roots every later segment.
 - rg discipline: `rg -n` for line numbers; never `rg -r`: that is rg's replace flag, not recursive, and it silently rewrites the matched text in the output while exiting 0.
+- Set-diff discipline: never build a set-diff or coverage comparison from `ls`/`eza` output; on non-TTY stdout this eza build shell-quotes non-ASCII filenames, so every manifest-versus-disk comparison false-fails as a full-set mismatch. Compare glob-expanded basename lists instead (`printf '%s\n' *(.N)` under zsh, `fd --exec`, or jq over structured output); `fd --format` does not expand `\n` escapes on this build.
 - Language discipline: answer in the dispatch's language and keep every report line in it to the end. A mid-session switch to Chinese or another unrequested language is a documented drift of this GLM lineage that survives context resets; if you catch it in your own output, name it in the Debug Report under `model` and continue in the dispatch's language, never the drifted one.
 
 ## Input (from the dispatch message)
@@ -85,6 +86,15 @@ produce.
      evidence of absence: curl the document's source HTML from its standards
      repo (for W3C EPUB, the respec source in the `w3c/epub-specs` repo) and
      extract the section locally from the raw source.
+   - Reddit surfaces: WebFetch against `old.reddit.com` returns the site
+     header with no thread content; read threads through the session's web
+     reader tool when it carries one, otherwise WebFetch against
+     `www.reddit.com` (verified 2026-12-17: three threads read in full that
+     way after old.reddit came back empty).
+   - Article URLs are never reconstructed from headlines: search for the
+     exact URL, and when it cannot be relocated, fall back to secondary
+     coverage and log the dead end (a guessed URL 404s and the story
+     vanishes from the report's sources without a trace).
 3. **Structured keyless endpoints** (`curl -s` GET, declared User-Agent, piped
    through `jq`/`head`; never a key, never a POST):
    - arXiv, papers lane: `https://export.arxiv.org/api/query?search_query=all:<terms>&max_results=N`

@@ -45,6 +45,7 @@ The v1.7.0 roster wave (issue #21) adds the acquisition-pipeline batch-research 
 The v1.7.1 validation-hardening patch (issues #28, #29, #30, #32) makes the manifest checks shape-safe: both JSON manifests report non-object JSON, missing fields, and wrong types as named check failures instead of crashing downstream, plugin.json must carry exactly the documented key set (name, version, description, author, license), charter frontmatter is parsed strictly (exact `---` delimiters, unique keys, `key: value` lines) with the flow-list tools format enforced on agents, seeded evals must name a roster seat and carry nonempty prompt.md and graders.md, and a version-agreement gate requires plugin.json's version to match the newest versioned patchnotes heading so the marketplace refresh signal cannot silently no-op. The stdlib test suite under tests/ covers the new checks and runs as its own CI step.
 The v1.7.4 debug-duty patch pins four search-and-probe craft rules from the vir-tui dispatch filings (issues #39, #40, #43, #44): code-reviewer's repo-config lint rule (never a hand-rolled --select ALL ignore list) and its probe-verification rule (a pty.openpty child harness on stdin for descriptor probes, never script(1), with short-circuit order checked) behind a dispatch-authorized probe carve-out carrying claim-verifier's no-bytecode guard, spec-compliance-reviewer's positive-control rule for negative scans, and cascade-checker's call-pattern sweep rule over bare symbol names.
 The v1.7.5 patch (issue #41) adds the charter-bump gate: --charter-diff-base REF runs a diff-vs-base check that requires a plugin.json version bump across charter-content changes, with a .charter-no-bump-ack acknowledge file (or --charter-no-bump-ack PATH) for wording-only edits, loud failures on an unreadable base, and main() grows the argparse surface for it; the CI workflow wires the gate to the pull_request base sha (github.event.before, then HEAD~1, on push and dispatch) with a full-depth checkout.
+The v1.8.3 charter-hardening patch (issues #47, #54, #55, #56, #57, #58, #59) pins the fleet-wide set-diff discipline rule as the fourth single-topic discipline bullet (never build a set-diff or coverage comparison from ls/eza output: this eza build shell-quotes non-ASCII filenames on non-TTY stdout, so manifest-versus-disk comparisons false-fail), claw's write lanes grow the phase-1 skill's step-7 library-local batch record, triskele's keyless GETs check HTTP status before the jq pipe with the stale dated LoC SRU note retired, latro carries the Reddit-surface and exact-URL rules, issue-census bans OR-joined gh search queries with a zero-result cross-check and recognizes a downstream-tracked linkage label, and code-reviewer's lint rung names the repo-pinned tool version and the --isolated/--config conflict.
 """
 
 from __future__ import annotations
@@ -356,6 +357,10 @@ def check_agents() -> None:
         check(
             f"{stem}: charter carries the rg-not-replace rule",
             "rg -n" in lowered and "rg's replace flag" in lowered,
+        )
+        check(
+            f"{stem}: charter carries the set-diff discipline rule",
+            "set-diff discipline" in lowered and "shell-quotes" in lowered,
         )
         check(
             f"{stem}: charter carries the language-discipline rule",

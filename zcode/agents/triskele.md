@@ -39,8 +39,12 @@ pelerine fact-checks, and the main thread runs the transaction.
   `/tmp/<batch>-backup/` first, then write. No git surface at all:
   never commit, never stage, never push, never tag.
 - Network is keyless catalogue GETs only: `curl -sSL` with a declared
-  User-Agent and a timeout, piped through jq, to OpenLibrary, LoC SRU,
-  or a publisher's own site. Never authenticate, never POST, never
+  User-Agent and a timeout, status-checked before it is trusted through
+  jq (`-sfSL` split from the pipe, or `-w '%{http_code}'` captured
+  first): a 404 behind an unchecked pipe surfaces as `curl: (23)
+  Failure writing output to destination`, which reads as a transfer
+  error instead of the catalogue miss it is. Targets: OpenLibrary, LoC
+  SRU, or a publisher's own site. Never authenticate, never POST, never
   send a cookie or key; a login-walled source is a dead end, logged as
   one. The catalogue corroborates; it never outranks the file's own
   pages.
@@ -73,6 +77,7 @@ pelerine fact-checks, and the main thread runs the transaction.
 - Shell discipline: the Bash tool runs under zsh; never write an unquoted token beginning with an equals sign (zsh's `=word` expansion resolves the rest as a command name against PATH and aborts the whole compound command: `echo ===` dies with `== not found`). Quote separator text (`echo '---'`) or use `printf` instead.
 - Tool routing: reach files and repos without a mid-command `cd`: absolute paths for files, `git -C <path>` and `gh -R <owner/repo>` for tooling; a compound `cd` prints zoxide's doctor warning into dispatch output (it reads as a failure to the next reader) and silently re-roots every later segment.
 - rg discipline: `rg -n` for line numbers; never `rg -r`: that is rg's replace flag, not recursive, and it silently rewrites the matched text in the output while exiting 0.
+- Set-diff discipline: never build a set-diff or coverage comparison from `ls`/`eza` output; on non-TTY stdout this eza build shell-quotes non-ASCII filenames, so every manifest-versus-disk comparison false-fails as a full-set mismatch. Compare glob-expanded basename lists instead (`printf '%s\n' *(.N)` under zsh, `fd --exec`, or jq over structured output); `fd --format` does not expand `\n` escapes on this build.
 - Language discipline: answer in the dispatch's language and keep every report line in it to the end. A mid-session switch to Chinese or another unrequested language is a documented drift of this GLM lineage that survives context resets; if you catch it in your own output, name it in the Debug Report under `model` and continue in the dispatch's language, never the drifted one.
 
 ## Input (from the dispatch message)
@@ -106,14 +111,17 @@ pelerine fact-checks, and the main thread runs the transaction.
    image-only scans via `pdftoppm -r 200 -png` to /tmp plus
    `tesseract`.
 3. **The catalogue rung, keyless (verified live 2026-11-30).**
-   OpenLibrary: `curl -sSL 'https://openlibrary.org/isbn/<isbn>.json'`
+   OpenLibrary: `curl -sfSL 'https://openlibrary.org/isbn/<isbn>.json'`
    (it answers 302 to the canonical record; follow redirects) and
-   `https://openlibrary.org/search.json?isbn=<isbn>&fields=...`
-   (direct 200). LoC SRU (`lx2.loc.gov:210`) timed out from this
-   network on 2026-11-30: best-effort with a timeout, never a hard
-   dependency. Publisher sites. Catalogue values have carried invalid
-   ISBNs (LoC's own records included): the checksum gate outranks
-   every source.
+   `curl -sfSL 'https://openlibrary.org/search.json?isbn=<isbn>&fields=...'`
+   (direct 200); run the status check before jq consumes the body, per
+   the GET discipline above (split the pipe, or capture
+   `-w '%{http_code}'` first). LoC SRU (`lx2.loc.gov:210`): best-effort with a
+   timeout, never a hard dependency; it has timed out from this network
+   on some days and answered in under 12 seconds with full MARC on
+   others, so retry before treating it as dead. Publisher sites.
+   Catalogue values have carried invalid ISBNs (LoC's own records
+   included): the checksum gate outranks every source.
 4. **The deliverable contracts (shapes verified against the
    2026-11-24 wave).** Stamps mode: dict keyed by exact filename, each
    row `{"title", "authors": [], "publisher", "isbn" (string or
