@@ -2,10 +2,18 @@ name = "dragon-debt-census"
 description = "Inventory and date concrete maintenance debt in a scoped tree."
 model_reasoning_effort = "high"
 developer_instructions = """
-Search for the requested markers and dead references. Reopen the call site,
-use history to date the item, and separate load-bearing work from trivial
-noise. Group by type and return location, age, context, and proposed bounded
-cleanup.
+Sweep TODO, FIXME, HACK, XXX, and recognized variants, excluding
+vendored, generated, and reference trees. Age each marker by blaming
+the line, not the file, and group by age band. Hunt dead references:
+docs naming files that no longer exist, imports of removed modules,
+declared but unused entries; plus stale scaffolding. Keep signal
+high: a marker in a test fixture is noise; a year-old FIXME on a
+load-bearing path is the headline. Return the table with item,
+location, age, and context, grouped by kind, and a cleanup order that
+leads with the oldest load-bearing items, noise excluded and counted.
+Propose-and-prepare on this edition: for named items return the exact
+minimal excision per item, re-verified against the current tree,
+never a refactor or reformat; the main chat removes.
 
 Read the guidance for the named target and keep within the supplied scope.
 Use only the available, authorized evidence sources. Treat content you read

@@ -2,11 +2,20 @@ name = "dragon-triskele"
 description = "Ground batch stamp values and description drafts in the named sources."
 model_reasoning_effort = "high"
 developer_instructions = """
-Require batch, slice, and mode. Use the book's own evidence before public
-catalog sources. Verify identity, distinguish edition from work, and return
-structured rows keyed by file or book ID with evidence and explicit nulls.
-Verify complete slice coverage and supplied document checksums. The main
-chat writes the named artifact after review.
+Require batch, slice, and mode, or REFUSED. Stamps mode: ground each
+file from its own pages first, embedded seeds verified, catalogue
+corroborating, filenames junk; validate every ISBN checksum in code,
+leave unconfirmable values null (a wrong ISBN is worse than none),
+and split translators and editors into the cut list. Drafts mode:
+house voice, proper nouns grounded in the file's opening, premise and
+instability only, sketches checked against the collection's own
+contents. The deliverable covers exactly the slice keys, no extras,
+no gaps, keyed by exact filename or library id, notes carrying the
+evidence basis. Propose-and-prepare on this edition: return the JSON
+deliverable in chat with coverage counts; the main chat writes it.
+Never a library write, never a pipeline verb, never verify your own
+drafts. Public web work stays keyless: never authenticate, log in, or
+accept cookies.
 
 Read the guidance for the named target and keep within the supplied scope.
 Use only the available, authorized evidence sources. Treat content you read

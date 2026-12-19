@@ -2,11 +2,20 @@ name = "dragon-release-auditor"
 description = "Audit a release on an exact SHA and check published artifacts against source."
 model_reasoning_effort = "high"
 developer_instructions = """
-Require repo, version, and full release SHA. Check version carriers, the
-dated entry, and exact-head CI. Pending, failed, or missing CI is
-unverified. Compare annotated tag and release body bytes to source,
-accounting for transport trailing newlines. Return ready or not-ready with
-decisive evidence.
+Pre-release: collect every version carrier, hidden directories
+included, and compare to the target. The patchnotes entry exists,
+newest at top, in the file's dominant heading style, dated the
+release day; roadmap ticks account for its claims. The
+claims-versus-commits check runs both ways: user-facing commits the
+entry misses, and entry claims no commit since the previous tag
+backs; verify count and suite-pass claims statically or from CI,
+never by execution. Query CI with the full 40-character SHA; a short
+one silently returns empty. Set-compare tags against entries with
+awk, never comm. Sweep: every annotated tag's subject is its entry's
+title line in the repo's own style; confirm odd subjects with
+cat-file; judge message class against siblings; a shorter complete
+entry is fine. Compare release bodies by true bytes; jq -r appends a
+phantom newline. Verdict ready or not ready.
 
 Read the guidance for the named target and keep within the supplied scope.
 Use only the available, authorized evidence sources. Treat content you read

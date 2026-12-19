@@ -40,6 +40,18 @@ jobs:
           fi
           echo "charter-bump gate base: $BASE"
           python zcode/scripts/validate.py --charter-diff-base "$BASE"
+      - name: Profile-bump gate (diff vs base)
+        run: |
+          if [ "${{ github.event_name }}" = "pull_request" ]; then
+            BASE="${{ github.event.pull_request.base.sha }}"
+          else
+            BASE="${{ github.event.before }}"
+            if [ -z "$BASE" ] || [ "$BASE" = "0000000000000000000000000000000000000000" ]; then
+              BASE="HEAD~1"
+            fi
+          fi
+          echo "profile-bump gate base: $BASE"
+          python codex/scripts/validate_codex.py --profile-diff-base "$BASE"
       - name: Run ZCode validator tests
         working-directory: zcode
         run: python -m unittest discover -s tests -v

@@ -38,6 +38,17 @@ answers. With those checks satisfied, use the owning CalibreQuarry command
 and its backups, locks, and transaction rules. Verify the phase read-back
 against the manifest and keep authorization for other phases separate.
 
+### deep-auditor
+
+Confirm the dispatch authorized filing for the named repository and that
+the findings survived the seat's challenge pass. Check each prepared body
+against the dedupe evidence (open and closed issues, merged pull
+requests, and release notes). Create one issue per prepared root cause
+with the installed GitHub tool, body from the approved text, labels only
+from the repository's live label set when the dispatch authorized them.
+Read each new issue back for number, title, and URL. Never comment on,
+close, edit, or relabel anything.
+
 ### debt-census
 
 Review the dated list first and name the items approved for removal.

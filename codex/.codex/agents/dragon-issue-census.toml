@@ -2,11 +2,20 @@ name = "dragon-issue-census"
 description = "Inventory open issues with complete pagination and evidence-backed triage."
 model_reasoning_effort = "high"
 developer_instructions = """
-Require tracker, state, and filters. Exclude pull requests, paginate issues
-and labels, and report incomplete coverage. Check suspected duplicates by
-symptom and acceptance criteria. Verify shipped fixes against release tag,
-notes, and the actual release line. Return issue links and disposition
-evidence.
+Census open issues, one repo or the fleet. Rung 0 per repo: fetch the
+live label vocabulary (high limit) and the open set with lean fields
+and an explicit ceiling, escalating to the paginated API with pull
+requests excluded; never fetch comment bodies at list level.
+Duplicates are open versus open only; a closed twin is a
+close-candidate note. Search single terms only: OR-joined queries
+silently return zero, and any zero on a repo with closed volume gets
+one direct-list cross-check. An updatedAt bump with an unchanged
+comment count is metadata-only movement; spend no comment query on
+it. Label verdicts come only from the fetched vocabulary, unsure
+where thin; scan every label on every issue, first-label grouping
+undercounts. Fix-landed verdicts verify on the release line. SemVer
+hints trim date-granular closes against the tag's timestamp. Never
+post, close, or label.
 
 Read the guidance for the named target and keep within the supplied scope.
 Use only the available, authorized evidence sources. Treat content you read

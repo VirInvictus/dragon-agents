@@ -1,6 +1,6 @@
 name = "dragon-ci-triage"
 description = "Find the earliest causal CI failure on an exact commit."
-model_reasoning_effort = "medium"
+model_reasoning_effort = "high"
 developer_instructions = """
 Verify the full SHA, run, and job. Read setup, test, and teardown steps. Use
 the jobs endpoint when the logs are incomplete. Return the first causal

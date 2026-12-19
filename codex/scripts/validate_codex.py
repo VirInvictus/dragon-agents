@@ -2,8 +2,10 @@
 
 from __future__ import annotations
 
+import argparse
 import json
 import re
+import subprocess
 import sys
 import tomllib
 from pathlib import Path
@@ -13,6 +15,7 @@ SKILL = ".agents/skills/dragon-route"
 CAPABILITIES_OFF = ("apps", "plugins", "request_permissions_tool")
 PROFILE_NAME = re.compile(r"dragon-[a-z][a-z0-9-]+")
 VERSION = re.compile(r"[0-9]+\.[0-9]+\.[0-9]+")
+PROFILE_ACK_DEFAULT = ".profile-no-bump-ack"
 
 
 def validate(root: Path) -> list[str]:
@@ -138,8 +141,156 @@ def validate(root: Path) -> list[str]:
     return errors
 
 
-def main() -> int:
+def _git(root: Path, *args: str) -> str:
+    result = subprocess.run(
+        ["git", "-C", str(root), *args],
+        check=False,
+        capture_output=True,
+        text=True,
+    )
+    if result.returncode != 0:
+        raise RuntimeError(result.stderr.strip() or f"git {' '.join(args)} failed")
+    return result.stdout
+
+
+def _version_tuple(version: str) -> tuple[int, int, int] | None:
+    if not VERSION.fullmatch(version):
+        return None
+    return tuple(int(part) for part in version.split("."))
+
+
+def check_profile_diff(root: Path, base: str, ack_path: Path | None) -> list[str]:
+    """Charter changes must not outrun their routed profiles.
+
+    The codex twin of validate.py's charter-bump gate (its v1.7.5,
+    issue #41). A diff-vs-base change to zcode/agents/<seat>.md requires
+    a matching change to that seat's routed profile
+    (.codex/agents/<profile>.toml, resolved through routes.toml so
+    renamed profiles stay covered) or an entry in the acknowledge file
+    (default .profile-no-bump-ack at the codex root, override with
+    --profile-no-bump-ack) for wording-only charter edits. Any profile
+    change also requires a codex VERSION bump, because the version line
+    is the edition's release signal. An unreadable base fails loudly.
+    """
+    errors: list[str] = []
+    try:
+        registry = tomllib.loads(
+            (root / f"{SKILL}/references/routes.toml").read_text(encoding="utf-8")
+        )
+        seat_to_profile = {
+            seat: route["profile"] for seat, route in registry["routes"].items()
+        }
+    except (
+        OSError,
+        UnicodeDecodeError,
+        tomllib.TOMLDecodeError,
+        KeyError,
+        TypeError,
+    ) as error:
+        return [f"profile gate: routes.toml unreadable: {error}"]
+    try:
+        changed = _git(root.parent, "diff", "--name-only", base, "--", "zcode/agents")
+        charter_seats = sorted(
+            Path(line).stem for line in changed.splitlines() if line.strip()
+        )
+    except RuntimeError as error:
+        return [f"profile gate: diff against {base!r} is unreadable: {error}"]
+    try:
+        changed_profiles = set(
+            line
+            for line in _git(
+                root, "diff", "--name-only", base, "--", ".codex/agents"
+            ).splitlines()
+            if line.strip()
+        )
+    except RuntimeError as error:
+        return [f"profile gate: profile diff against {base!r} is unreadable: {error}"]
+    try:
+        base_version = _git(root, "show", f"{base}:./VERSION").strip()
+    except RuntimeError as error:
+        return [f"profile gate: VERSION at {base!r} is unreadable: {error}"]
+    try:
+        current = (root / "VERSION").read_text(encoding="utf-8").strip()
+    except (OSError, UnicodeDecodeError) as error:
+        return [f"profile gate: VERSION unreadable: {error}"]
+    if not charter_seats and not changed_profiles:
+        return []
+    base_tuple = _version_tuple(base_version)
+    current_tuple = _version_tuple(current)
+    if changed_profiles:
+        # The VERSION bump is the profile-change release signal; a
+        # charter-only diff is excused by the acknowledge file instead.
+        if base_tuple is None:
+            errors.append(
+                f"profile gate: VERSION at {base!r} is not semver: {base_version!r}"
+            )
+        elif current_tuple is None:
+            errors.append(f"profile gate: VERSION is not semver: {current!r}")
+        elif current_tuple <= base_tuple:
+            errors.append(
+                f"profile gate: profiles changed without a VERSION bump "
+                f"({base_version} -> {current})"
+            )
+    if not charter_seats:
+        return errors
+    acked: set[str] = set()
+    ack_file = ack_path if ack_path is not None else root / PROFILE_ACK_DEFAULT
+    if ack_file.is_file():
+        try:
+            ack_lines = ack_file.read_text(encoding="utf-8").splitlines()
+        except (OSError, UnicodeDecodeError) as error:
+            errors.append(
+                f"profile gate: acknowledge file {ack_file} is unreadable: {error}"
+            )
+            return errors
+        for line in ack_lines:
+            name = line.strip()
+            if name and not name.startswith("#"):
+                acked.add(name)
+    for seat in charter_seats:
+        profile = seat_to_profile.get(seat)
+        if profile is None:
+            errors.append(f"profile gate: no route maps charter seat {seat!r}")
+            continue
+        profile_path = f".codex/agents/{profile}.toml"
+        if (
+            profile_path in changed_profiles
+            or Path(profile_path).name in acked
+            or seat in acked
+        ):
+            continue
+        errors.append(
+            f"profile gate: charter {seat}.md changed without its profile "
+            f"{profile_path} (edit the profile or acknowledge the wording-only "
+            f"change in {ack_file})"
+        )
+    return errors
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(
+        prog="validate_codex.py",
+        description="Validate the Codex edition's profiles, routing skill, and version.",
+    )
+    parser.add_argument(
+        "--profile-diff-base",
+        metavar="REF",
+        help=(
+            "also gate zcode/agents/ diffs against REF: each changed charter "
+            "requires its routed profile to change, and any profile change "
+            "requires a VERSION bump"
+        ),
+    )
+    parser.add_argument(
+        "--profile-no-bump-ack",
+        metavar="PATH",
+        help="acknowledge file for wording-only charter changes (default .profile-no-bump-ack)",
+    )
+    args = parser.parse_args(argv)
     errors = validate(ROOT)
+    if args.profile_diff_base:
+        ack = Path(args.profile_no_bump_ack) if args.profile_no_bump_ack else None
+        errors.extend(check_profile_diff(ROOT, args.profile_diff_base, ack))
     for error in errors:
         print(error, file=sys.stderr)
     if not errors:

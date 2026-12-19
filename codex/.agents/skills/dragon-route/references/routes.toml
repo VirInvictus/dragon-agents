@@ -101,6 +101,7 @@ preferred_models = ["gpt-6.2-sol", "gpt-6.2-astra"]
 requires = ["repo", "public-web"]
 evaluation_group = "deep"
 use_for = "Audit one repository at rest end to end, verify findings by execution, and file issues only when the dispatch authorizes it."
+apply = "deep-auditor"
 
 [routes.dependency-auditor]
 profile = "dragon-dependency-auditor"

@@ -1,5 +1,34 @@
 # Codex edition patch notes
 
+## codex-v0.3.3 (2026-12-19)
+
+### Profile refresh wave: 18 seats re-derived from their current charters
+
+The profiles were frozen at the 2026-12-05 edition split and missed
+every charter hardening since (v1.6.1 through v1.10.0): the edition
+parity audit found zero hits for the newest charter rules across the
+fleet. This release re-derives the seat-specific blocks of the
+eighteen most-affected profiles from their current ZCode charters (the
+twelve write seats' propose-and-prepare shapes, deep-auditor,
+issue-census, code-reviewer, claim-verifier, release-auditor,
+pixel-judge), keeping each seat's discriminating method, load-bearing
+fences, and output contract inside the 900-character budget.
+deep-auditor's filing lane becomes propose-and-prepare to match the
+edition's contract, its route gains an apply workflow in
+apply-workflows.md, and its profile gains the standard shared
+boilerplate it lacked. The keyless-web fence (never authenticate, log
+in, or accept cookies) lands on the six web-working seats;
+repo-marketer and stock-broker gain it directly. model_reasoning_effort
+moves to high on ci-triage and pixel-judge, matching the ZCode
+Max-everywhere principle. New: the profile-bump gate
+(--profile-diff-base REF in validate_codex.py, wired into CI beside
+the charter-bump gate) requires every changed charter's routed profile
+to change in the same diff (a .profile-no-bump-ack file excuses
+wording-only charter edits) and any profile change to carry a VERSION
+bump, so charter hardening can never silently outrun the profiles
+again. The remaining 23 profiles keep their split-era blocks and ride
+a later pass.
+
 ## codex-v0.3.2 (2026-12-19)
 
 ### Add the dragon-deep-auditor profile for the roster's forty-first seat
