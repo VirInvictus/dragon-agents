@@ -2,6 +2,29 @@
 
 Release notes for dragon-agents, newest at top.
 
+## v1.9.3 (2026-12-19)
+
+### Research appendix refreshed against December state; vendored herald skill invocation-locked
+
+The zcode research appendix went through a vet-and-refresh pass
+(dispatched by Brandon on 2026-12-18: date the refresh comments, strike
+through what is now wrong, delete nothing, sources in their own
+document). The GLM-5.4 release-day assessment and the GLM-5.3
+optimization report carry dated refresh blocks with surgical
+strikethroughs: the 5.4 Model API has since shipped with published
+pricing ($1.4/$0.26/$4.4 per M tokens, identical numbers to 5.3's row),
+OpenRouter now lists the model, Artificial Analysis has a page
+(Intelligence Index up to 37 on v5.1), and endpoint bug #183 plus GLM-5
+issue #175 closed fixed on 2026-11-26 while #142/#163/#169/#170 remain
+open. The new refresh-2026-12-18-sources.md carries the pass's own
+twelve-source table; the harness prior-art survey was vetted with no
+changes and the Codex trial log left untouched (an empirical log cannot
+drift). Separately, the vendored herald skill gains
+disable-model-invocation: true plus a pointer to the authoritative
+standalone, closing the fork drift where the plugin copy was
+model-invocable against the herald contract (surfaced by the
+2026-12-18 setup audit).
+
 ## v1.9.2 (2026-12-18)
 
 ### issue-census Rung 0 classifies metadata-only movement; SemVer rule counts from tag time
