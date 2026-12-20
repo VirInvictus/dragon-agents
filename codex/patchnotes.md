@@ -1,5 +1,16 @@
 # Codex edition patch notes
 
+## codex-v0.3.6 (2026-12-20)
+
+### issue-census profile gains the annotated-tag dereference rule
+
+Propagates the zcode v1.10.3 charter amendment (issue #77): the
+SemVer line now dereferences a tag's commit SHA before any SHA
+comparison (git rev-parse '<tag>^{commit}' or git show -s
+--format='%H'), since annotated tags carry their own object SHA.
+VERSION bump is the profile-change release signal per the
+profile-bump gate.
+
 ## codex-v0.3.5 (2026-12-20)
 
 ### doc-drift-auditor profile gains the commit-message doc-claims check
