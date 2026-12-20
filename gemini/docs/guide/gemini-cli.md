@@ -55,7 +55,7 @@ a superset the docs do not explain per-model. Selection runs through
 `/model`, `--model`, or settings, and model changes mid-run leave the
 old model finishing its current turn. Scripting wrinkle: settings
 carry the display-name form ("Gemini 4 Neon (High)") while flags take
-identifiers (`gemini-4-neon`) — know which surface you are talking to.
+identifiers (`gemini-4-neon`); know which surface you are talking to.
 
 ## Quota: work-based, capacity-gated, one pool
 
@@ -83,7 +83,7 @@ notice (report §2.5). Three operator rules follow:
 
 For any scripted use (report §4.1): `-p` runs one turn;
 `--input-format stream-json` drives multi-turn sessions in one
-process (explicitly faster than repeated `--continue` launches —
+process (explicitly faster than repeated `--continue` launches:
 startup is paid once and the conversation stays warm); `--json-schema`
 returns parseable structured output; `--print-timeout` time-boxes;
 `--settings` overrides per seat without touching the file. The
@@ -91,7 +91,7 @@ envelope carries `status`, `usage` (thinking and cache counts), and
 `duration_seconds`. The failure contract is documented and small:
 exit 0 success, exit 1 malformed stream input, exit 2 control-event
 misuse; non-zero failures put the reason on stderr and in
-`status`/`error`. Headless has no prompts — set `--mode` explicitly,
+`status`/`error`. Headless has no prompts: set `--mode` explicitly,
 because since v1.5.7 an unset agent mode means auto mode.
 
 ## Permissions posture
@@ -101,7 +101,7 @@ Scoped rules, never blanket approval (report §4.1, §4.5):
 `command(regex:npm run (build|lint|test))` pre-authorize exact tools;
 `toolPermission: proceed-in-sandbox` plus `enableTerminalSandbox:
 true` keeps auto mode reversible. Never `--dangerously-skip-permissions`
-in automation — the HN record documents that failure mode. The trap
+in automation; the HN record documents that failure mode. The trap
 that bites scripts: soft-denied tools still exit 0 with a stderr
 notice naming the tool, so parse stderr, not just the exit code.
 
@@ -135,8 +135,8 @@ Pin models with `GEMINI_MODEL` when reproducibility matters
 (precedence: `--model` > env > settings > default auto); enable
 `general.checkpointing.enabled` if it sees scripted use (shadow git
 snapshots, `/restore`); the free login tier counts 1,000
-requests/day. It has model routing with fallback — which agy lacks
-in headless and on BYOK keys — but is explicitly "not optimized for
+requests/day. It has model routing with fallback (which agy lacks
+in headless and on BYOK keys) but is explicitly "not optimized for
 Gemini 4 Neon" and locked out of the newest models (report §2.6,
 §5).
 
