@@ -2,6 +2,35 @@
 
 Release notes for dragon-agents, newest at top.
 
+## v1.10.1 (2026-12-20)
+
+### The 2026-12-20 debug wave: lead discipline, the claw lossy two-step, and the web-doctrine line
+
+Five debug filings and one charter candidate land as charter
+amendments; the three doc batches for the research worklists shipped
+separately the same day (issues #71-#74, docs-only, no bump).
+deep-auditor (#67, #68, #70): a lead is labelled VERIFIED only
+together with the command that was executed or the exact source that
+was read, a document-comparison conclusion is TRACED or UNVERIFIED,
+and a doc-drift claim about when a behavior landed checks git history
+before it is reported (the cquarry wave's two wrong doc-drift claims
+are the recorded failure); the Output section gains the standard
+Residue section for in-scope leads with no later owner, separate from
+forward leads; filed repro blocks reference the audited repo's own
+fixture builders instead of inlining hand-written fixtures.
+issue-census (#70): rung 0 projects a body-length histogram before
+bulk body reads and sizes its batches from it. claw (#69): lossy
+consent becomes a two-step shape: class-level lossy INTENT recorded
+at kickoff (non-executable), then ONE seal-time confirmation of the
+mint's own lossy-pending file list, auto-resolved when the list is
+empty; files are named before any strip applies, whatever the path.
+code-reviewer (#74 item 4): the tripwire rung carries the GitClear
+drift signals (duplicate blocks, the error-masking checklist, the
+refactoring budget). The web doctrine line (search summaries are
+leads, fetched pages are evidence) lands in the four web-research
+charters (latro, assay, repo-marketer, deep-auditor) from the
+five-dispatch friction record (#75).
+
 ## v1.10.0 (2026-12-19)
 
 ### deep-auditor, the GLM-5.4 deep audit seat; the #62-#66 charter wave

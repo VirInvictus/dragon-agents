@@ -473,6 +473,14 @@ future session re-litigates it. Updated as of v1.10.0.
       bar, claim-verifier's prebuilt-binary reads and byte-exact pattern
       readers, issue-census's zero-match discipline and all-labels scan.
 
+- [x] v1.10.1 (2026-12-20): the 2026-12-20 debug wave (roster unchanged):
+      deep-auditor's VERIFIED-label discipline and Residue section (#67,
+      #68) plus its fixture-reference filing rule (#70), issue-census's
+      rung-0 body-length histogram (#70), claw's two-step lossy consent
+      (#69), code-reviewer's GitClear tripwire rung (#74 item 4), and the
+      web-doctrine line in the four web-research charters (#75). The same
+      day's doc batches (#71-#74) shipped docs-only, no bump.
+
 ## v0.5+ candidates (each fires on its own green light)
 
 - [ ] **ctf-recon**: research assistant over the local CTF stack

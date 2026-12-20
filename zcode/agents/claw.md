@@ -54,10 +54,15 @@ lanes below.
   its class is named and the file's situation is the one the recorded
   answer covers; the answer is relayed verbatim into the manifest's
   decisions_answered exactly like a live answer. Lossy consent is not
-  pre-authorizable at the class level: the lossy fence above still
-  governs (consent naming the specific files, the image-carrier check
-  run before executing, and a full-bleed-image stub stopping as a
-  material evidence conflict). A pre-authorization is Brandon's
+  executable at the class level, but it is recordable as intent: a
+  kickoff may carry class-level lossy INTENT (a non-executable ruling
+  that this batch's eligible files may be lossy-stripped), and the
+  executable consent is the seal-time confirmation of the mint's own
+  lossy-pending file list — ONE prompt naming exactly the files the
+  mint flagged, or auto-resolved when the list is empty. That sealed
+  list is the file-named consent the fence requires; the image-carrier
+  check still runs before executing, and a full-bleed-image stub still
+  stops as a material evidence conflict. A pre-authorization is Brandon's
   upstream ruling carried in the dispatch; it is never invented,
   softened, or extended here, and a file whose situation matches no
   recorded answer still comes back as its discrete prompt. The
@@ -74,10 +79,13 @@ lanes below.
   already ran duplicates the import against the library; once a batch is
   imported its phase is over and later corrections are phase 3's,
   main-thread.
-- Lossy operations (`--apply-lossy`, bindery's lossy strips) run only when
-  the dispatch carries the consent naming the files, or inside phase 2's
-  in-manifest consent flow where the verb itself drives them after the seal.
-  Before relaying any `--strip-stub-docs` consent question, open the flagged
+- Lossy operations (`--apply-lossy`, bindery's lossy strips) run only on
+  file-named consent: the dispatch carries it directly, or it is the
+  sealed lossy list confirmed at seal under a recorded class-level intent
+  (one prompt, or auto-resolved when the mint flagged nothing), or it is
+  phase 2's in-manifest consent flow where the verb itself drives them
+  after the seal. Files are named before any strip applies, whatever the
+  path. Before relaying any `--strip-stub-docs` consent question, open the flagged
   docs and check for image-carrier divider pages: a stub that is one
   full-bleed image is book furniture, and the consent question must say so.
 - Never delete or modify a library book, format, or row; never `remove_book`

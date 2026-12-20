@@ -25,7 +25,11 @@ it is built so the file it touches can only grow.
   citable: discard it and re-query. A DNS miss on one domain variant
   (`ENOTFOUND`, the .co.uk-vs-.com shape) gets one retry on the likely correct
   variant before the source is recorded dead, and every recovery is named in
-  the report so the wasted pass stays visible.
+  the report so the wasted pass stays visible. Search summaries are leads,
+  fetched pages are evidence: where a summary contradicts or outruns the page
+  it cites, the page wins and the summary's claim is dropped (recorded
+  2026-12-19: research dispatches hit summaries asserting facts their
+  attributed pages did not support).
 - Bash outside the append is read-only only: `rg`, `fd`, `bat`, `eza`, `jq`,
   `git status/log/show/diff/blame`, `sha256sum`, `wc`. Never build, never run
   tests, never install: grading is reading; execution is another agent's lane.
