@@ -1,6 +1,6 @@
 # Research appendix
 
-The three full research reports behind the guide: the first two
+The full research reports behind the guide: the first two
 archived verbatim from their dispatch outputs on 2026-11-18 (the
 working copies lived in a scratch directory that does not survive
 reboots), the third written in place by its dispatch on 2026-11-23.
@@ -23,3 +23,17 @@ section; the distilled findings live one directory up, and
   *Vetted and refreshed 2026-12-18: Model API and PAYG pricing have
   since shipped, OpenRouter and Artificial Analysis now cover the
   model, and endpoint bug #183 is fixed.*
+- [zcode-optimization-2026-12-19.md](zcode-optimization-2026-12-19.md): 19
+  fresh sources in a one-day delta pass: every 2026-12-18 claim verified
+  holding, GLM-5.5 a negative result with a re-check trigger, the Credits
+  Pack quota-overflow layer, the promo end dates, and issue #190's
+  max_tokens budget floor. *Written in place by its dispatch on
+  2026-12-19.*
+- [yegge-factory-theory-2026-12-19.md](yegge-factory-theory-2026-12-19.md):
+  25 sources on Steve Yegge's factory theory read from the essays, his
+  actual solo operation (50-60 agents, 13-22 rotating accounts, Fable
+  design/review seats), the Fable model line, the critique record
+  (GitClear, Beddow, Hadlow, Roy), and the quota-bound-scale evidence.
+  Also resolves this appendix's 2026-11-18 dead end on the
+  context-engineering post's URL. *Written in place by its dispatch on
+  2026-12-19.*

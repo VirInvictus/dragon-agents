@@ -1,13 +1,16 @@
 # Codex research
 
-Reviewed on 2026-12-04. These pages distinguish product documentation,
+Reviewed on 2026-12-04; extended 2026-12-19 with two research drops
+(indexed below). These pages distinguish product documentation,
 what was observed on Codex CLI, and choices to validate with fixtures.
 
 | Question | Evidence |
 | --- | --- |
 | Which model and effort belong on each job? | [Model routing](model-routing.md) |
 | How did the current candidates score across the roster? | [December 5 model trials](model-evidence-2026-12-05.md) |
+| What does the December 2026 catalog look like, and what retires when? | [Model refresh 2026-12-19](model-refresh-2026-12-19.md) |
 | What belongs in global guidance, a skill, a profile, or a plugin? | [Codex setup](codex-setup.md) |
+| How is the current CLI configured and operated for agentic work? | [Codex optimization 2026-12-19](codex-optimization-2026-12-19.md) |
 
 ## What worked locally
 
