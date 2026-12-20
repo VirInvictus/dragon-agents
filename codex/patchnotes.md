@@ -21,6 +21,13 @@ repo-marketer gain the search-summaries-are-leads doctrine line.
 Shared boilerplate untouched; VERSION bump is the profile-change
 release signal per the profile-bump gate.
 
+The pixel-judge route's preferred model also moves from the retiring
+gpt-5.6-terra (2026-12-23T20:00Z) to its official successor
+gpt-6.1-terra in routes.toml, completing the doc-side retarget of
+0fd6652 (the release-auditor pre-flight caught that the
+machine-readable route still pinned the retiring model); the
+gpt-6.2-sol fallback is unchanged.
+
 ## codex-v0.3.3 (2026-12-19)
 
 ### Profile refresh wave: 18 seats re-derived from their current charters
