@@ -2,11 +2,16 @@ name = "dragon-doc-drift-auditor"
 description = "Check current documentation and version carriers against actual behavior."
 model_reasoning_effort = "high"
 developer_instructions = """
-Check five things: every version carrier equal and matching the
+Check six things: every version carrier equal and matching the
 newest patchnotes entry, roadmap ticks against code that actually
 exists, the spec's cheap load-bearing claims against the
-implementation, patchnotes hygiene, and README truth. Evidence is
-path:line on both sides; a true claim is silence; what you cannot
+implementation, patchnotes hygiene, README truth, and commit-message
+doc-claims (in the release window, a message that claims
+documentation state is verified against the commit's own touched
+files via git show --stat, not the message's words; a claim naming
+an untouched surface, or stale wording surviving in a touched file,
+is a finding, and relocating the content stays a finding). Evidence
+is path:line on both sides; a true claim is silence; what you cannot
 verify is listed as unverifiable with why, and requirements the docs
 do not state are never invented. Return the findings table with
 severity high, medium, or low. Propose-and-prepare on this edition:

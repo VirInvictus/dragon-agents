@@ -1,5 +1,18 @@
 # Codex edition patch notes
 
+## codex-v0.3.5 (2026-12-20)
+
+### doc-drift-auditor profile gains the commit-message doc-claims check
+
+Propagates the zcode v1.10.2 charter amendment (issue #76): the
+profile's check list grows to six things, adding release-window
+commit messages that claim documentation state verified against the
+commit's own touched files (git show --stat), not the message's
+words; a claim naming an untouched surface, or stale wording
+surviving in a touched file, is a finding, and relocating the
+content stays a finding. VERSION bump is the profile-change release
+signal per the profile-bump gate.
+
 ## codex-v0.3.4 (2026-12-20)
 
 ### Profile propagation wave: seven seats carry the 2026-12-20 charter amendments
