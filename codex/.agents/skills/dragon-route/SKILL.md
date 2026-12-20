@@ -30,6 +30,10 @@ responsible for the decision, implementation, tests, and release.
    current session's follow-up or results controls. Retry only the missing
    part, once, with a narrower brief if it helps. Use the inline method if
    the route is still blocked. State which evidence could not be recovered.
+   Check quota before the next wave: the client's `/status` surfaces spend
+   warnings at 70% and 85%, and `codex exec --json` reports
+   `cached_input_tokens` per run, so size the next wave against what is
+   actually left rather than what a claim said.
 
 The route's method is the Codex TOML profile, relative to the Codex edition.
 Its `developer_instructions` are also the inline method. The route's source

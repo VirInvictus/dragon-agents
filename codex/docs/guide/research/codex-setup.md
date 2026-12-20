@@ -27,6 +27,61 @@ role also disables shell use. Use the parent permission mode for a hard
 read-only boundary. Never rely on a role's prose as a sandbox.
 [Subagent permissions](https://learn.chatgpt.com/docs/agent-configuration/subagents#approvals-and-sandbox-controls)
 
+## Set fleet defaults before custom agents inherit the parent
+
+Custom agent TOMLs without explicit settings inherit the parent session's
+exact model and effort, and nothing caps how many run at once. The
+2026-12-19 audit found the 38 profile files here inheriting parent
+Sol-at-high with no concurrency cap, which makes `[agents]` fleet defaults
+the load-bearing lines:
+
+- `default_subagent_model` and `default_subagent_reasoning_effort` pin
+  what an unset agent gets instead of the parent's posture.
+- `max_concurrent_threads_per_session` caps spawn width.
+[Agent configuration](https://learn.chatgpt.com/docs/agent-configuration/subagents#custom-agents)
+
+## Compact on purpose
+
+- `model_auto_compact_token_limit` and
+  `model_auto_compact_token_limit_scope` set the trigger and whether it
+  binds per session or per model.
+- `model_post_turn_compact_threshold_percent` compacts after a turn when
+  the transcript crosses the percentage.
+- `compact_prompt` controls what compaction preserves.
+Pick one mechanism deliberately; stacked settings compact twice and the
+second pass reads the first pass's summary.
+
+## Daemon posture is a deliberate choice
+
+The CLI runs a background daemon by default. `--no-daemon` skips it for
+one-shot scripts, and `features.daemon_updates = false` in a managed
+requirements.toml pins its update behavior; the old `daemon_auto_start`
+flag is retired. Verify whichever posture you script against the
+installed version's help before relying on it.
+[Config basics](https://learn.chatgpt.com/docs/config-file/config-basic)
+
+## Operator posture lines
+
+`approval_policy` and `sandbox_mode` belong as explicit lines in operator
+config guidance rather than defaults discovered at runtime. The config
+edit itself stays the operator's; the guidance just refuses to let them
+be implicit.
+
+## Research dispatches and plan-mode effort
+
+`plan_mode_reasoning_effort` sets effort for plan-mode turns separately
+from the profile's effort. Research dispatches that run in plan mode read
+this knob, so set it alongside the profile rather than assuming the
+profile's value carries over.
+
+## Name skills for the two-second scan
+
+Client 0.176.0's skill guidance: skill names spend a context budget of
+roughly 2% before any body loads, and the initial discovery surface is
+the names list. Name edition skills for the job they perform, keep
+descriptions short, and treat the names list as the first context cost
+the skills spend.
+
 ## Select plugins by the work
 
 - **OpenAI Developers** is a good fit when version-specific API or product
@@ -55,3 +110,7 @@ After changing a profile, use a fresh chat to confirm profile discovery.
 Keep stable guidance short and place large references behind links. Keep
 run IDs, commit SHAs, and evidence in a compact handoff so a resumed job
 can pick up from results instead of redoing searches.
+
+Prompt-cache discipline lives next to this: no mid-conversation model,
+sandbox, approval, or MCP changes, and order content static-early,
+variable-late, so the cached prefix survives the session.

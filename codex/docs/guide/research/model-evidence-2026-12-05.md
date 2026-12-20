@@ -45,45 +45,45 @@ the checked routing table for this recorded trial.
 
 | Seat | Preferred | Fallback | Profile effort |
 | --- | --- | --- | --- |
-| `assay` | `gpt-6.2-sol` | `gpt-6.2-astra` | high |
-| `cascade-checker` | `gpt-6.2-sol` | `gpt-6.2-astra` | high |
-| `charter-architect` | `gpt-6.2-sol` | `gpt-6.2-astra` | high |
-| `ci-posture-auditor` | `gpt-6.2-sol` | `gpt-6.2-astra` | high |
-| `ci-triage` | `gpt-6.2-sol` | `gpt-6.2-astra` | medium |
-| `claim-verifier` | `gpt-6.2-sol` | `gpt-6.2-astra` | high |
-| `claw` | `gpt-6.2-sol` | `gpt-6.2-astra` | high |
-| `code-reviewer` | `gpt-6.2-sol` | `gpt-6.2-astra` | high |
-| `data-analyst` | `gpt-6.2-sol` | `gpt-6.2-astra` | high |
+| `assay` | `gpt-6.2-sol` | `gpt-6.3-astra` | high |
+| `cascade-checker` | `gpt-6.2-sol` | `gpt-6.3-astra` | high |
+| `charter-architect` | `gpt-6.2-sol` | `gpt-6.3-astra` | high |
+| `ci-posture-auditor` | `gpt-6.2-sol` | `gpt-6.3-astra` | high |
+| `ci-triage` | `gpt-6.2-sol` | `gpt-6.3-astra` | medium |
+| `claim-verifier` | `gpt-6.2-sol` | `gpt-6.3-astra` | high |
+| `claw` | `gpt-6.2-sol` | `gpt-6.3-astra` | high |
+| `code-reviewer` | `gpt-6.2-sol` | `gpt-6.3-astra` | high |
+| `data-analyst` | `gpt-6.2-sol` | `gpt-6.3-astra` | high |
 | `debt-census` | `gpt-6-luna` | `gpt-6.2-sol` | high |
-| `dependency-auditor` | `gpt-6.2-sol` | `gpt-6.2-astra` | high |
-| `doc-drift-auditor` | `gpt-6.2-sol` | `gpt-6.2-astra` | high |
+| `dependency-auditor` | `gpt-6.2-sol` | `gpt-6.3-astra` | high |
+| `doc-drift-auditor` | `gpt-6.2-sol` | `gpt-6.3-astra` | high |
 | `duplication-scout` | `gpt-6-luna` | `gpt-6.2-sol` | high |
-| `fleet-sync-auditor` | `gpt-6.2-sol` | `gpt-6.2-astra` | high |
+| `fleet-sync-auditor` | `gpt-6.2-sol` | `gpt-6.3-astra` | high |
 | `git-archaeologist` | `gpt-6-luna` | `gpt-6.2-sol` | high |
-| `imprint` | `gpt-6.2-sol` | `gpt-6.2-astra` | high |
+| `imprint` | `gpt-6.2-sol` | `gpt-6.3-astra` | high |
 | `issue-census` | `gpt-6-luna` | `gpt-6.2-sol` | high |
-| `latro` | `gpt-6.2-sol` | `gpt-6.2-astra` | high |
-| `ledger-analyst` | `gpt-6.2-sol` | `gpt-6.2-astra` | high |
-| `librarian` | `gpt-6.2-sol` | `gpt-6.2-astra` | high |
-| `music-archivist` | `gpt-6.2-sol` | `gpt-6.2-astra` | high |
-| `pelerine` | `gpt-6.2-sol` | `gpt-6.2-astra` | high |
+| `latro` | `gpt-6.2-sol` | `gpt-6.3-astra` | high |
+| `ledger-analyst` | `gpt-6.2-sol` | `gpt-6.3-astra` | high |
+| `librarian` | `gpt-6.2-sol` | `gpt-6.3-astra` | high |
+| `music-archivist` | `gpt-6.2-sol` | `gpt-6.3-astra` | high |
+| `pelerine` | `gpt-6.2-sol` | `gpt-6.3-astra` | high |
 | `pixel-judge` | `gpt-6.1-terra` | `gpt-6.2-sol` | medium |
-| `release-auditor` | `gpt-6.2-sol` | `gpt-6.2-astra` | high |
-| `release-executor` | `gpt-6.2-sol` | `gpt-6.2-astra` | high |
+| `release-auditor` | `gpt-6.2-sol` | `gpt-6.3-astra` | high |
+| `release-executor` | `gpt-6.2-sol` | `gpt-6.3-astra` | high |
 | `repo-cartographer` | `gpt-6-luna` | `gpt-6.2-sol` | high |
-| `repo-marketer` | `gpt-6.2-sol` | `gpt-6.2-astra` | high |
-| `schedule-analyst` | `gpt-6.2-sol` | `gpt-6.2-astra` | high |
-| `security-auditor` | `gpt-6.2-sol` | `gpt-6.2-astra` | high |
-| `shadow` | `gpt-6.2-sol` | `gpt-6.2-astra` | high |
-| `slop-reader` | `gpt-6.2-sol` | `gpt-6.2-astra` | high |
-| `spec-compliance-reviewer` | `gpt-6.2-sol` | `gpt-6.2-astra` | high |
-| `stock-broker` | `gpt-6.2-sol` | `gpt-6.2-astra` | high |
-| `subscription-watchdog` | `gpt-6.2-sol` | `gpt-6.2-astra` | high |
+| `repo-marketer` | `gpt-6.2-sol` | `gpt-6.3-astra` | high |
+| `schedule-analyst` | `gpt-6.2-sol` | `gpt-6.3-astra` | high |
+| `security-auditor` | `gpt-6.2-sol` | `gpt-6.3-astra` | high |
+| `shadow` | `gpt-6.2-sol` | `gpt-6.3-astra` | high |
+| `slop-reader` | `gpt-6.2-sol` | `gpt-6.3-astra` | high |
+| `spec-compliance-reviewer` | `gpt-6.2-sol` | `gpt-6.3-astra` | high |
+| `stock-broker` | `gpt-6.2-sol` | `gpt-6.3-astra` | high |
+| `subscription-watchdog` | `gpt-6.2-sol` | `gpt-6.3-astra` | high |
 | `syshealth-auditor` | `gpt-6-luna` | `gpt-6.2-sol` | high |
-| `test-gap-analyst` | `gpt-6.2-sol` | `gpt-6.2-astra` | high |
-| `triskele` | `gpt-6.2-sol` | `gpt-6.2-astra` | high |
-| `upstream-triage` | `gpt-6.2-sol` | `gpt-6.2-astra` | high |
-| `vault-archivist` | `gpt-6.2-sol` | `gpt-6.2-astra` | high |
+| `test-gap-analyst` | `gpt-6.2-sol` | `gpt-6.3-astra` | high |
+| `triskele` | `gpt-6.2-sol` | `gpt-6.3-astra` | high |
+| `upstream-triage` | `gpt-6.2-sol` | `gpt-6.3-astra` | high |
+| `vault-archivist` | `gpt-6.2-sol` | `gpt-6.3-astra` | high |
 | `workspace-sentinel` | `gpt-6-luna` | `gpt-6.2-sol` | high |
 
 Addendum 2026-12-19 (applied by Brandon's decision on issue #71; evidence
@@ -96,6 +96,17 @@ retiring model. The vision prose above still describes the 5.6-era
 fixture honestly: 6.1 Terra inherits the specialist role and a fresh
 vision canary on 6.1 Terra remains worthwhile before calling the route
 active.
+
+Addendum 2026-12-20 (issue #71 item 3, same evidence page): the per-seat
+fallback column moved from `gpt-6.2-astra` to `gpt-6.3-astra` across the
+table. List-price neutral ($8/$40 per M tokens on both), with one
+recorded caveat: at identical list prices 6.3 Astra consumed roughly 49%
+more tokens and emitted about 60% more code than 6.2 Astra in the
+SonarSource run, so the fallback inherits the same effort-discipline
+rule as the preferred slot. GPT-6.3 Astra requires client 0.177.1 or
+later; on the installed 0.143.0 the fallback is not confirmable and the
+route falls through to the working parent, so this swap is inert until
+the client upgrade lands. The December 5 trials above are unchanged.
 
 The [decision cases](../../../evals/decision-cases.json),
 [file fixture](../../../evals/gates/evidence.txt), and

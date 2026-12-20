@@ -26,6 +26,14 @@ and returned the expected marker at `sentinel.txt:1`. The named dispatch
 and model-quality comparisons still need a client that exposes profile
 selection. The test preserved the installed CLI and user config.
 
+Client floors from the 2026-12-19 model-refresh pass: 0.166.0 added
+GPT-6.1 Terra to the catalog, 0.171.0 added the GPT-6.2 family, and
+0.177.1 or later is required for GPT-6.3 Astra; 0.178.0 changed the
+default model silently, which is why client upgrades get canaried here.
+The installed 0.143.0 predates every currently recommended model's
+catalog entry; the upgrade decision is recorded on issue #71 as an
+operator action.
+
 ## Evaluate a routing change
 
 1. Start with a frozen repo revision or public source set and a short brief.
