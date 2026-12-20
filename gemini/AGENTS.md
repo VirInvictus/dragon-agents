@@ -16,3 +16,42 @@ agent files.
   `~/.gemini/antigravity-cli/`, plan quota, Gemini 4 Neon (High)).
 - Credential-bearing files under `~/.gemini/` (`oauth_creds.json`,
   `google_accounts.json`) are never read by agents or listed in reports.
+
+## Edition decision record (2026-12-19)
+
+The commissioned charter-architect design dispatch declined an
+Antigravity CLI edition (2026-12-19). The lane stays research-only.
+Scorecard: frequency fails (no dispatch lane inside agy), source
+stability fails (closed source, docs changelog lagging the installed
+binary, quota mutable by fiat, the May-June 2026 product-replacement
+precedent, the open tool-validation hang bug), charter fit passes only
+with degradations (tier-only model selection, fences bounded by the
+hosting session's inherited scopes, the 20,000-token shared
+customization budget capping any edition at a subset beside the
+operator's nine cross-tool skills). The anatomy is expressible
+(read-only seats are structural via a tools whitelist); the missing
+piece is a reason to spend the quota and the surface. Revisit is a
+fresh charter-architect dispatch when a condition below fires, never a
+casual scaffold:
+
+- A named recurring job inside agy sessions: two real dispatches in
+  one month where dragon-seat work would have run in agy.
+- Quota headroom or separation: `agy usage --json` polled around
+  normal personal use shows the shared 5-hour/weekly windows absorbing
+  a seat without constraining personal use, or a second account or
+  Workspace licensing exists for agent work.
+- Surface stabilization: the subagent tool-validation hang bug fixed
+  and the frontmatter schema unchanged across two consecutive minor
+  releases (`agy changelog` is the release source of truth, not the
+  docs changelog page).
+- The shared customization budget's accounting for subagents
+  documented or measured, so a subset size is arithmetic rather than
+  eviction behavior.
+
+When the conditions fire, the shape is a six-to-eight-seat pilot under
+`gemini/` (markdown subagents, a validate_gemini.py, an agents.json
+manifest registration into the repo), mirroring codex-v0.1.0; the
+20,000-token budget makes a full-roster port structurally impossible.
+The full design annex (scorecard evidence, probe log, anatomy mapping,
+example seat draft, validator spec, pilot shape) is preserved at
+[docs/guide/research/edition-design-2026-12-19.md](docs/guide/research/edition-design-2026-12-19.md).
