@@ -67,7 +67,7 @@ the checked routing table for this recorded trial.
 | `librarian` | `gpt-6.2-sol` | `gpt-6.2-astra` | high |
 | `music-archivist` | `gpt-6.2-sol` | `gpt-6.2-astra` | high |
 | `pelerine` | `gpt-6.2-sol` | `gpt-6.2-astra` | high |
-| `pixel-judge` | `gpt-5.6-terra` | `gpt-6.2-sol` | medium |
+| `pixel-judge` | `gpt-6.1-terra` | `gpt-6.2-sol` | medium |
 | `release-auditor` | `gpt-6.2-sol` | `gpt-6.2-astra` | high |
 | `release-executor` | `gpt-6.2-sol` | `gpt-6.2-astra` | high |
 | `repo-cartographer` | `gpt-6-luna` | `gpt-6.2-sol` | high |
@@ -85,6 +85,17 @@ the checked routing table for this recorded trial.
 | `upstream-triage` | `gpt-6.2-sol` | `gpt-6.2-astra` | high |
 | `vault-archivist` | `gpt-6.2-sol` | `gpt-6.2-astra` | high |
 | `workspace-sentinel` | `gpt-6-luna` | `gpt-6.2-sol` | high |
+
+Addendum 2026-12-19 (applied by Brandon's decision on issue #71; evidence
+in [model-refresh-2026-12-19.md](model-refresh-2026-12-19.md)): the
+`pixel-judge` preferred model was retargeted from `gpt-5.6-terra`, which
+retires 2026-12-23T20:00Z, to its official successor `gpt-6.1-terra` at
+the same profile effort, keeping `gpt-6.2-sol` as fallback. The December 5
+trials themselves are unchanged; no fixture in this run pinned the
+retiring model. The vision prose above still describes the 5.6-era
+fixture honestly: 6.1 Terra inherits the specialist role and a fresh
+vision canary on 6.1 Terra remains worthwhile before calling the route
+active.
 
 The [decision cases](../../../evals/decision-cases.json),
 [file fixture](../../../evals/gates/evidence.txt), and

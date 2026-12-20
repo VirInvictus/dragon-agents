@@ -9,10 +9,14 @@
 | CI triage with known run and job | GPT-6.2 Sol, medium | The first causal failure and exact SHA or job evidence |
 | Public-source research, claim verification, release audit | GPT-6.2 Sol, high | Primary evidence, calibrated uncertainty, and clean-control results |
 | Hard cross-module judgment where Sol leaves a consequential question open | GPT-6.2 Astra, start at low and raise only when the task warrants it | Whether it resolves the disputed evidence on the same fixture |
+| Vision acceptance (pixel-judge class) | GPT-6.1 Terra, medium, with GPT-6.2 Sol as fallback | Correct reading of the dispatched captures against the acceptance bar |
 
 These are trial defaults aligned with the documented model roles, not a
 measured ranking on the Dragon suite. OpenAI recommends Luna for narrow
 work, Sol for everyday tool work, and Astra for especially hard tasks.
+The vision route uses GPT-6.1 Terra, the official successor to the
+retiring GPT-5.6 Terra (2026-12-23; evidence in
+[model-refresh-2026-12-19.md](model-refresh-2026-12-19.md)).
 Availability and reasoning levels depend on the client and model.
 [OpenAI models](https://learn.chatgpt.com/docs/models) · [Subagent model choice](https://learn.chatgpt.com/docs/agent-configuration/subagents#choosing-models-and-reasoning)
 
