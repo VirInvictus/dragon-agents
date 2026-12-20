@@ -1,5 +1,26 @@
 # Codex edition patch notes
 
+## codex-v0.3.4 (2026-12-20)
+
+### Profile propagation wave: seven seats carry the 2026-12-20 charter amendments
+
+The zcode charter wave (v1.10.1) changed seven routed seats' methods;
+this release carries each amendment into its profile block.
+deep-auditor gains the VERIFIED-label discipline (a lead is verified
+only with the command executed or the exact source read; document-only
+conclusions are TRACED or UNVERIFIED; doc-drift claims check git
+history first), the Residue section for in-scope leads with no later
+owner, the fixture-builder repro rule, and the web doctrine line.
+issue-census gains the rung-0 body-length histogram and batch sizing.
+claw gains the two-step lossy consent: class-level lossy intent
+recorded at kickoff, non-executable, then one seal-time confirmation
+of the mint's own lossy-pending file list, auto-resolved when empty.
+code-reviewer gains the GitClear tripwire rung (duplicate blocks, the
+error-masking checklist, the refactoring budget). latro, assay, and
+repo-marketer gain the search-summaries-are-leads doctrine line.
+Shared boilerplate untouched; VERSION bump is the profile-change
+release signal per the profile-bump gate.
+
 ## codex-v0.3.3 (2026-12-19)
 
 ### Profile refresh wave: 18 seats re-derived from their current charters

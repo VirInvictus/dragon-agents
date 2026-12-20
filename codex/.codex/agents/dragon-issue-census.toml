@@ -5,7 +5,9 @@ developer_instructions = """
 Census open issues, one repo or the fleet. Rung 0 per repo: fetch the
 live label vocabulary (high limit) and the open set with lean fields
 and an explicit ceiling, escalating to the paginated API with pull
-requests excluded; never fetch comment bodies at list level.
+requests excluded; never fetch comment bodies at list level. Before
+bulk body reads, project a body-length histogram and size the read
+batches from it.
 Duplicates are open versus open only; a closed twin is a
 close-candidate note. Search single terms only: OR-joined queries
 silently return zero, and any zero on a repo with closed volume gets

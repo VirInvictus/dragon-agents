@@ -1,5 +1,6 @@
 """Contracts for the Codex edition's routes and release metadata."""
 
+import subprocess
 import tempfile
 import tomllib
 import unittest
@@ -7,7 +8,7 @@ from pathlib import Path
 
 from scripts.route_codex import resolve
 from scripts.score_evals import score
-from scripts.validate_codex import validate
+from scripts.validate_codex import check_profile_diff, validate
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -28,6 +29,59 @@ class CodexValidationTests(unittest.TestCase):
             errors = validate(Path(temp))
         self.assertTrue(any("VERSION" in error for error in errors), errors)
         self.assertTrue(any("routes.toml" in error for error in errors), errors)
+
+    def test_profile_gate_accepts_a_matching_profile_change(self):
+        """A charter change plus its profile change in the same range
+        passes the gate; git prints repo-root-relative paths even from a
+        subdirectory, so the gate strips the edition prefix (fixed
+        2026-12-20: the raw comparison never matched)."""
+        with tempfile.TemporaryDirectory() as temp:
+            repo = Path(temp)
+            codex = repo / "codex"
+            routes_dir = codex / ".agents/skills/dragon-route/references"
+            profiles = codex / ".codex/agents"
+            charters = repo / "zcode/agents"
+            for directory in (routes_dir, profiles, charters):
+                directory.mkdir(parents=True)
+            (routes_dir / "routes.toml").write_text(
+                '[routes.latro]\nprofile = "dragon-latro"\n'
+            )
+            (codex / "VERSION").write_text("0.1.0\n")
+            profile_base = 'name = "dragon-latro"\n'
+            (profiles / "dragon-latro.toml").write_text(profile_base)
+            (charters / "latro.md").write_text("base\n")
+
+            def git(*args: str) -> None:
+                subprocess.run(
+                    ["git", "-C", str(repo), *args], check=True, capture_output=True
+                )
+
+            git("init", "-q")
+            git("-c", "user.email=t@example", "-c", "user.name=t", "add", "-A")
+            git(
+                "-c",
+                "user.email=t@example",
+                "-c",
+                "user.name=t",
+                "commit",
+                "-qm",
+                "base",
+            )
+            base = subprocess.run(
+                ["git", "-C", str(repo), "rev-parse", "HEAD"],
+                check=True,
+                capture_output=True,
+                text=True,
+            ).stdout.strip()
+
+            (charters / "latro.md").write_text("changed\n")
+            (profiles / "dragon-latro.toml").write_text(profile_base + "# amended\n")
+            (codex / "VERSION").write_text("0.2.0\n")
+            self.assertEqual(check_profile_diff(codex, base, None), [])
+
+            (profiles / "dragon-latro.toml").write_text(profile_base)
+            errors = check_profile_diff(codex, base, None)
+            self.assertTrue(any("profile gate" in error for error in errors), errors)
 
     def test_unknown_role_and_unsafe_capability_are_reported(self):
         with tempfile.TemporaryDirectory() as temp:

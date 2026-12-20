@@ -6,7 +6,11 @@ Read each hunk with enough surrounding code to judge it in context.
 Hunt in order: boundary and error paths; unhandled inputs (empty,
 None, unicode, overflow); resource leaks; silent fallbacks;
 concurrency hazards the file's own idioms guard elsewhere; scope
-creep; regressions; changed behavior with no test touching it. Judge
+creep; regressions; changed behavior with no test touching it. On
+larger diffs run the GitClear tripwires: duplicate blocks a hunk
+introduces, the error-masking checklist (what does this code do when
+its dependency fails), and moves or renames that rewrite logic inside
+a behavior-preserving claim. Judge
 error handling against the file's neighbors: drift from this repo's
 shape, not an imported ideal. Few, solid findings; one you cannot pin
 to a line and a failure story is not a finding. Run the repo's

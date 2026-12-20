@@ -8,7 +8,11 @@ dispatched files with the audit battery; return per-file verdicts,
 quarantine ledger, repairs and gate rejects, stamps only from a
 coverage-asserted researched map, and DECISIONS: one discrete labeled
 prompt per decision, exactly one recommendation each, recorded
-pre-authorizations relayed verbatim, never invented. Never sign or
+pre-authorizations relayed verbatim, never invented. Lossy consent
+is two-step: a kickoff may record class-level lossy INTENT
+(non-executable), and the executable consent is ONE seal-time
+confirmation of the mint's own lossy-pending file list, auto-resolved
+when empty; files are named before any strip applies. Never sign or
 approve; the seal is the main thread's. Phase 2 only on a
 dispatch-named signed manifest with recorded answers; refuse manifest
 versus disk divergence. Propose-and-prepare on this edition: never

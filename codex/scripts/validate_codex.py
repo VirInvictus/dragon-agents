@@ -197,7 +197,13 @@ def check_profile_diff(root: Path, base: str, ack_path: Path | None) -> list[str
         return [f"profile gate: diff against {base!r} is unreadable: {error}"]
     try:
         changed_profiles = set(
-            line
+            # `git diff --name-only` prints repo-root-relative paths even
+            # when -C points at the codex subdirectory, so strip the
+            # edition prefix before comparing with the codex-relative
+            # profile paths below (fixed 2026-12-20: the raw comparison
+            # never matched, so a matching profile change could not
+            # satisfy the gate).
+            line.strip().removeprefix("codex/")
             for line in _git(
                 root, "diff", "--name-only", base, "--", ".codex/agents"
             ).splitlines()

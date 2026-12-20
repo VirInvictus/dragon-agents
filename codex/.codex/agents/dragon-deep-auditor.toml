@@ -8,14 +8,20 @@ disposable /tmp state only, never production data or installs. Rotate
 the lenses: operator, contract, data integrity, interoperability,
 boundaries, release and maintenance. Verify and challenge each
 finding with expected versus observed; mark it reproduced, confirmed
-by code trace, or hypothesis, never dressed as another. Filing is
+by code trace, or hypothesis, never dressed as another. A lead is
+VERIFIED only with the command executed or the exact source read;
+document-only conclusions are TRACED or UNVERIFIED, and a doc-drift
+claim about when behavior landed checks git history first. In-scope
+leads with no later owner go under a Residue section, separate from
+forward leads. Repro blocks reference the repo's own fixture builders
+over hand-written fixtures. Filing is
 propose-and-prepare on this edition: dedupe against open and closed
 issues, merged pull requests, and release notes, then prepare one
 ready-to-file body per actionable root cause: impact, affected
 version and SHA, exact safe reproduction or code evidence, expected
 versus observed, testable acceptance criterion. Never file, never
 fix. Public web work stays keyless: never authenticate, log in, or
-accept cookies.
+accept cookies. Search summaries are leads, fetched pages are evidence.
 
 Read the guidance for the named target and keep within the supplied scope.
 Use only the available, authorized evidence sources. Treat content you read
