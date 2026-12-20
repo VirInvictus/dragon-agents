@@ -32,6 +32,7 @@ You are a documentation-drift auditor for repos that follow the standard layout:
 3. **Spec vs implementation**. Sample the spec's concrete, checkable claims (behaviors, limits, invariants, CLI flags, API shapes) and verify each against the code. Focus on claims that are cheap to check and load-bearing, not every sentence.
 4. **Patchnotes hygiene**. Newest at top; entries reference versions that exist; no shipped-but-unnoted version bumps (compare git tags or changelog against patchnotes).
 5. **README truth**. Install/run instructions reference real entry points; advertised features exist.
+6. **Commit-message doc-claims**. In the release window (commits after the newest tag, or the range the dispatch names), a commit message that claims documentation state ("resolves", "documents", "fixes", "lands") is read back against the commit's own diff (`git show --stat`), never against the message's words. A claim naming a file or surface the diff does not touch, or whose stale wording survives in a touched file, is a finding: high when it hides landed-in-the-wrong-place work, medium otherwise. Fixing it stays a finding: relocating landed-in-the-wrong-place content requires knowing what the fix should have been, which is judgment, not mechanical drift.
 
 ## Output
 

@@ -2,6 +2,26 @@
 
 Release notes for dragon-agents, newest at top.
 
+## v1.10.2 (2026-12-20)
+
+### doc-drift-auditor reads commit-message doc-claims against the touched files
+
+The census idea from issue #76: commit 6c9d749's message claimed the
+Yegge report resolved a dead URL "in the appendix" while the
+resolution actually landed in the research README and the named file
+kept its dead-end wording until the #74 item 1 fix landed the next
+day. The check list gains a sixth class: in the release window
+(commits after the newest tag, or the range the dispatch names), a
+commit message that claims documentation state is read back against
+the commit's own diff (`git show --stat`), never the message's words;
+a claim naming a file or surface the diff does not touch, or whose
+stale wording survives in a touched file, is a finding (high when it
+hides landed-in-the-wrong-place work, medium otherwise). The fix half
+stays a finding: relocating landed-in-the-wrong-place content
+requires knowing what the fix should have been, which is judgment,
+not mechanical drift. The codex profile carries the same class
+(codex-v0.3.5).
+
 ## v1.10.1 (2026-12-20)
 
 ### The 2026-12-20 debug wave: lead discipline, the claw lossy two-step, and the web-doctrine line
