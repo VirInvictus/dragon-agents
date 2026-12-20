@@ -3,6 +3,23 @@
 Notes for the gemini lane (Antigravity CLI and Gemini CLI research, and any
 future edition work), newest at top. Dated entries only; this lane has no
 version tags until an edition exists to tag.
+## 2026-12-20: distilled guide page
+
+### gemini/docs/guide/ exists: the Antigravity CLI research becomes operator guidance
+
+The lane's first distilled page lands, mirroring the codex/ and zcode/
+layout: gemini-cli.md distills the 2026-12-19 research report into the
+two-CLI split, the agy version floor, models, quota mechanics, the
+headless driver pattern, the permissions posture, context and cost
+practice, skill budgets, and the OSS CLI subsection, with
+references.md merging the report's citation table. This carries the
+worklist from issue #73: the ten deferred recommendations (the
+edition-decision item was already recorded 2026-12-19 by the design
+verdict; the two-CLI split's remaining half is the distilled content
+here; the report stays the assessment-inputs appendix). The lane is
+research-only; dated entries, no version tags.
+
+version tags until an edition exists to tag.
 
 ## 2026-12-19: edition design dispatch
 
