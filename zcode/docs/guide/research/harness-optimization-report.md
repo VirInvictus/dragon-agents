@@ -4,7 +4,9 @@
 
 **Question as dispatched:** The state of the art in running a multi-agent coding assistant well: subagent design, model routing, context management, budgets, guardrails, and operator discipline, as prior art to sharpen a published optimization guide. Consumer profile: a large personal roster of read-mostly research agents plus a few chartered write seats, dispatched from a Claude-Code-class CLI harness.
 
-**Depth:** full workup. **Sources:** 31 cited below. All keyless public sources; no authentication performed at any point.
+**Depth:** full workup. **Sources:** 32 cited below (31 from the 2026-11-18 pass; S32 added by the 2026-12-19 refresh). All keyless public sources; no authentication performed at any point.
+
+> **Refresh 2026-12-19** (main-thread edit during the guide pass; found via the Yegge factory-theory report's source table). What changed since the 2026-11-18 text: the **primary text of the "80% system-prompt cut" post is located** at https://claude.dev/blog/the-new-rules-of-context-engineering-for-claude-5-generation-models/ (the claude.com URL 308-redirects there; published 2026-07-24, read 2026-12-19), the 80%-cut section below cites it as [S32], the matching dead-end log entry and Unknowns bullet are marked resolved, and the dev.to analysis remains the secondary quotation of record.
 
 ---
 
@@ -51,9 +53,9 @@ The best-practices page organizes everything around one distinction: non-determi
 
 The steering post (2026-06-18) adds the seven-method decision table (CLAUDE.md, rules, skills, subagents, hooks, output styles, system-prompt append) across load timing, compaction behavior, and context cost. Two rows matter most to a fleet operator: subagents cost "Zero cost in main context until called" and return only the final message; hooks "bypass compaction entirely" and live outside context, which is why deterministic guardrails never rot as the session grows. CLAUDE.md guidance: under 200 lines, give it an owner, review changes like code; unowned instruction files accrete because nothing gets deleted.
 
-### The 80% system-prompt cut (secondary source, S29)
+### The 80% system-prompt cut (primary located 2026-12-19; S32, with S29 as secondary)
 
-For Claude Opus 5 and Fable 5, Anthropic reports removing over 80% of Claude Code's system prompt with no measurable loss on coding evals; the lesson reported from the same guidance is to keep subagents only where measured degradation from context bloat or a proven need for parallelism justifies them. The primary post ("The new rules of context engineering for Claude 5 generation models") could not be located at a stable public URL from this network (see dead-end log); the dev.to analysis (2026-07-28) and an Anthropic-linked X post are the citations available, so treat the exact wording as single-source.
+For Claude Opus 5 and Fable 5, Anthropic reports removing over 80% of Claude Code's system prompt with no measurable loss on coding evals; the lesson reported from the same guidance is to keep subagents only where measured degradation from context bloat or a proven need for parallelism justifies them. The primary post ("The new rules of context engineering for Claude 5 generation models", published 2026-07-24) was located on 2026-12-19 at https://claude.dev/blog/the-new-rules-of-context-engineering-for-claude-5-generation-models/ (the claude.com URL 308-redirects there; see dead-end log) [S32]; the dev.to analysis (2026-07-28) remains the secondary quotation of record [S29].
 
 ## Q2. Claude Code ecosystem best practices
 
@@ -141,6 +143,7 @@ AGENTS.md is an open instruction format adopted by 60k+ open-source projects and
 | S29 | dev.to analysis of Anthropic's 80% system-prompt cut (secondary) | https://dev.to/thegatewayguy/anthropic-deleted-80-of-claude-codes-system-prompt-no-regression-1ieg | 80%+ removal no regression, conflicting-instruction cost, /doctor audit, rules-to-judgment | read 2026-11-18; published 2026-07-28; single-source for quotes |
 | S30 | AGENTS.md spec site | https://agents.md/ | open format, 60k+ projects, cross-agent adoption list | read 2026-11-18 |
 | S31 | roo-commander wiki (GitHub, archived) + Roo community coverage | https://github.com/jezweb/roo-commander | boomerang/new_task delegation, custom-mode fleet, KB lookup discipline, long-context boomerang failure | read 2026-11-18; archived 2026-05-04 |
+| S32 | Anthropic (Thariq Shihipar), The new rules of context engineering for Claude 5 generation models | https://claude.dev/blog/the-new-rules-of-context-engineering-for-claude-5-generation-models/ | The 80%-cut primary text ("removed over 80% of Claude Code's system prompt" with "no measurable loss"); resolves this report's dead end (the claude.com URL 308-redirects here) | located 2026-12-19 via the Yegge report; published 2026-07-24 |
 
 ## Dead-end log
 
@@ -149,14 +152,14 @@ AGENTS.md is an open instruction format adopted by 60k+ open-source projects and
 - **google-gemini.github.io/gemini-cli/sub-agents/ returned 404**; Gemini CLI docs now live at geminicli.com. Cited from the new host.
 - **docs.roocode.com/basics/modes returned 404** twice (modes and orchestrator paths); official Roo docs could not be re-located within budget. Fell back to the archived roo-commander wiki (fetched directly) plus search-verified release facts (boomerang tasks in 3.8.0, March 2025); the official-docs citation is therefore weaker than the rest of the table.
 - **The "built 100 subagents, kept 12" retrospective was not locatable** across three query shapes. Nearest verified equivalents: Anthropic's keep-subagents-only-when-measured guidance (secondary coverage), community skill-sprawl audit retrospectives (surfaced, not opened), and Cognition's parallel-writer verdict. The specific article may not exist as remembered.
-- **The primary URL for Anthropic's "new rules of context engineering for Claude 5 generation models" post was not found.** Probed three anthropic.com/engineering slugs (404 each); the post is cited through the dev.to analysis and an X post reference, both marked secondary. The 80% figure and the subagent guidance rest on those accounts.
+- **The primary URL for Anthropic's "new rules of context engineering for Claude 5 generation models" post was not found.** Probed three anthropic.com/engineering slugs (404 each); the post is cited through the dev.to analysis and an X post reference, both marked secondary. The 80% figure and the subagent guidance rest on those accounts. **RESOLVED 2026-12-19:** the post lives at https://claude.dev/blog/the-new-rules-of-context-engineering-for-claude-5-generation-models/ (the claude.com URL 308-redirects there; published 2026-07-24), found via the Yegge factory-theory report's source table; now cited as [S32].
 - **X/Twitter URLs (Replit incident thread, Anthropic quote post) were not fetched**: login-walled, and authentication is out of charter. Used the SaaStr write-up and news coverage instead.
 - **"Lessons from Building Claude Code"** appeared in one search summary without a resolvable URL; not cited because it could not be verified to exist.
 
 ## Unknowns
 
 - **Hosted-provider storm dynamics beyond rate-limit etiquette are unpublished.** Anthropic documents 429/retry-after and 529 overloaded behavior (S23) and Claude Code's cap error tells the model not to retry (S5), but no provider publishes how its fleet throughput degrades under multi-tenant overload, which is what a wave-sizing rule would need. The consumer's own retry logs remain the only data source for their provider.
-- **The 80% system-prompt cut's primary text** (and its exact subagent guidance) is unverified beyond secondary accounts; the title is known, the artifact was not.
+- **RESOLVED 2026-12-19: the 80% system-prompt cut's primary text** is at https://claude.dev/blog/the-new-rules-of-context-engineering-for-claude-5-generation-models/ [S32]; the exact subagent-guidance wording is now readable at the primary, with the dev.to analysis retained as the secondary quotation.
 - **Quantified subagent-fleet pruning studies** (how many seats a roster sheds as models improve) do not exist publicly in the form the dispatch hypothesized; the closest data is Anthropic's measured-degradation criterion and Vercel's skills-vs-index evals.
 - **Token-economics numbers for multi-agent systems come from Anthropic alone** (15x/4x); no second vendor has published comparable multipliers, so those figures are single-vendor.
 - **Claude Code agent teams and cross-session messaging** (referenced by the subagents doc) were not researched in depth; they are adjacent to fleet operation but out of the dispatched scope.

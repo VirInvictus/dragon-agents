@@ -129,6 +129,24 @@ recorded verdict.
   value. Set effort explicitly; `low` is the only real throttle on
   thinking-token spend, and it is the wrong setting for any
   certification or gate (see rule 2's failure case).
+- The vendor's own default agrees with the shape: ZCode 4.1.2 pairs a
+  GLM-5.4 main agent with GLM-5.3-Flash default subagents out of the
+  box, a two-tier structure reached independently of this roster's
+  pins. Third-party GLM-5.4 availability widened in December 2026
+  (OpenRouter since December 2, Mistral Cloud since December 14);
+  price-check any third-party listing the same day you rely on it,
+  because listings have diverged from first-party prices before.
+
+## Off-plan models, priced anyway
+
+Fable-class seats are not reachable on this plan today. The list
+prices stay on record so a future change has a baseline to compare
+against (Anthropic list, via the factory-theory pass of 2026-12-19):
+Fable 5 legacy $10/$50 per million tokens; Fable 5.2 $8/$40, fast
+mode $16/$80; against Opus 5.5 at $4/$20. The re-check trigger is the
+mid-2027 distillation prediction from the same pass: if Fable-class
+models ever fall to quota-plan reach, the routing table gains a row
+and this section retires.
 
 ## The cheapest verifier that can fail
 

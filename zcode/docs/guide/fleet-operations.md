@@ -29,6 +29,11 @@ to copy into dispatch prompts (a retry hammering a capped pool makes it
 worse), and resumes can take fresh slots without checking the limit, so
 resume storms can exceed the cap.
 
+Campaign quota has its own trap. Free-token rounds exist (Weekend
+Build, AutoClaw perks), and claim flows have returned success without
+crediting the balance (feedback #1841, #1846). Verify the balance
+actually landed before sizing a wave on claimed quota.
+
 ## Dispatch prompts: the four parts
 
 The orchestrator-teaching rules from the multi-agent literature, in the

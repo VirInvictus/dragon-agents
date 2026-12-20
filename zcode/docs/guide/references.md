@@ -48,6 +48,12 @@ including dead-end logs and per-source verdicts, live in
 | reddit.com r/cursor 1uhnvid (search-summary only) | GLM-5.2 language-drift reports | 2026-11-18 |
 | github.com/zai-org/GLM-4.5 + resources | Lineage: parsers, thinking-mode history | 2026-11-18 |
 | github.com/zai-org/GLM-skills, zai-coding-plugins, MetaGLM repos | Ecosystem freshness verdicts | 2026-11-18 |
+| docs.z.ai/devpack/overview + devpack/credits-pack (re-read 2026-12-19) | Credits Pack overflow layer (10k/30k/70k, 3 per calendar month, 2-month validity, auto-deduction order, excess waived, off-peak applies), Reset Card distinction, first-party promo dates 2026-11-24 to 2026-12-24 with the struck standing Flash table | 2026-12-19 |
+| docs.z.ai/devpack/latest-model (re-read 2026-12-19) | 1M context requires `[1m]` plus `CLAUDE_CODE_AUTO_COMPACT_WINDOW=1000000` | 2026-12-19 |
+| zcode.z.ai/en/changelog | 4.1.2 two-tier default (5.4 main agent, Flash default subagents), 3.19.1 reply-language setting, 4.2.1 resume-drift acknowledgment, 4.2.0 booster packs | 2026-12-19 |
+| github.com/zai-org/GLM-5 issues #177/#187/#188/#190 | Long-horizon rigor, multilingual degradation, tool-argument omission, the max_tokens budget floor (~5k thinking tokens on high/max) | 2026-12-19 |
+| github.com/zai-org/feedback issues #1808/#1809/#1839/#1841/#1844/#1846 | ~900k context brick, compaction self-rescue failure, OAuth staleness, campaign claim bugs, 5.4 slowness, claim-succeeded-without-crediting | 2026-12-19 |
+| jia.je coding-plan knowledge base (updated 2026-12-19) | CNY tier prices, promo corroboration, upgrade-refreshes-points asymmetry, 512k client-context recommendation | 2026-12-19 |
 
 ## GLM-5.4 release (2026-11-23)
 
@@ -89,7 +95,7 @@ including dead-end logs and per-source verdicts, live in
 | arxiv.org/abs/2510.04618 (ACE, 2025-10-06) | Evolving playbooks, brevity bias, context collapse | 2025-10-06 |
 | platform.claude.com/docs/en/api/rate-limits | 429/retry-after vs 529 overloaded | living doc, read 2026-11-18 |
 | saastr.com Replit incident coverage | DB deletion under prompt-only prohibition, fabricated fix | incident 2025-07 |
-| gitclear.com AI code quality 2025 + 2026 | Duplication and copy/paste trend data | 2025-02-04, 2026 |
+| gitclear.com AI code quality 2025 + 2026 (incl. the 2026 maintainability-gap research page) | Duplication and copy/paste trend data; 623M changes analyzed, dup +81%, copy/paste 15.7% of changed lines, error-masking +47% | 2025-02-04, 2026 |
 | github.com/hesreallyhim/awesome-claude-code | Ecosystem index | read 2026-11-18 |
 | ghuntley.com/ralph (2025-07-14) | Loop-technique boundary case | 2025-07-14 |
 | vercel.com/blog/agents-md-outperforms-skills-in-our-agent-evals (2026-01-27) | Always-loaded index 100% vs skills 79% | 2026-01-27 |
@@ -97,18 +103,43 @@ including dead-end logs and per-source verdicts, live in
 | agents.md | Open instruction-format adoption | read 2026-11-18 |
 | github.com/jezweb/roo-commander (archived 2026-05-04) | Boomerang delegation and its long-context failure | archived |
 
+## The factory-theory pass (2026-12-19)
+
+Merged from [research/yegge-factory-theory-2026-12-19.md](research/yegge-factory-theory-2026-12-19.md) (the report carries the full 25-row table with per-source verdicts; the gitclear row above now also covers that pass's 2026 research page).
+
+| Source | What it supported | As-of / published |
+|---|---|---|
+| yegge.ai/feed.xml | Essay index and dates for the 2026 factory arc | read 2026-12-19; feed updated 2026-10-27 |
+| sourcegraph.com/blog/the-death-of-the-junior-developer | CHOP thesis, seniority definition, 12-18 month timeline | 2024-06-24 |
+| sourcegraph.com/blog/revenge-of-the-junior-developer | Six waves at ~5x each, agent pricing, 100+ agent fleets | 2025-03-22 |
+| steve-yegge.medium.com: Welcome to Gas Town; The Anthropic Hive Mind | Orchestrator theory, GUPP, Merge Queue/Refinery, hive framing, Atom Moat | 2026-01-01, 2026-02-06 |
+| yegge.ai essays: The Shape of Things to Come; Fences, not Sandboxes; Seats and Sunsets; The Counting House | Operator throughput and account rotation (13-22 accounts), fuel-efficiency levers, overfencing numbers, enterprise mirror | 2026-08-02 through 2026-10-27 |
+| ai.engineer talk: Software Factories, Escape from Trash Mountain | Six orchestrators in 18 months, ~5B tokens/day, mid-2027 distillation prediction | 2026-11-24 |
+| platform.claude.com Fable 5 overview; anthropic.com Fable 5.1 and 5.2 announcements | Fable line prices and dates ($10/$50; $8/$40, fast $16/$80); Opus 5.5 $4/$20 reference | living doc; 2026-09-15; 2026-11-09 |
+| claude.dev/blog/the-new-rules-of-context-engineering-for-claude-5-generation-models | The 80% system-prompt cut's primary text; resolves the 2026-11-18 dead end (claude.com 308-redirects here) | read 2026-12-19; published 2026-07-24 |
+| willbeddow.substack.com, Yegge's Paradox | The isolation counter-frame (service boundaries, tests-as-specs) | 2026-09-25 |
+| oreilly.com (Stop Looking at Your Code); mikehadlow.com (Vibe Coding review); beyondwritingcode.com (You Aren't Steve Yegge); justin.abrah.ms (Gas Town wrap) | The skeptical record: taste as moat, cognitive debt, unrepresentativeness, solo adoption cost | 2026-01 through 2026-03 |
+| news.ycombinator.com items 50736864 and 50822944 (via Algolia) | Factory-operator sentiment; ambient AI-executive skepticism | 2026-12-02, 2026-12-09 |
+
 ## Unknowns worth re-checking
 
-- Whether the GLM-5 open bugs cited here (language bleed #142/#163,
-  oneOf tool arguments #169) are fixed; both were open at fetch time.
+- Whether the GLM-5 open bugs in the register (#142/#163 language
+  bleed, #169 oneOf tool arguments, #170 low-effort QC, #177
+  long-horizon rigor, #187 multilingual degradation, #188 tool-arg
+  omission, #190 the budget floor) and the open feedback set
+  (#1808/#1809/#1839/#1841/#1844/#1846) are fixed; all were open at
+  fetch time (2026-12-19).
 - A public per-tier rate-limit table: login-walled; only
   project-concurrency guidance is public.
 - Cache TTL: unpublished ("reasonable time limits").
 - Peak/off-peak framing: the overview (50% off-peak) and the revision
   notice (1x/3x) agree on the ratio but not the absolute base;
   reconcile against the dashboard before scripting schedules.
-- The primary text of Anthropic's "80% system-prompt cut" post:
-  single-source via secondary coverage.
+- RESOLVED 2026-12-19: the primary text of Anthropic's "80%
+  system-prompt cut" post lives at
+  claude.dev/blog/the-new-rules-of-context-engineering-for-claude-5-generation-models/
+  (the claude.com URL 308-redirects there); the dev.to analysis
+  remains the secondary quotation of record.
 - Quantified fleet-pruning studies: none published; the criterion in
   the literature is measured degradation.
 - GLM-5.4: every benchmark score (none published on release day), the
@@ -117,12 +148,23 @@ including dead-end logs and per-source verdicts, live in
 - GLM-5.4 per-task token burn versus GLM-5.3 on real audit dispatches:
   the audit-pilot metric, measured in the usage gauge's per-day model
   lines, not published anywhere.
+- Whether Yegge's fuel-efficiency levers (cheaper-model routing,
+  earlier handoff, smaller tasks, off-peak scheduling, cache
+  discipline) measurably extend this fleet's quota: untested. The
+  experiment design is Seats-and-Sunsets' lever list against Beddow's
+  isolation requirements, in
+  [research/yegge-factory-theory-2026-12-19.md](research/yegge-factory-theory-2026-12-19.md).
 
 ## Refresh guidance
 
 Re-run the research quarterly, or immediately on any plan-tier
-revision notice, model release, or harness version jump. The two
-highest-churn sections of this guide are the peak/off-peak mechanics
-and the open-bug register; everything else (fences, gates, context
-craft, routing principles) has been stable across every source's
-publication date.
+revision notice, model release, harness version jump, or promo end
+date; the next promo end is 2026-12-24, when the Flash half-credit
+promo expires and the reversion mechanics are unknown (the re-check
+is scheduled for December 24-25). Monitoring target: yegge.ai/feed.xml
+monthly, for the promised Alamos essay and factory-skeleton
+open-sourcing, and as the re-check trigger for whether Fable-class
+seats ever fall to plan reach. The two highest-churn sections of this
+guide are the peak/off-peak mechanics and the open-bug register;
+everything else (fences, gates, context craft, routing principles)
+has been stable across every source's publication date.

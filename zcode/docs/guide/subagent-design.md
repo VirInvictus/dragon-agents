@@ -103,6 +103,12 @@ explicitly told to consult them.
   dispatch, idea), filed by the dispatcher as issues. This is the
   feedback loop that turns operator annoyances into charter patches
   with dates and evidence.
+- **Verify the disciplines after an auto-resume.** The charter
+  language-discipline line has a harness-level ally since client 3.19.1
+  (a reply-language setting), and the 4.2.1 release notes acknowledge
+  reasoning drift on resume; after any auto-resume, check both the
+  effort level and the output language before trusting the continued
+  dispatch.
 - **Modes before agents.** A candidate expressible as a mode of an
   existing seat prefers the mode unless trigger precision genuinely
   suffers; the roster's declined ledger exists so skipped ideas stay

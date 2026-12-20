@@ -14,11 +14,20 @@ where the vendor's own tracker is the record.
   time-to-first-token over a minute, and long-horizon turns run far
   longer).
 - A `[1m]` suffix on the model name requests the 1M-context variant;
-  an in-session effort command sets `reasoning_effort` per turn.
+  an in-session effort command sets `reasoning_effort` per turn. The
+  suffix alone is not the whole contract: the official switching guide
+  pairs it with `CLAUDE_CODE_AUTO_COMPACT_WINDOW=1000000`, a 512k
+  client-context recommendation exists (single practitioner, flagged
+  as such), and the last ~400k of the window proved unreliable in
+  practice (feedback #1808). Auto-compaction failed to rescue
+  over-limit sessions in the recorded cases (#1808, #1809), which is
+  the standing argument for starting a fresh session before the
+  context cliff instead of trusting a rescue.
 - Wrong-endpoint selection is the documented cause of surprise
   "insufficient balance" errors: plan keys, team keys, and standard
   API keys are separate and non-interchangeable, and a depleted plan
-  quota waits for the next window rather than falling back to balance.
+  quota does not fall back to API balance. What it can do instead is
+  the overflow layer below.
 
 ## Reasoning effort
 
@@ -90,7 +99,47 @@ Output dominates, thinking bills as output, so effort level is the
 spend lever, and a multi-hour max-effort loop is where budgets die
 (one practitioner's mis-routed prototype burned 450M tokens overnight).
 Cap `max_tokens` deliberately; the default is 65536 with a 131072
-ceiling.
+ceiling. One floor comes with the cap: on `high`/`max` effort the
+thinking phase alone consumes roughly 5k output tokens, so a cap near
+4k returns empty completions with `stop_reason: max_tokens` (issue
+#190; controlled measurements from a single reporter, so treat the
+floor as conservative). Keep `max_tokens` at or above roughly 8k on
+high/max effort, and diagnose empty completions as budget symptoms
+first.
+
+## Quota overflow: Credits Packs and Reset Cards
+
+A depleted plan no longer just waits for the next window (official
+page plus one practitioner knowledge base, read 2026-12-19):
+
+- **Credits Packs** come in 10k/30k/70k sizes, capped at three
+  purchases per calendar month, each valid two months. Draws
+  auto-deduct after plan credits, earliest-expiring first; excess is
+  waived rather than billed, and the off-peak discount applies to
+  pack draws too.
+- **Reset Cards** are the other product and the distinction matters:
+  a pack adds quota on top of the current cycle, a reset restarts the
+  cycle itself.
+- **Upgrade versus renewal is asymmetric**: upgrading refreshes
+  points immediately; a renewal does not reset the cycle.
+
+## Promotions (dated 2026-12-19)
+
+Promotions are the largest short-term swing in the credit math, so
+they are recorded with their dates:
+
+- **Flash half-credit promo, 2026-11-24 through 2026-12-24**
+  (first-party dates on the official overview page): Flash
+  multipliers run 1.15 / 0.28 / 4 live, rendered struck above the
+  standing 2.3 / 0.56 / 8. Whether the December 24 reversion is
+  automatic or a manual table edit is not published; the re-check is
+  scheduled for December 24-25.
+- **Weekend Build and AutoClaw perk rounds** are recurring free-quota
+  events (Start Plan allowances like 3M GLM-5.4 plus 5M Flash per day
+  appeared in the recorded rounds).
+- **The verify-the-balance-landed rule** (feedback #1846): claim
+  flows have returned success without crediting the balance. Before
+  sizing a wave on claimed quota, verify the balance actually moved.
 
 ## Tool calling: three real traps
 
