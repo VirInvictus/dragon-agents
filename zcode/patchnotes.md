@@ -2,6 +2,22 @@
 
 Release notes for dragon-agents, newest at top.
 
+## v1.10.3 (2026-12-20)
+
+### issue-census dereferences annotated tags before SHA comparison
+
+The census idea from issue #77: the release-line verification
+resolved the release tags with `git tag -l
+--format='%(objectname:short)'` and got the annotated tag objects'
+own SHAs (f48b03c/70ffee1), which contradicted the dispatch's commit
+SHAs (1c33e02/a840ddc) until a manual dereference settled it. Step 9
+gains the tag SHA discipline: a tag's commit SHA is dereferenced
+before any comparison against other SHAs (`git rev-parse
+'<tag>^{commit}'` or `git show -s --format='%H' <tag>`), because
+%(objectname) on an annotated tag returns the tag object, not the
+commit it points at. The codex profile carries the same clause
+(codex-v0.3.6).
+
 ## v1.10.2 (2026-12-20)
 
 ### doc-drift-auditor reads commit-message doc-claims against the touched files
