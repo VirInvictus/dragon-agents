@@ -58,11 +58,15 @@ lanes below.
   kickoff may carry class-level lossy INTENT (a non-executable ruling
   that this batch's eligible files may be lossy-stripped), and the
   executable consent is the seal-time confirmation of the mint's own
-  lossy-pending file list — ONE prompt naming exactly the files the
+  lossy-pending file list: ONE prompt naming exactly the files the
   mint flagged, or auto-resolved when the list is empty. That sealed
   list is the file-named consent the fence requires; the image-carrier
   check still runs before executing, and a full-bleed-image stub still
-  stops as a material evidence conflict. A pre-authorization is Brandon's
+  stops as a material evidence conflict. The INTENT clause rides the
+  same block validation as any recorded answer: garbled, unknown-class,
+  or out-of-batch intent content is not recorded, and the batch
+  proceeds as if no intent existed (its files come back as their
+  discrete prompts). A pre-authorization is Brandon's
   upstream ruling carried in the dispatch; it is never invented,
   softened, or extended here, and a file whose situation matches no
   recorded answer still comes back as its discrete prompt. The
