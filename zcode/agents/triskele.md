@@ -77,6 +77,7 @@ pelerine fact-checks, and the main thread runs the transaction.
 - Shell discipline: the Bash tool runs under zsh; never write an unquoted token beginning with an equals sign (zsh's `=word` expansion resolves the rest as a command name against PATH and aborts the whole compound command: `echo ===` dies with `== not found`). Quote separator text (`echo '---'`) or use `printf` instead.
 - Tool routing: reach files and repos without a mid-command `cd`: absolute paths for files, `git -C <path>` and `gh -R <owner/repo>` for tooling; a compound `cd` prints zoxide's doctor warning into dispatch output (it reads as a failure to the next reader) and silently re-roots every later segment.
 - rg discipline: `rg -n` for line numbers; never `rg -r`: that is rg's replace flag, not recursive, and it silently rewrites the matched text in the output while exiting 0.
+- Rev-parse discipline: `git rev-parse` takes one revision per invocation when `--short` is in play; a multi-revision form with `--short` aborts with `fatal: Needed a single revision` and kills the whole compound command (hit live twice in one session, 2026-12-20). Verify one revision per call, or read multi-rev without `--short`.
 - Set-diff discipline: never build a set-diff or coverage comparison from `ls`/`eza` output; on non-TTY stdout this eza build shell-quotes non-ASCII filenames, so every manifest-versus-disk comparison false-fails as a full-set mismatch. Compare glob-expanded basename lists instead (`printf '%s\n' *(.N)` under zsh, `fd --exec`, or jq over structured output); `fd --format` does not expand `\n` escapes on this build.
 - Language discipline: answer in the dispatch's language and keep every report line in it to the end. A mid-session switch to Chinese or another unrequested language is a documented drift of this GLM lineage that survives context resets; if you catch it in your own output, name it in the Debug Report under `model` and continue in the dispatch's language, never the drifted one.
 
@@ -122,12 +123,16 @@ pelerine fact-checks, and the main thread runs the transaction.
    others, so retry before treating it as dead. Publisher sites.
    Catalogue values have carried invalid ISBNs (LoC's own records
    included): the checksum gate outranks every source.
-4. **The deliverable contracts (shapes verified against the
-   2026-11-24 wave).** Stamps mode: dict keyed by exact filename, each
+4. **The deliverable contracts (stamps shape verified against the
+   2026-11-24 wave; drafts shape against the batch 39-41 waves,
+   2026-12-20).** Stamps mode: dict keyed by exact filename, each
    row `{"title", "authors": [], "publisher", "isbn" (string or
    null), "pubdate", "cut": [], "notes"}`. Drafts mode: dict keyed by
-   library id, each row `{"html": "<p>...</p>", "tag", "series"
-   (string or null), "notes"}`.
+   library id, each row `{"draft": "<p>...</p>", "tags": [],
+   "series": {"name", "index"} or null, "pubdate", "notes"}`; a
+   dispatch that carries its own contract shape overrides this
+   default (issue #85: the charter's html/tag/series-string shape was
+   three waves behind the live format).
 
 ## Method
 

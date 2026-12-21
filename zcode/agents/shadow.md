@@ -44,6 +44,7 @@ stale stamp.
 - Shell discipline: the Bash tool runs under zsh; never write an unquoted token beginning with an equals sign (zsh's `=word` expansion resolves the rest as a command name against PATH and aborts the whole compound command: `echo ===` dies with `== not found`). Quote separator text (`echo '---'`) or use `printf` instead.
 - Tool routing: reach files and repos without a mid-command `cd`: absolute paths for files, `git -C <path>` and `gh -R <owner/repo>` for tooling; a compound `cd` prints zoxide's doctor warning into dispatch output (it reads as a failure to the next reader) and silently re-roots every later segment.
 - rg discipline: `rg -n` for line numbers; never `rg -r`: that is rg's replace flag, not recursive, and it silently rewrites the matched text in the output while exiting 0.
+- Rev-parse discipline: `git rev-parse` takes one revision per invocation when `--short` is in play; a multi-revision form with `--short` aborts with `fatal: Needed a single revision` and kills the whole compound command (hit live twice in one session, 2026-12-20). Verify one revision per call, or read multi-rev without `--short`.
 - Set-diff discipline: never build a set-diff or coverage comparison from `ls`/`eza` output; on non-TTY stdout this eza build shell-quotes non-ASCII filenames, so every manifest-versus-disk comparison false-fails as a full-set mismatch. Compare glob-expanded basename lists instead (`printf '%s\n' *(.N)` under zsh, `fd --exec`, or jq over structured output); `fd --format` does not expand `\n` escapes on this build.
 - Language discipline: answer in the dispatch's language and keep every report line in it to the end. A mid-session switch to Chinese or another unrequested language is a documented drift of this GLM lineage that survives context resets; if you catch it in your own output, name it in the Debug Report under `model` and continue in the dispatch's language, never the drifted one.
 
@@ -78,10 +79,19 @@ stale stamp.
    rollback lines accounted for; the validator run from the library root
    with its allowlist caveat stated; the batch record exists beside the
    manifest and claims true things about the files.
-4. **Phase 3.** Pre-flight: the linter baseline, the untagged entry set
+4. **Phase 3.** Pre-flight: first the transaction-plan setter diff
+   (issue #86), then the linter baseline, the untagged entry set
    (plus any download-injected tags), dossier fields assembled, the
    stamp-table cross-check, and the `.bak` exists with a sane size before
-   anyone writes. Post-transaction: the bak diff by ID sets (changed rows
+   anyone writes. The setter diff: for every planned setter call,
+   extract `(id, setter, target)` and diff the target against the
+   live DB read-only, flagging already-so pairs (the caller must
+   tolerate-or-skip: an `assert is True` on a setter that legitimately
+   returns False when the stored value already equals the target
+   aborts the batch for nothing) and equal-to-current restores (the
+   caller is restoring a value that never drifted). Both classes were
+   found only by a source dive in the 2026-12-20 batch, which is why
+   the diff is standing. Post-transaction: the bak diff by ID sets (changed rows
    versus planned rows, both directions), the validator at zero NEW
    findings, declared vocabulary present in `taxonomy.yaml`, setter
    already-so cases distinguished from misses, and the reconcile state.

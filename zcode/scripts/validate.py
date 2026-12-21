@@ -379,6 +379,10 @@ def check_agents() -> None:
             "rg -n" in lowered and "rg's replace flag" in lowered,
         )
         check(
+            f"{stem}: charter carries the rev-parse discipline rule",
+            "rev-parse discipline" in lowered and "needed a single revision" in lowered,
+        )
+        check(
             f"{stem}: charter carries the set-diff discipline rule",
             "set-diff discipline" in lowered and "shell-quotes" in lowered,
         )

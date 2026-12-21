@@ -2,6 +2,52 @@
 
 Release notes for dragon-agents, newest at top.
 
+## v1.10.4 (2026-12-21)
+
+### The 2026-12-21 debug wave: ten charter amendments (#78-#87)
+
+Ten debug findings from the 2026-12-20 evening dispatches land as
+charter text; the only code change is the one validator pin.
+
+- **Fleet (#78).** New rev-parse bullet in all 41 charters, pinned in
+  validate.py beside the rg clause: `git rev-parse` takes one revision
+  per invocation when `--short` is in play; the multi-revision form
+  aborts with `fatal: Needed a single revision` and kills the whole
+  compound command (hit live twice in one session, main thread plus
+  release-auditor).
+- **issue-census (#79, #82, #87).** The dispatch line "bodies already
+  inlined: cluster directly" skips the search-lane duplicate pass for
+  a freshly-filed single-repo census; issue-body `path:line` anchors
+  are spot-checked against HEAD at census time, with drift over ~50
+  lines reported as its own census column; and `gh search issues`
+  counts run `--json`, never off the default human table.
+- **claim-verifier (#80, #81).** Archived-copy rule: a
+  live-unreachable source with a Wayback copy verifies as `partial
+  (archive-only)` with the archive cited, never `unverifiable`; the
+  read-only fence gains its scope clarification (repo tree and durable
+  state fenced, sanctioned `/tmp` scratch and read-only gh lookups
+  outside it); repro-loop capture redirections use absolute `/tmp`
+  targets (`env -C` scopes the command's cwd, never the outer shell's
+  redirect evaluation); post-probe cleanliness checks use `fd -I`;
+  and `partial` covers corroborating extras explicitly.
+- **claw (#83).** The seat cannot dispatch fleet slices: the charter
+  states it, pins the skill's main-thread fallback as the path, and
+  forbids probing for a dispatch capability the tool list does not
+  carry.
+- **code-reviewer (#84).** Large or multi-file commits diff per file
+  with explicit pathspecs; one whole-commit `git show` on a 40 KB+
+  diff exceeds the Bash output cap and forces a wasted re-run.
+- **triskele + pelerine (#85).** The drafts-mode deliverable contract
+  moves to the live batch 39-41 shape (`draft`, `tags` array, `series`
+  object, `pubdate`, `notes`), with the dispatch contract overriding
+  the default; pelerine's fix rows re-key to
+  `kind`/`find`/`replace`/`reason`, matching the main thread's fix
+  consumer.
+- **shadow (#86).** Standing pre-flight step: parse the transaction
+  plan's setter list, diff every target against the live DB
+  read-only, and flag already-so pairs (tolerate-or-skip) and
+  equal-to-current restores before anyone writes.
+
 ## v1.10.3 (2026-12-20)
 
 ### issue-census dereferences annotated tags before SHA comparison

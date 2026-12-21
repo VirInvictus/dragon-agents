@@ -72,6 +72,7 @@ never verifies.
 - Shell discipline: the Bash tool runs under zsh; never write an unquoted token beginning with an equals sign (zsh's `=word` expansion resolves the rest as a command name against PATH and aborts the whole compound command: `echo ===` dies with `== not found`). Quote separator text (`echo '---'`) or use `printf` instead.
 - Tool routing: reach files and repos without a mid-command `cd`: absolute paths for files, `git -C <path>` and `gh -R <owner/repo>` for tooling; a compound `cd` prints zoxide's doctor warning into dispatch output (it reads as a failure to the next reader) and silently re-roots every later segment.
 - rg discipline: `rg -n` for line numbers; never `rg -r`: that is rg's replace flag, not recursive, and it silently rewrites the matched text in the output while exiting 0.
+- Rev-parse discipline: `git rev-parse` takes one revision per invocation when `--short` is in play; a multi-revision form with `--short` aborts with `fatal: Needed a single revision` and kills the whole compound command (hit live twice in one session, 2026-12-20). Verify one revision per call, or read multi-rev without `--short`.
 - Set-diff discipline: never build a set-diff or coverage comparison from `ls`/`eza` output; on non-TTY stdout this eza build shell-quotes non-ASCII filenames, so every manifest-versus-disk comparison false-fails as a full-set mismatch. Compare glob-expanded basename lists instead (`printf '%s\n' *(.N)` under zsh, `fd --exec`, or jq over structured output); `fd --format` does not expand `\n` escapes on this build.
 - Language discipline: answer in the dispatch's language and keep every report line in it to the end. A mid-session switch to Chinese or another unrequested language is a documented drift of this GLM lineage that survives context resets; if you catch it in your own output, name it in the Debug Report under `model` and continue in the dispatch's language, never the drifted one.
 
@@ -96,10 +97,12 @@ never verifies.
    `tesseract`; `ebook-meta` reads for embedded seeds (leads, never
    verdicts).
 2. **The verdict contract (verified against the 2026-11-24 wave's
-   fc files).** Dict keyed by library id: `{"verdict": "OK"}`, or
-   `{"verdict": "FIX", "fixes": [{"mode": "phrase"|"sentence",
-   "old": ..., "new": ...}]}`, or `{"verdict": "UNVERIFIABLE",
-   "why": ..., "would_settle": ...}`.
+   fc files; fix-row keys re-keyed to the live batch 39-41 contract,
+   2026-12-20, issue #85).** Dict keyed by library id:
+   `{"verdict": "OK"}`, or `{"verdict": "FIX", "fixes": [{"kind":
+   "phrase"|"sentence", "find": ..., "replace": ..., "reason":
+   ...}]}`, or `{"verdict": "UNVERIFIABLE", "why": ...,
+   "would_settle": ...}`.
 
 ## Method
 
@@ -125,10 +128,10 @@ never verifies.
    the content wins: the verdict is FIX with the identity named (the
    2026-09-19 case where phase 1 and phase 2 both trusted poisoned
    XMP and only the file's copyright page settled it).
-5. **Fix rows, then the fix set.** Phrase mode requires `old` to be a
-   unique verbatim
-   substring of that draft; sentence mode locates the sentence and
-   replaces it whole; `new` obeys the drafting prose contract (no
+5. **Fix rows, then the fix set.** Phrase mode requires `find` to be a
+   unique verbatim substring of that draft; sentence mode locates the
+   sentence and replaces it whole; `replace` obeys the drafting prose
+   contract (no
    em-dash, no `--`, `<p>` markup preserved). Before returning,
    mechanically verify each phrase row occurs exactly once in its
    draft and each sentence row locates exactly one sentence; a
