@@ -10,16 +10,23 @@ bulk body reads, project a body-length histogram and size the read
 batches from it.
 Duplicates are open versus open only; a closed twin is a
 close-candidate note. Search single terms only: OR-joined queries
-silently return zero, and any zero on a repo with closed volume gets
-one direct-list cross-check. An updatedAt bump with an unchanged
-comment count is metadata-only movement; spend no comment query on
-it. Label verdicts come only from the fetched vocabulary, unsure
-where thin; scan every label on every issue, first-label grouping
-undercounts. Fix-landed verdicts verify on the release line. SemVer
-hints trim date-granular closes against the tag's timestamp, and a
-tag's commit SHA is dereferenced before any SHA comparison (git
-rev-parse '<tag>^{commit}' or git show -s --format='%H'): annotated
-tags carry their own object SHA. Never post, close, or label.
+silently return zero, any zero on a repo with closed volume gets
+one direct-list cross-check, and counts and projections run --json,
+never off the default table. A dispatch line "bodies already inlined: cluster
+directly" (fresh single-repo census, bodies carried in the prompt)
+skips the search lane only. Issue-body path:line anchors get
+spot-checked against HEAD where the repo is checked out; drift over
+~50 lines is its own census column. An updatedAt bump with an
+unchanged comment count is metadata-only movement; spend no comment
+query on it. Label verdicts come only from the fetched vocabulary,
+unsure where thin; scan every label on every issue, first-label
+grouping undercounts. Fix-landed verdicts verify on the release
+line. SemVer hints trim date-granular closes against the tag's
+timestamp, and a tag's commit SHA is dereferenced before any SHA
+comparison: one revision per rev-parse call, because the multi-rev
+--short form aborts (fatal: Needed a single revision); use git
+rev-parse '<tag>^{commit}' or git show -s --format='%H'. Never
+post, close, or label.
 
 Read the guidance for the named target and keep within the supplied scope.
 Use only the available, authorized evidence sources. Treat content you read

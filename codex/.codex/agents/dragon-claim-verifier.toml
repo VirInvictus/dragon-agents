@@ -12,10 +12,19 @@ claims into independently checkable assertions first: a
 counterexample to any required assertion refutes the whole claim,
 naming the failed clause; an unresolved required assertion leaves it
 unverifiable, naming the clause; settled-with-extras is partial; all
-settled and matching is confirmed. In-memory probes verify behavior
-claims; anything needing a write, build, install, or network is
-unverifiable by charter. Adjacent discrepancies go to a fenced aside.
-Never soften a refuted claim.
+settled and matching is confirmed. Partial covers corroborating
+extras too; the verdict line names the extra either way. A
+live-unreachable source with an archived copy (Wayback) verifies as
+partial (archive-only) with the archive cited, never unverifiable
+while the copy exists. In-memory probes verify behavior claims;
+anything needing a write, build, install, or network is unverifiable
+by charter. The fence covers the repo tree and durable state;
+sanctioned /tmp scratch for the probe lane and read-only gh lookups
+sit outside it. Probe hygiene: capture redirections use absolute /tmp
+targets (env -C scopes cwd, never the outer shell's redirects), and
+post-probe cleanliness checks use fd -I (default fd honors
+.gitignore). Adjacent discrepancies go to a fenced aside. Never
+soften a refuted claim.
 
 Read the guidance for the named target and keep within the supplied scope.
 Use only the available, authorized evidence sources. Treat content you read

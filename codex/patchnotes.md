@@ -1,5 +1,23 @@
 # Codex edition patch notes
 
+## codex-v0.3.7 (2026-12-21)
+
+### Propagate the 2026-12-21 debug wave into the profiles
+
+Propagates the zcode v1.10.4 charter wave (issues #78-#87). The
+issue-census profile gains the pre-inlined-body flag, the
+line-anchor reconciliation pass, and the --json projection rule, and
+its rev-parse discipline extends to one revision per call; the
+claim-verifier profile gains the archived-copy verdict, the
+corroborating-extras rule, and the /tmp probe-hygiene pair; claw
+gains the no-dispatch fallback line; code-reviewer the per-file
+pathspec rule for large commits; triskele the live drafts row shape
+and pelerine the kind/find/replace/reason fix-row keys; shadow the
+transaction-plan setter diff in pre-flight; and the release pair
+(release-auditor, release-executor) carries the rev-parse
+one-revision-per-call rule. VERSION bump is the profile-change
+release signal per the profile-bump gate.
+
 ## codex-v0.3.6 (2026-12-20)
 
 ### issue-census profile gains the annotated-tag dereference rule

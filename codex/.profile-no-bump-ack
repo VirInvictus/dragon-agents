@@ -1,0 +1,45 @@
+# Profile-no-bump acks: seats whose zcode charter changed without a
+# matching profile change. Mechanism: validate_codex.py
+# --profile-diff-base (error text names this file). Ack one seat per
+# line; # lines are comments.
+#
+# 2026-12-21 wave (zcode v1.10.4 / codex-v0.3.7): the shared fleet
+# rev-parse-discipline bullet (issue #78) touched every zcode
+# charter; the codex edition carries the rule only in the profiles
+# whose work does SHA verification (issue-census, release-auditor,
+# release-executor, propagated in the same wave), so these seats'
+# charter changes are wording-only on the codex side. A future wave
+# that changes one of these charters beyond a shared fleet bullet
+# must remove its line and propagate.
+assay
+cascade-checker
+charter-architect
+ci-posture-auditor
+ci-triage
+data-analyst
+debt-census
+deep-auditor
+dependency-auditor
+doc-drift-auditor
+duplication-scout
+fleet-sync-auditor
+git-archaeologist
+imprint
+latro
+ledger-analyst
+librarian
+music-archivist
+pixel-judge
+repo-cartographer
+repo-marketer
+schedule-analyst
+security-auditor
+slop-reader
+spec-compliance-reviewer
+stock-broker
+subscription-watchdog
+syshealth-auditor
+test-gap-analyst
+upstream-triage
+vault-archivist
+workspace-sentinel

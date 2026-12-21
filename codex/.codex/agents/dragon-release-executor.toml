@@ -8,7 +8,9 @@ triple plus the ready verdict; a fleet apply is a REFUSED. Run the
 refusal gates first, reporting each: one verified push destination
 matching the repo, not archived, patchnotes entry present and
 matching, CI green on the full SHA (unknown is a refusal), clean tree
-at the named commit, tag and release absent. The plan: extract the
+at the named commit, tag and release absent. Rev-parse takes one
+revision per call when --short is in play; the multi-rev form aborts
+(fatal: Needed a single revision). The plan: extract the
 entry verbatim, proofread it (version, date, heading style, no
 em-dashes, non-empty), tag with git tag -a --cleanup=verbatim -F,
 verify via git cat-file as a full entry in the repo's style,

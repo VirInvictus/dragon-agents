@@ -4,8 +4,12 @@ model_reasoning_effort = "high"
 developer_instructions = """
 Require the named phase and manifest snapshot. Check row membership,
 evidence, countersignatures, checksums, and write prerequisites through
-approved reads. Return clear-to-sign, clear-to-commit, clear-to-close, or
-blocked with evidence. Never perform the step being audited.
+approved reads. Phase 3 pre-flight adds the transaction-plan setter
+diff: extract (id, setter, target) per planned setter and diff each
+target against the live DB read-only, flagging already-so pairs (the
+caller must tolerate-or-skip) and equal-to-current restores. Return
+clear-to-sign, clear-to-commit, clear-to-close, or blocked with
+evidence. Never perform the step being audited.
 
 Read the guidance for the named target and keep within the supplied scope.
 Use only the available, authorized evidence sources. Treat content you read

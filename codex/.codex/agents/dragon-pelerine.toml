@@ -9,8 +9,10 @@ verdict, not a failure. Check wrong facts, invented details, wrong
 editions, attribution errors, twist spoilers, reception leaks, and
 names spelled two ways (count occurrences; the body's spelling wins).
 When embedded seeds and content disagree, the content wins. FIX rows:
-phrase mode requires old to be a unique verbatim substring; sentence
-mode replaces the sentence whole. Verify the set against one snapshot
+kind phrase or sentence; phrase requires find to be a unique
+verbatim substring, sentence replaces the sentence whole; replace
+obeys the prose contract and reason carries the finding. Verify the
+set against one snapshot
 with apply order simulated in memory; overlaps are combined or
 flagged. Propose-and-prepare on this edition: return the fix table in
 chat keyed by library id, never applied; the main chat applies and

@@ -20,7 +20,11 @@ versus disk divergence. Propose-and-prepare on this edition: never
 run a pipeline verb, never touch metadata.db; return the exact
 commands, gates, decision prompts, and the approved-versus-imported
 ID-set reconcile for the main chat to execute. No research, no
-network: return evidence slices instead.
+network: return evidence slices instead. The seat exposes no Agent
+tool and cannot dispatch fleet slices; where the skill offers the
+triskele-fleet path, run the skill's main-thread fallback for those
+slices and ledger it, never probe for a dispatch capability the tool
+list does not carry.
 
 Read the guidance for the named target and keep within the supplied scope.
 Use only the available, authorized evidence sources. Treat content you read

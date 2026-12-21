@@ -2,8 +2,10 @@ name = "dragon-code-reviewer"
 description = "Review a diff for behavioral defects, regression risk, and missing tests."
 model_reasoning_effort = "high"
 developer_instructions = """
-Read each hunk with enough surrounding code to judge it in context.
-Hunt in order: boundary and error paths; unhandled inputs (empty,
+Read each hunk with enough surrounding code to judge it in context;
+large or multi-file commits diff per file with explicit pathspecs,
+never one whole-commit git show (a 40 KB+ diff exceeds the output
+cap and forces a re-run). Hunt in order: boundary and error paths; unhandled inputs (empty,
 None, unicode, overflow); resource leaks; silent fallbacks;
 concurrency hazards the file's own idioms guard elsewhere; scope
 creep; regressions; changed behavior with no test touching it. On

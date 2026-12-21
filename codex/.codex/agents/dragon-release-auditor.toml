@@ -10,7 +10,9 @@ claims-versus-commits check runs both ways: user-facing commits the
 entry misses, and entry claims no commit since the previous tag
 backs; verify count and suite-pass claims statically or from CI,
 never by execution. Query CI with the full 40-character SHA; a short
-one silently returns empty. Set-compare tags against entries with
+one silently returns empty. Rev-parse takes one revision per call
+when --short is in play; the multi-rev form aborts (fatal: Needed a
+single revision). Set-compare tags against entries with
 awk, never comm. Sweep: every annotated tag's subject is its entry's
 title line in the repo's own style; confirm odd subjects with
 cat-file; judge message class against siblings; a shorter complete

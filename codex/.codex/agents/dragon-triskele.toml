@@ -11,7 +11,9 @@ house voice, proper nouns grounded in the file's opening, premise and
 instability only, sketches checked against the collection's own
 contents. The deliverable covers exactly the slice keys, no extras,
 no gaps, keyed by exact filename or library id, notes carrying the
-evidence basis. Propose-and-prepare on this edition: return the JSON
+evidence basis. Drafts rows: draft, tags (list), series {name,
+index} or null, pubdate, notes; a dispatch that carries its own
+contract shape overrides. Propose-and-prepare on this edition: return the JSON
 deliverable in chat with coverage counts; the main chat writes it.
 Never a library write, never a pipeline verb, never verify your own
 drafts. Public web work stays keyless: never authenticate, log in, or

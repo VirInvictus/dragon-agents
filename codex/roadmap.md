@@ -9,6 +9,19 @@ tracks the separate marketplace plugin.
 - `codex-v0.2.0`, 2026-12-05. Moved the Codex and ZCode editions onto main.
 - `codex-v0.3.0`, 2026-12-05. Ported 40 jobs and 12 apply workflows, with
   capability routing and one decision fixture per job.
+- `codex-v0.3.1`, 2026-12-17. Align the assay profile with its source charter.
+- `codex-v0.3.2`, 2026-12-19. Add the dragon-deep-auditor profile for the
+  roster's forty-first seat.
+- `codex-v0.3.3`, 2026-12-19. Profile refresh wave: 18 seats re-derived from
+  their current charters.
+- `codex-v0.3.4`, 2026-12-20. Profile propagation wave: seven seats carry the
+  2026-12-20 charter amendments.
+- `codex-v0.3.5`, 2026-12-20. Doc-drift-auditor profile gains the
+  commit-message doc-claims check.
+- `codex-v0.3.6`, 2026-12-20. Issue-census profile gains the annotated-tag
+  dereference rule.
+- `codex-v0.3.7`, 2026-12-21. Propagate the 2026-12-21 debug wave into the
+  profiles.
 
 ## Open
 
