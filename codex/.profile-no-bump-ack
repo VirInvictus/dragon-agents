@@ -11,11 +11,23 @@
 # charter changes are wording-only on the codex side. A future wave
 # that changes one of these charters beyond a shared fleet bullet
 # must remove its line and propagate.
+#
+# 2026-12-22 wave (zcode v1.10.5, no codex tag): the shared fleet
+# set-diff bullet gained fd's hidden-directory-pruning clause
+# (issue #89); no codex profile carries the set-diff discipline
+# text, so the charter change is wording-only on the codex side.
+# These nine seats were propagated (not acked) in the 2026-12-21
+# wave and so lacked lines until now. A future wave that changes
+# one of these charters beyond a shared fleet bullet must remove
+# its line and propagate.
 assay
 cascade-checker
 charter-architect
 ci-posture-auditor
 ci-triage
+claim-verifier
+claw
+code-reviewer
 data-analyst
 debt-census
 deep-auditor
@@ -25,21 +37,27 @@ duplication-scout
 fleet-sync-auditor
 git-archaeologist
 imprint
+issue-census
 latro
 ledger-analyst
 librarian
 music-archivist
+pelerine
 pixel-judge
+release-auditor
+release-executor
 repo-cartographer
 repo-marketer
 schedule-analyst
 security-auditor
+shadow
 slop-reader
 spec-compliance-reviewer
 stock-broker
 subscription-watchdog
 syshealth-auditor
 test-gap-analyst
+triskele
 upstream-triage
 vault-archivist
 workspace-sentinel
