@@ -2,6 +2,29 @@
 
 Release notes for dragon-agents, newest at top.
 
+## v1.10.5 (2026-12-22)
+
+### Set-diff discipline names fd's hidden-dir pruning; debug filings default to priority: low
+
+Two debug findings land as text: the #55 eza trap documents its
+sibling, and the filing contract stops minting unsortable trackers.
+
+- **Fleet (#89).** The set-diff discipline bullet grows a
+  hidden-directory clause in all 41 charters: fd prunes hidden
+  directories by default, so a comparison sweep rooted above a hidden
+  dir (`.claude/`, `.agents/`) silently misses everything inside it
+  and reports an honest-looking empty set. The remedies: root the
+  sweep at the hidden dir, pass `--hidden`, or say so in the result
+  ("sweep excluded hidden dirs"). validate.py extends the fleet
+  set-diff pin with the `--hidden` clause (evidence: two Calibre
+  sweeps missed lane docs under a hidden state dir until rooted
+  there).
+- **Filing duty (#88).** The debug-filing contract (AGENTS.md, Debug
+  reporting, step 4) defaults every debug filing to `priority: low`;
+  `priority: medium` or above needs evidence the finding blocks real
+  work. A batch table sorts without opening every issue. #88 and #89
+  carry the label from this release.
+
 ## v1.10.4 (2026-12-21)
 
 ### The 2026-12-21 debug wave: ten charter amendments (#78-#87)

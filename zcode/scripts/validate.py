@@ -384,7 +384,9 @@ def check_agents() -> None:
         )
         check(
             f"{stem}: charter carries the set-diff discipline rule",
-            "set-diff discipline" in lowered and "shell-quotes" in lowered,
+            "set-diff discipline" in lowered
+            and "shell-quotes" in lowered
+            and "--hidden" in lowered,
         )
         check(
             f"{stem}: charter carries the language-discipline rule",
