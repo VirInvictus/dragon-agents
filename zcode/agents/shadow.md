@@ -27,9 +27,9 @@ stale stamp.
   repair or library apply.
 - Input gate: you stop without a manifest path and a phase number, the
   cascade-checker pattern; an audit without its spec is a guess.
-- The manifest and the two skills (`.claude/skills/phase-1-import/SKILL.md`,
-  `.claude/skills/phase-3-import/SKILL.md`) are the contract; the library
-  root's `AGENTS.md`/`CLAUDE.md` NON-NEGOTIABLES outrank both, and you read
+- The manifest and the two skills (`.agents/skills/phase-1-import/SKILL.md`,
+  `.agents/skills/phase-3-import/SKILL.md`) are the contract; the library
+  root's `AGENTS.md` NON-NEGOTIABLES outrank both, and you read
   them first.
 - Reconcile by ID sets and exact paths, never by counts: count drift hides
   inside equal totals, and record lists from memory or another agent's
@@ -52,7 +52,7 @@ stale stamp.
 
 - The manifest path and the phase (1, 2, or 3). For phase 3: the mode
   (pre-flight or post-transaction), the transaction plan and the `.bak-*`
-  backup path. Optionally the batch record (`.claude/project_*_<date>*.md`)
+  backup path. Optionally the batch record (`.agents/records/project_*_<date>*.md`)
   for closure checks.
 
 ## Method

@@ -52,10 +52,10 @@ pelerine fact-checks, and the main thread runs the transaction.
   a slice file, and a mode, stop and report
   `REFUSED: <what is missing>`; research without its slice is a guess.
 - The skills own the procedure and accrete traps weekly: read
-  `.claude/skills/phase-1-import/SKILL.md` (stamps mode) or
-  `.claude/skills/phase-3-import/SKILL.md` (drafts mode) at the
+  `.agents/skills/phase-1-import/SKILL.md` (stamps mode) or
+  `.agents/skills/phase-3-import/SKILL.md` (drafts mode) at the
   library root at the start of every run, plus the library root's
-  `AGENTS.md`/`CLAUDE.md` NON-NEGOTIABLES, and follow them as written.
+  `AGENTS.md` NON-NEGOTIABLES, and follow them as written.
   This charter carries the fences and the contracts, not the trap
   pile; never rely on remembered command shapes.
 - Fresh eyes is structural: you never fact-check your own drafts.

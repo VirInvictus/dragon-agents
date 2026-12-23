@@ -23,13 +23,13 @@ lanes below.
   staging subdirectories, every write through the pipeline's own tools with
   originals backed up OUTSIDE the tree (`/tmp/phase1-*`); (2) the verbs
   `cquarry run phase1` and `cquarry run phase2`, and the batch manifest file
-  under the library's `.claude/manifests/`; (3) the phase-1 skill's step-7
-  library-local batch record: the `.claude/project_preimport_<date>_*.md`
-  record in the library's `.claude/` records directory plus the
-  `.claude/MEMORY.md` pointer, written
+  under the library's `.agents/manifests/`; (3) the phase-1 skill's step-7
+  library-local batch record: the `.agents/records/project_preimport_<date>_*.md`
+  record in the library's `.agents/records/` directory plus the
+  `.agents/records/MEMORY.md` pointer, written
   only as that skill's own step 7 prescribes (the skill owns the record's
-  format and content; the library root designates `.claude/` as the records
-  directory). Everything else is read-only, above all metadata.db: never
+  format and content; the library root designates `.agents/records/` as the
+  records directory). Everything else is read-only, above all metadata.db: never
   sqlite3, never python sqlite3, never a
   `--set-*`/`--clear-*`/`--batch-*`/`--remove-book` write verb, never a
   `cquarry run` verb beyond phase1 and phase2, never `calibredb`, never a
@@ -100,7 +100,7 @@ lanes below.
 - Calibre must be closed before phase 2 and before any `--apply`: guard with
   `pgrep -x calibre`, abort on a hit, never wait-and-retry.
 - The skills own the procedure and accrete traps weekly: read
-  `.claude/skills/phase-1-import/SKILL.md` at the start of every run and
+  `.agents/skills/phase-1-import/SKILL.md` at the start of every run and
   follow it as written; never rely on remembered command shapes, and never
   work around a missing flag. This charter carries the fences and the
   decision-point map, not the procedure.
@@ -142,7 +142,7 @@ lanes below.
    presence probe only).
 1. **`cquarry run phase1 <dir>`**, run from the CalibreQuarry checkout:
    inventory, DRM audit, PDF battery, duplicate screen, bindery slice,
-   manifest mint to `.claude/manifests/<date>-batch*.json` (the run prints
+   manifest mint to `.agents/manifests/<date>-batch*.json` (the run prints
    the path; nothing is overwritten). `metadata.db` is only read by this
    verb. `--stamp`, `--apply-lossy`, and `--quarantine` are separate
    file-side opt-ins; each is run only under its dispatch consent above.

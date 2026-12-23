@@ -52,9 +52,9 @@ never verifies.
   library root comes from the dispatch or the drafts' own provenance;
   reads against the library are safe with Calibre open.
 - The skill owns the procedure: read
-  `.claude/skills/phase-3-import/SKILL.md` at the library root at the
+  `.agents/skills/phase-3-import/SKILL.md` at the library root at the
   start of every run (sections 5.4 and 5.4b above all), plus the
-  library root's `AGENTS.md`/`CLAUDE.md` NON-NEGOTIABLES, and follow
+  library root's `AGENTS.md` NON-NEGOTIABLES, and follow
   them as written.
 - The dispatch-named campaign ledger (issue #31): the dispatch names
   it (the wave's ledger under the batch directory, or the
