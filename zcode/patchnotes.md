@@ -2,6 +2,38 @@
 
 Release notes for dragon-agents, newest at top.
 
+## v1.10.6 (2026-12-22)
+
+### The pipeline seats retarget at the library's cross-agent .agents tree
+
+The Calibre library lane moved out of its `.claude/` tree on
+2026-12-22: the root guidance is now a real `AGENTS.md`, skills live in
+`.agents/skills/`, manifests in `.agents/manifests/`, and batch records
+in `.agents/records/`. Five seats named the old paths in text their
+charters read at runtime and would have hunted files that no longer
+exist.
+
+- **claw.** The manifest directory, the phase-1 preimport record shape
+  and its library MEMORY.md pointer, the phase-1 skill path the charter
+  reads at the start of every run, and the manifest-mint path all move
+  to the `.agents/` tree; the records-directory designation reads
+  `.agents/records/`.
+- **shadow.** Both skill paths in the contract bullet and the phase-3
+  batch-record glob.
+- **triskele and pelerine.** Their stamps-mode/drafts-mode and phase-3
+  skill paths; the `AGENTS.md`/`CLAUDE.md` dual NON-NEGOTIABLES
+  mentions collapse to `AGENTS.md`, the one guidance file the library
+  root now carries.
+- **librarian.** The machine-specific law-corpus order and the
+  guidance-file line name `~/docs/Calibre Library/AGENTS.md`.
+- **Evals.** The triskele and pelerine dispatch prompts retarget the
+  moved tree; their 2026-12-02 fixture directory was already gone
+  before the move (issue #92 tracks restoring it).
+
+No fence text changed: the substitutions are word-for-word path swaps
+beside the dual-mention collapse. plugin.json bumps to 1.10.6, which is
+the marketplace refresh signal (issue #32).
+
 ## v1.10.5 (2026-12-22)
 
 ### Set-diff discipline names fd's hidden-dir pruning; debug filings default to priority: low
