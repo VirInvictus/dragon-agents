@@ -35,3 +35,7 @@ python3 codex/scripts/validate_codex.py
 Use the [issue tracker](https://github.com/VirInvictus/dragon-agents/issues) for reproducible defects. Include the version, environment and reproduction steps. Remove credentials and private data from logs and examples.
 
 MIT. See [LICENSE](LICENSE).
+
+## On the site
+
+The [dragon-agents entry](https://virinvictus.github.io/codex/dragon-agents/) in the Vir Invictus software catalogue.
