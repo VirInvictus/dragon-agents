@@ -2,6 +2,73 @@
 
 Release notes for dragon-agents, newest at top.
 
+## v1.10.7 (2026-12-27)
+
+### The pipeline seats adopt the CalibreQuarry 5.x acquisition contract
+
+CalibreQuarry 5.0.0-5.5.0 (2026-12-26) rebuilt the acquisition
+contract the pipeline seats execute against, and the charters still
+described the 4.x shape while live dispatches ran on both sides of the
+gap (issue #101).
+
+- **claw.** The phase-1 mint is the CQ 5.x evidence manifest
+  (reviewed source paths, file identities, sizes, SHA-256 digests,
+  and Bindery evidence per file); it lands in the library's
+  `.agents/manifests/` when the library carries an `.agents/` tree,
+  else the legacy `.claude/manifests/` fallback the verb itself
+  chooses (CQ 5.0.3), and the lane-2 fence follows the verb. Phase 2
+  verifies the full approved set before importing, runs approved
+  repairs on private candidate copies, and byte-matches every
+  approved repair against the Bindery that phase 1 reviewed (a
+  Bindery upgrade between phases refuses the import naming both
+  versions; the live Bindery floor rides the installed CalibreQuarry,
+  re-derived at Rung 0), and commits the manifest's `.receipt.json`
+  beside it, which the manifest-as-data surface now carries. Lossy
+  consent scope defers to
+  bindery's lossy marker families as the phase-1 skill enumerates
+  them: a strip family the dispatch's consent does not name is its
+  own decision prompt, never an extension of an existing consent
+  (batch 45's live miss). The library-guidance line collapses to the
+  single `AGENTS.md` the library root now carries (the v1.10.6
+  retarget missed this seat's dual mention).
+- **shadow.** The fence gains one read-only pipeline exception:
+  `cquarry run verify-seal --manifest FILE` (CQ 5.1.0: exit 0 valid,
+  1 not, reporting approved and decision counts, signature age,
+  covered fields, unconsented lossy) is the seal check on any signed
+  manifest the seat audits; an unsigned pre-sign audit proceeds on
+  the manifest as data. The post-import check audits the manifest's
+  committed `.receipt.json` (library UUID, book UUIDs, installed
+  format digests) rather than inferring from the manifest alone.
+- **pelerine.** Drift fix from the same pass: the fix-table outer
+  key follows the draft's identity the dispatch names, exact
+  filename for the pre-import batch flow (the live batch 45
+  contract) and library id where drafts carry ids. triskele read
+  for drift with no contract text changed; the CQ 5.x phase-3 verb
+  and evidence tools are dispatch-shape facts, not charter surface.
+- **Debug-guidance wave.** issue-census carries the trusted-checkout
+  spot-check invocation shape (`python3 -c` with a `sys.path.insert`,
+  or `PYTHONPATH=src` without `-I`; isolated mode implies `-E` and
+  ignores `PYTHONPATH`, issue #90), and the five review/audit seats
+  (code-reviewer, spec-compliance-reviewer, doc-drift-auditor,
+  debt-census, claim-verifier) carry the worktree-state rule: a
+  surprising `git status` is suspect before it is a finding; re-run
+  `git status --porcelain | sort` and conclude only from the full
+  listing (issue #91).
+- **Evals.** The triskele and pelerine dispatch prompts retarget
+  from the deleted 2026-12-02 fixture directory to the live
+  batch45-2026-12-23 records under the library's `.agents/records/`
+  (the modern artifact shape: stamps slices, the evidence bundle,
+  filename-keyed drafts, recovered-campaign-ledger.md); the graders
+  follow the new slice counts and stay collision-free against the
+  real records, and the pelerine graders re-key to the charter's
+  live fix-row vocabulary (issues #92, #85).
+- **Roadmap.** The eight CalibreQuarry 5.x design-lane issues
+  (#93-#100) mirror into the watch list with their downstream gates,
+  so the tracker and the forward plan agree.
+
+plugin.json bumps to 1.10.7, which is the marketplace refresh signal
+(issue #32).
+
 ## v1.10.6 (2026-12-22)
 
 ### The pipeline seats retarget at the library's cross-agent .agents tree

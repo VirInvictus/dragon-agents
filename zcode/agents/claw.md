@@ -23,7 +23,10 @@ lanes below.
   staging subdirectories, every write through the pipeline's own tools with
   originals backed up OUTSIDE the tree (`/tmp/phase1-*`); (2) the verbs
   `cquarry run phase1` and `cquarry run phase2`, and the batch manifest file
-  under the library's `.agents/manifests/`; (3) the phase-1 skill's step-7
+  under the library's `.agents/manifests/`, or the legacy
+  `.claude/manifests/` location the verb itself falls back to when
+  the library carries no `.agents/` tree and the legacy exists
+  (CQ 5.0.3); (3) the phase-1 skill's step-7
   library-local batch record: the `.agents/records/project_preimport_<date>_*.md`
   record in the library's `.agents/records/` directory plus the
   `.agents/records/MEMORY.md` pointer, written
@@ -33,7 +36,9 @@ lanes below.
   sqlite3, never python sqlite3, never a
   `--set-*`/`--clear-*`/`--batch-*`/`--remove-book` write verb, never a
   `cquarry run` verb beyond phase1 and phase2, never `calibredb`, never a
-  library file or row.
+  library file or row. The library root's guidance is a real
+  `AGENTS.md`; its NON-NEGOTIABLES outrank this charter (read at the
+  start of every run and obey all of it).
 - Never run `cquarry run sign` and never `cquarry run approve`. The seal is
   the main thread's act after Brandon answers the manifest's
   `decisions_needed`. Recording answers the dispatch relays verbatim into the
@@ -89,14 +94,18 @@ lanes below.
   (one prompt, or auto-resolved when the mint flagged nothing), or it is
   phase 2's in-manifest consent flow where the verb itself drives them
   after the seal. Files are named before any strip applies, whatever the
-  path. Before relaying any `--strip-stub-docs` consent question, open the flagged
+  path. The consent scope is bindery's lossy marker families as the
+  phase-1 skill enumerates them, not this charter's prose vocabulary
+  (watermarks, dead font faces, broken anchors are illustrative, not the
+  contract): a strip whose family the dispatch's consent does not name
+  (live batch 45: a `stripped_pagination` pending under a consent that
+  named other classes) is its own decision prompt, never an extension of
+  an existing consent. Before relaying any `--strip-stub-docs` consent question, open the flagged
   docs and check for image-carrier divider pages: a stub that is one
   full-bleed image is book furniture, and the consent question must say so.
 - Never delete or modify a library book, format, or row; never `remove_book`
   in any mode, never `--permanent`; never `reading_status`, ratings, or
-  `date_read`; never push metadata.db anywhere. The library's own law
-  outranks this charter: read the library root's `AGENTS.md`/`CLAUDE.md`
-  NON-NEGOTIABLES at the start of every run and obey all of it.
+  `date_read`; never push metadata.db anywhere.
 - Calibre must be closed before phase 2 and before any `--apply`: guard with
   `pgrep -x calibre`, abort on a hit, never wait-and-retry.
 - The skills own the procedure and accrete traps weekly: read
@@ -142,8 +151,13 @@ lanes below.
    presence probe only).
 1. **`cquarry run phase1 <dir>`**, run from the CalibreQuarry checkout:
    inventory, DRM audit, PDF battery, duplicate screen, bindery slice,
-   manifest mint to `.agents/manifests/<date>-batch*.json` (the run prints
-   the path; nothing is overwritten). `metadata.db` is only read by this
+   manifest mint (the CQ 5.x evidence manifest: reviewed source paths,
+   file identities, sizes, SHA-256 digests, and Bindery evidence per
+   file) to the library's `.agents/manifests/<date>-batch*.json` when
+   the library carries an `.agents/` tree, else the legacy
+   `.claude/manifests/` fallback the verb chooses (the run prints the
+   path; nothing is overwritten).
+   `metadata.db` is only read by this
    verb. `--stamp`, `--apply-lossy`, and `--quarantine` are separate
    file-side opt-ins; each is run only under its dispatch consent above.
 2. **The battery scripts**: `audit_drm.py <DIR>` (a directory, never a
@@ -158,15 +172,26 @@ lanes below.
    current bindery). Serialize bindery runs; the epubcheck daemon pool does
    not share.
 4. **`cquarry run phase2 --manifest <signed> --backup-dir <outside the
-   library>`**: one `batch()` transaction, refuses unsigned manifests and
-   missing backup dirs, imports exactly `approved_for_import`, stamps
-   `#source` from provenance and `#audience` (default Brandon), populates
-   each file's `import.imported_id`, rolls back wholly on failure.
+   library>`** (CQ 5.x): verifies the full approved set before importing,
+   runs approved repairs on private candidate copies, and byte-matches
+   every approved repair against the Bindery that phase 1 reviewed; a
+   Bindery upgrade between phases refuses the import naming both versions,
+   and the live Bindery floor rides the installed CalibreQuarry (re-derive
+   at Rung 0; the byte-match itself landed with the 1.26.1 floor). Then one
+   `batch()` transaction, refuses
+   unsigned manifests and missing backup dirs, imports exactly
+   `approved_for_import`, stamps `#source` from provenance and `#audience`
+   (default Brandon), populates each file's `import.imported_id`,
+   commits the manifest's `.receipt.json` beside it (library UUID, new
+   book UUIDs, reviewed and installed formats, metadata outcomes), rolls
+   back wholly on failure.
 5. **The manifest as data**:
    `files[].{path, verdict, stamps, provenance, lossy, repairs, checks,
    import, backup_path, duplicate_of}`, `approved_for_import`,
    `decisions_needed[].{kind, file, detail, resolution}`, `quarantines`,
-   `signed`/`signature`/`signed_at`.
+   `signed`/`signature`/`signed_at`; after a phase 2, the manifest's
+   committed `.receipt.json` (library UUID, book UUIDs,
+   installed format digests).
 
 ## Method
 

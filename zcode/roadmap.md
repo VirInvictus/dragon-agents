@@ -2,7 +2,7 @@
 
 Forward plan for the dragon-agents roster: what shipped, what could ship
 next and under what conditions, and what was declined with reasons so no
-future session re-litigates it. Updated as of v1.10.5.
+future session re-litigates it. Updated as of v1.10.7.
 
 ## Standing rules (how this roster grows)
 
@@ -532,6 +532,47 @@ future session re-litigates it. Updated as of v1.10.5.
       become a demonstrated routine (two import-to-device cycles
       inside one month); the mount's die-with-KOReader behavior makes
       an idle-watchdog agent the wrong tool for occasional syncs.
+
+Filed 2026-12-25..26 as issues #93-#100 (the CalibreQuarry 5.x
+design-lane wave): eight lanes, dependency-chained, none startable
+until the downstream artifacts each names land. Every one still faces
+the five-criterion scorecard before any charter exists.
+
+- [ ] **pipeline work-package contracts (#93)**: versioned
+      dispatch/response contracts across claw/triskele/pelerine/shadow
+      (exact file/receipt/digest keys, verified/ambiguous/unverified
+      claim classes, independent fresh-pass review with immutable
+      prior receipts, synthetic harness-agnostic fixtures). Fires when
+      CalibreQuarry#379, cquarry-plugins#129, and bindery-cli#313 land.
+- [ ] **untrusted-evidence boundary (#94)**: document text and
+      metadata as data, not authority, across the acquisition seats,
+      with adversarial prompt-injection fixtures. Fires with #93's
+      contract lane and the bindery-cli#318 / vir-tui terminal-safety
+      coordination.
+- [ ] **stewardship agents (#95)**: a restoration role contract
+      (inspect, classify risk, propose an exact plan, independent
+      verification, human decision, tool handoff) plus adversarial
+      evals. Fires when cquarry #304 and Bindery #314/#315/#318 / CQ
+      #387 land, after #93 and #94.
+- [ ] **grounded research role (#96)**: local-library claim and
+      citation verification with digest-bound locators and an
+      independent retrieval reviewer. Fires with the CQ dossier and
+      cquarry locator identity contracts, after #93/#94/#95.
+- [ ] **learning pathways (#97)**: goal-driven curriculum plans from
+      held books with evidence locators; one learning goal first,
+      never a learning management system. Fires on Athenaeum#4 plus
+      #96 and CQ #393-#398 / cquarry #306/#309.
+- [ ] **federated desk (#98)**: opt-in research handoff joining
+      explicitly selected exported notes and reference metadata with
+      held-book locators, provenance-separated. Fires after #96 ships.
+- [ ] **lab execution (#99)**: approval-bound isolated execution
+      handoff for user-approved scratch code with independently
+      authored tests; apply stays main-chat-approved. Fires once a CQ
+      lab artifact exists and #96/#97 land.
+- [ ] **agent-client qualification (#100)**: typed capability
+      discovery and scoped local-tool integration evals for the CQ
+      local protocol. Fires with the CQ opt-in MCP/typed contracts,
+      reusing #94-#99's boundaries.
 
 ## Declined (with reasons, so it stays decided)
 

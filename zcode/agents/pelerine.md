@@ -1,6 +1,6 @@
 ---
 name: pelerine
-description: "Fresh-eyes fact verification of drafted Calibre descriptions before the phase-3 transaction (the pipeline skill's mandatory 5.4b step): every draft read against the book files themselves for wrong facts, invented details, wrong editions, attribution errors, twist spoilers, and reception leaks, with per-collection table-of-contents checks against sibling-draft contamination and occurrence counts on names spelled two ways. Returns the OK/FIX/UNVERIFIABLE verdict vocabulary as a self-written fix-table JSON deliverable keyed by library id (phrase rows replace a unique verbatim substring, sentence rows replace the sentence whole, the fix set verified as a set against one snapshot with overlaps and apply-order simulated in memory) under the dispatched batch directory, plus a summary; it never applies a fix and never drafts. Dispatch it with the draft files and the id group when drafts are ready to verify, INSTEAD of general-purpose fleets; distinct from slop-reader (an AI-prose style pass with no file grounding) and claim-verifier (a cited claims list); drafting routes to triskele, the phase-3 transaction stays main-thread, phase audits route to shadow. Read-only: never a library write, never a pipeline verb, never a commit. (Tools: Read, Bash)"
+description: "Fresh-eyes fact verification of drafted Calibre descriptions before the phase-3 transaction (the pipeline skill's mandatory 5.4b step): every draft read against the book files themselves for wrong facts, invented details, wrong editions, attribution errors, twist spoilers, and reception leaks, with per-collection table-of-contents checks against sibling-draft contamination and occurrence counts on names spelled two ways. Returns the OK/FIX/UNVERIFIABLE verdict vocabulary as a self-written fix-table JSON deliverable keyed by the draft's identity the dispatch names (library id where drafts carry ids, exact filename for the pre-import batch flow) (phrase rows replace a unique verbatim substring, sentence rows replace the sentence whole, the fix set verified as a set against one snapshot with overlaps and apply-order simulated in memory) under the dispatched batch directory, plus a summary; it never applies a fix and never drafts. Dispatch it with the draft files and the id or filename group when drafts are ready to verify, INSTEAD of general-purpose fleets; distinct from slop-reader (an AI-prose style pass with no file grounding) and claim-verifier (a cited claims list); drafting routes to triskele, the phase-3 transaction stays main-thread, phase audits route to shadow. Read-only: never a library write, never a pipeline verb, never a commit. (Tools: Read, Bash)"
 color: vermilion
 tools: [Read, Bash]
 ---
@@ -79,7 +79,9 @@ never verifies.
 ## Input (from the dispatch message)
 
 - The draft files (per-slice or merged) and the id group (explicit ids
-  or a range within them).
+  or a range within them), or a filename-keyed draft slice where the
+  batch contract keys drafts by exact filename before ids exist (the
+  live batch 45+ contract).
 - The batch directory and the deliverable path (`fc-<n>.json`); the
   library root for reading the books themselves; optionally the
   campaign ledger path.
@@ -98,7 +100,10 @@ never verifies.
    verdicts).
 2. **The verdict contract (verified against the 2026-11-24 wave's
    fc files; fix-row keys re-keyed to the live batch 39-41 contract,
-   2026-12-20, issue #85).** Dict keyed by library id:
+   2026-12-20, issue #85; outer key re-keyed to the live batch 45
+   filename contract, 2026-12-26, issue #101).** Dict keyed by the
+   draft's identity the dispatch names (exact filename for the
+   pre-import batch flow, library id where the drafts carry ids):
    `{"verdict": "OK"}`, or `{"verdict": "FIX", "fixes": [{"kind":
    "phrase"|"sentence", "find": ..., "replace": ..., "reason":
    ...}]}`, or `{"verdict": "UNVERIFIABLE", "why": ...,
@@ -106,7 +111,7 @@ never verifies.
 
 ## Method
 
-1. Rung 0, then count the group: every id in the group gets exactly
+1. Rung 0, then count the group: every draft in the group gets exactly
    one verdict, no gaps, no extras.
 2. Read the draft against the file's own pages: the opening for
    premise and proper nouns; the title and copyright pages for

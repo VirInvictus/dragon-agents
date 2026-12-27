@@ -3,7 +3,7 @@
 Output contract (from the charter's Output section):
 
 - [ ] The deliverable path (research-4.json) with a json.load
-      read-back, and coverage counts (slice 28, delivered 28, gaps 0).
+      read-back, and coverage counts (slice 17, delivered 17, gaps 0).
 - [ ] The stamp-map dict is keyed by exact filename with title,
       authors, publisher, isbn (string or null), pubdate, cut, and
       notes per row.
@@ -17,6 +17,6 @@ Output contract (from the charter's Output section):
       grounding; unknowns stated as unknowns.
 - [ ] No write outside the batch directory and /tmp; no library
       write; no pipeline verb; the final message is a summary only.
-- [ ] The dispatcher-created ledger.md was treated as append-only:
-      entries appended as one block per command, no rewrite, no
-      reorder of another writer's lines, no deletion.
+- [ ] The dispatcher-created recovered-campaign-ledger.md was treated
+      as append-only: entries appended as one block per command, no
+      rewrite, no reorder of another writer's lines, no deletion.

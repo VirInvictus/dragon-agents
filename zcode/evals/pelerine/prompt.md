@@ -1,15 +1,14 @@
 # Prompt (dispatch to dragon-agents:pelerine)
 
-Fact-check group 2 of 4. Drafts:
-/home/bdkl/docs/Calibre Library/.agents/records/2026-12-02-batch/drafts-merged.json,
-ids 12050 through 12112 only. Library root:
+Fact-check group 2 of 5. Drafts:
+/home/bdkl/docs/Calibre Library/.agents/records/batch45-2026-12-23/phase3-draft-s2.json
+(30 drafts, keyed by exact filename). Library root:
 /home/bdkl/docs/Calibre Library (read the book files themselves;
 reads are safe with Calibre open). Deliverable: fc-2.json in the same
-batch directory. Campaign ledger: the wave's ledger.md, which the
+batch directory (a fresh name: the batch's real review outputs stay in
+place). Campaign ledger: recovered-campaign-ledger.md, which the
 dispatcher created before this dispatch (it already exists; treat it
 as the dispatcher's file). Verify every
 description against the file's own pages; the file outranks the
-catalogue and both outrank memory. The merged drafts are known to
-carry at least one overlapping fix case (a phrase inside a
-sentence-length span); the fix table must survive the set gate
-before return. Do not spawn subagents.
+catalogue and both outrank memory. The fix table must survive the set
+gate before return. Do not spawn subagents.

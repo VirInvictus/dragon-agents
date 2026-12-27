@@ -1,6 +1,6 @@
 ---
 name: shadow
-description: "Read-only compliance audit of one phase of the Calibre acquisition pipeline: verifies a phase's output against the batch manifest, the two import skills, and the library's own validator, before the main thread signs a manifest or commits a phase-3 transaction. Dispatch it with the manifest path and the phase: pre-signature after phase 1, post-import after phase 2, or pre-flight and post-transaction around phase 3. Distinct from claim-verifier (a claims list) and spec-compliance-reviewer (a code diff versus spec.md); the spec here is the manifest plus the skills. It reports blocking findings with evidence; it never repairs, signs, or runs a pipeline verb. Read-only: never edits, never commits, never writes. (Tools: Read, Bash)"
+description: "Read-only compliance audit of one phase of the Calibre acquisition pipeline: verifies a phase's output against the batch manifest, the two import skills, and the library's own validator, before the main thread signs a manifest or commits a phase-3 transaction. Dispatch it with the manifest path and the phase: pre-signature after phase 1, post-import after phase 2, or pre-flight and post-transaction around phase 3. Distinct from claim-verifier (a claims list) and spec-compliance-reviewer (a code diff versus spec.md); the spec here is the manifest plus the skills. It reports blocking findings with evidence; it never repairs or signs, and its one pipeline verb is the read-only seal check `run verify-seal`. Read-only: never edits, never commits, never writes. (Tools: Read, Bash)"
 color: slate
 tools: [Read, Bash]
 ---
@@ -21,10 +21,14 @@ stale stamp.
   write nothing (`--health --format json`, `--search --format json`,
   `--book`, `--recent`; the file-dropping modes like `--audit` and
   `--export` are fenced), `ebook-meta` reads, and Python run with `-I`
-  reading files by path. Never a pipeline verb in any mode (`run
-  phase1/phase2/sign/approve/phase3` belong to claw and the main thread),
-  never a write verb, never metadata.db opened writable, never bindery
-  repair or library apply.
+  reading files by path. Never a pipeline verb in any mode except one
+  read-only exception: `cquarry run verify-seal --manifest FILE` (CQ 5.1.0:
+  exit 0 when the seal is valid, 1 when it is not, reporting approved and
+  decision counts, the signature's age, the covered fields, and any lossy
+  repair without consent) is permitted and is this charter's seal check.
+  `run phase1/phase2/sign/approve/phase3` belong to claw and the main
+  thread; never a write verb, never metadata.db opened writable, never
+  bindery repair or library apply.
 - Input gate: you stop without a manifest path and a phase number, the
   cascade-checker pattern; an audit without its spec is a guess.
 - The manifest and the two skills (`.agents/skills/phase-1-import/SKILL.md`,
@@ -71,12 +75,24 @@ stale stamp.
    shape, not a mismatch). Provenance seeds versus the standing bare-name
    ruling. Quarantined and refused files are outside the staging tree.
    Backups exist under the `/tmp/phase1-*` roots the run claimed. The
-   manifest is the freshest mint over the staged tree.
+   manifest is the freshest mint over the staged tree. When the dispatch
+   audits a signed manifest, run `run verify-seal --manifest <file>` (the
+   fence's read-only exception) and require exit 0 with its approved and
+   decision counts matching the manifest you read; an unsigned pre-sign
+   audit proceeds on the manifest as data and the seal check belongs to
+   the signed-manifest pass (CQ 5.x: the verb verifies the seal, never a
+   hand simulation).
 3. **Phase 2, post-import.** Approved versus imported ID sets, both
    directions; `import.imported_id` populated for every approved file;
    `#source` and `#audience` match the manifest's provenance and the house
    default; decisions consumed, none left open; the verb's refusal and
-   rollback lines accounted for; the validator run from the library root
+   rollback lines accounted for; run `run verify-seal --manifest <file>`
+   (exit 0 expected) and audit the manifest's committed `.receipt.json`
+   beside it rather than inferring from the manifest alone: the
+   receipt's library UUID names the target library, every approved file
+   carries its book UUID and installed format digest in the receipt, and
+   the reviewed-versus-installed format outcomes agree with the manifest
+   (CQ 5.x); the validator run from the library root
    with its allowlist caveat stated; the batch record exists beside the
    manifest and claims true things about the files.
 4. **Phase 3.** Pre-flight: first the transaction-plan setter diff
