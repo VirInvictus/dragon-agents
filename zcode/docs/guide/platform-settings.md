@@ -123,17 +123,19 @@ page plus one practitioner knowledge base, read 2026-12-19):
 - **Upgrade versus renewal is asymmetric**: upgrading refreshes
   points immediately; a renewal does not reset the cycle.
 
-## Promotions (dated 2026-12-19)
+## Promotions (dated 2026-12-26)
 
 Promotions are the largest short-term swing in the credit math, so
 they are recorded with their dates:
 
-- **Flash half-credit promo, 2026-11-24 through 2026-12-24**
-  (first-party dates on the official overview page): Flash
-  multipliers run 1.15 / 0.28 / 4 live, rendered struck above the
-  standing 2.3 / 0.56 / 8. Whether the December 24 reversion is
-  automatic or a manual table edit is not published; the re-check is
-  scheduled for December 24-25.
+- **Flash half-credit promo, 2026-11-24 through 2027-01-31**
+  (first-party dates on the official overview page; re-read 2026-12-26
+  found the window extended past the originally recorded December 24
+  end): Flash multipliers run 1.15 / 0.28 / 4 live, rendered struck
+  above the standing 2.3 / 0.56 / 8. The window has moved once
+  already, so treat the January 31 end as provisional; whether the
+  eventual reversion is automatic or a manual table edit is still not
+  published.
 - **Weekend Build and AutoClaw perk rounds** are recurring free-quota
   events (Start Plan allowances like 3M GLM-5.4 plus 5M Flash per day
   appeared in the recorded rounds).

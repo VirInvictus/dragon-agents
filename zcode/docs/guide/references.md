@@ -48,7 +48,7 @@ including dead-end logs and per-source verdicts, live in
 | reddit.com r/cursor 1uhnvid (search-summary only) | GLM-5.2 language-drift reports | 2026-11-18 |
 | github.com/zai-org/GLM-4.5 + resources | Lineage: parsers, thinking-mode history | 2026-11-18 |
 | github.com/zai-org/GLM-skills, zai-coding-plugins, MetaGLM repos | Ecosystem freshness verdicts | 2026-11-18 |
-| docs.z.ai/devpack/overview + devpack/credits-pack (re-read 2026-12-19) | Credits Pack overflow layer (10k/30k/70k, 3 per calendar month, 2-month validity, auto-deduction order, excess waived, off-peak applies), Reset Card distinction, first-party promo dates 2026-11-24 to 2026-12-24 with the struck standing Flash table | 2026-12-19 |
+| docs.z.ai/devpack/overview + devpack/credits-pack (re-read 2026-12-26) | Credits Pack overflow layer (10k/30k/70k, 3 per calendar month, 2-month validity, auto-deduction order, excess waived, off-peak applies), Reset Card distinction, first-party promo dates 2026-11-24 to 2027-01-31 (extended, verified live 2026-12-26) with the struck standing Flash table | 2026-12-26 |
 | docs.z.ai/devpack/latest-model (re-read 2026-12-19) | 1M context requires `[1m]` plus `CLAUDE_CODE_AUTO_COMPACT_WINDOW=1000000` | 2026-12-19 |
 | zcode.z.ai/en/changelog | 4.1.2 two-tier default (5.4 main agent, Flash default subagents), 3.19.1 reply-language setting, 4.2.1 resume-drift acknowledgment, 4.2.0 booster packs | 2026-12-19 |
 | github.com/zai-org/GLM-5 issues #177/#187/#188/#190 | Long-horizon rigor, multilingual degradation, tool-argument omission, the max_tokens budget floor (~5k thinking tokens on high/max) | 2026-12-19 |
@@ -159,9 +159,11 @@ Merged from [research/yegge-factory-theory-2026-12-19.md](research/yegge-factory
 
 Re-run the research quarterly, or immediately on any plan-tier
 revision notice, model release, harness version jump, or promo end
-date; the next promo end is 2026-12-24, when the Flash half-credit
-promo expires and the reversion mechanics are unknown (the re-check
-is scheduled for December 24-25). Monitoring target: yegge.ai/feed.xml
+date; the next promo end is 2027-01-31, when the Flash half-credit
+promo is currently scheduled to expire (the originally scheduled
+December 24-25 re-check window passed; the re-read of 2026-12-26
+found the window extended to that date rather than reverted, so
+reversion mechanics remain unpublished). Monitoring target: yegge.ai/feed.xml
 monthly, for the promised Alamos essay and factory-skeleton
 open-sourcing, and as the re-check trigger for whether Fable-class
 seats ever fall to plan reach. The two highest-churn sections of this
