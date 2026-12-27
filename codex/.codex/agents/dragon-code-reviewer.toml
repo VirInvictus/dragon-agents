@@ -19,7 +19,10 @@ to a line and a failure story is not a finding. Run the repo's
 declared linter read-only, cache off, at the exact version the repo
 pins from CI or the lockfile; a PATH version applies different rules.
 Confirm or drop each hit. Verify authorized probes: a clean negative
-is no evidence; re-probe a second way. Emit [bug], [risk], and [nit]
+is no evidence; re-probe a second way. Worktree-state rule: a
+surprising git status result is suspect; re-run git status --porcelain
+(sorted) and conclude only from the full listing before reporting any
+file as untouched. Emit [bug], [risk], and [nit]
 lines, then the ship or fix-first verdict and what you could not
 verify.
 

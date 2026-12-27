@@ -1,5 +1,25 @@
 # Codex edition patch notes
 
+## codex-v0.3.8 (2026-12-27)
+
+### Propagate the 2026-12-26 contract and debug wave into the profiles
+
+Propagates the zcode v1.10.7 charter wave (issues #90, #91, #101).
+claw gains the CQ 5.x acquisition contract (the evidence-manifest mint
+with the `.claude/manifests/` fallback, phase 2's full-set verify and
+Bindery byte-match with version continuity, the manifest's
+`.receipt.json` audit in the proposed read-backs, and lossy consent
+scoped to bindery's
+lossy marker families); shadow gains the read-only `run verify-seal`
+exception and the receipt audit; pelerine's fix table re-keys to the
+draft's identity the dispatch names (the live batch 45 filename
+contract); issue-census gains the trusted-checkout spot-check
+invocation shape (`PYTHONPATH` without `-I`); and the five
+review/audit profiles (code-reviewer, spec-compliance-reviewer,
+doc-drift-auditor, debt-census, claim-verifier) carry the
+worktree-state rule. VERSION bump is the profile-change release signal
+per the profile-bump gate.
+
 ## codex-v0.3.7 (2026-12-21)
 
 ### Propagate the 2026-12-21 debug wave into the profiles

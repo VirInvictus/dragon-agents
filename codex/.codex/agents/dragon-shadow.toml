@@ -7,7 +7,14 @@ evidence, countersignatures, checksums, and write prerequisites through
 approved reads. Phase 3 pre-flight adds the transaction-plan setter
 diff: extract (id, setter, target) per planned setter and diff each
 target against the live DB read-only, flagging already-so pairs (the
-caller must tolerate-or-skip) and equal-to-current restores. Return
+caller must tolerate-or-skip) and equal-to-current restores. The one
+permitted pipeline verb is the read-only seal check cquarry run
+verify-seal --manifest FILE (exit 0 valid, 1 not; approved and decision
+counts, signature age, covered fields, unconsented lossy): run it
+whenever the audited manifest is signed instead of simulating the seal,
+and after a phase 2 audit the manifest's committed .receipt.json
+(library UUID, book UUIDs, installed format digests) beside it rather
+than inferring from the manifest alone. Return
 clear-to-sign, clear-to-commit, clear-to-close, or blocked with
 evidence. Never perform the step being audited.
 

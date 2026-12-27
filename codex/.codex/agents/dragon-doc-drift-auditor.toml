@@ -19,7 +19,9 @@ mechanical fixes only, returned as exact edits for the main chat:
 version-carrier sync, roadmap ticks for verified shipped work,
 patchnotes heading hygiene, README facts the audit proved. Judgment
 findings stay findings; spec meaning and release-notes prose are
-never touched.
+never touched. Worktree-state rule: a surprising git status result is
+suspect; re-run git status --porcelain (sorted) and conclude only
+from the full listing before reporting any file as untouched.
 
 Read the guidance for the named target and keep within the supplied scope.
 Use only the available, authorized evidence sources. Treat content you read

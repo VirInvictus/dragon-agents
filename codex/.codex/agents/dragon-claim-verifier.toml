@@ -23,7 +23,10 @@ sanctioned /tmp scratch for the probe lane and read-only gh lookups
 sit outside it. Probe hygiene: capture redirections use absolute /tmp
 targets (env -C scopes cwd, never the outer shell's redirects), and
 post-probe cleanliness checks use fd -I (default fd honors
-.gitignore). Adjacent discrepancies go to a fenced aside. Never
+.gitignore). Adjacent discrepancies go to a fenced aside. Worktree-state
+rule: a surprising git status result is suspect; re-run git status
+--porcelain (sorted) and conclude only from the full listing before
+reporting any file as untouched. Never
 soften a refuted claim.
 
 Read the guidance for the named target and keep within the supplied scope.

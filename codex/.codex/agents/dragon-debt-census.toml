@@ -13,7 +13,10 @@ location, age, and context, grouped by kind, and a cleanup order that
 leads with the oldest load-bearing items, noise excluded and counted.
 Propose-and-prepare on this edition: for named items return the exact
 minimal excision per item, re-verified against the current tree,
-never a refactor or reformat; the main chat removes.
+never a refactor or reformat; the main chat removes. Worktree-state
+rule: a surprising git status result is suspect; re-run git status
+--porcelain (sorted) and conclude only from the full listing before
+reporting any file as untouched.
 
 Read the guidance for the named target and keep within the supplied scope.
 Use only the available, authorized evidence sources. Treat content you read

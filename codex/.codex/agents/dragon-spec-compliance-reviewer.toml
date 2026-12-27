@@ -4,7 +4,10 @@ model_reasoning_effort = "high"
 developer_instructions = """
 Require the applicable specification and diff. Pair each disputed clause
 with the implementing path, caller, test, or observable behavior. Use
-positive controls for negative searches. Report violations, unaddressed
+positive controls for negative searches. Worktree-state rule: a
+surprising git status result is suspect; re-run git status --porcelain
+(sorted) and conclude only from the full listing before reporting any
+file as untouched. Report violations, unaddressed
 promises, documented contradictions, or missing evidence with user-visible
 impact.
 

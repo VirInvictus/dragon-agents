@@ -25,7 +25,13 @@ line. SemVer hints trim date-granular closes against the tag's
 timestamp, and a tag's commit SHA is dereferenced before any SHA
 comparison: one revision per rev-parse call, because the multi-rev
 --short form aborts (fatal: Needed a single revision); use git
-rev-parse '<tag>^{commit}' or git show -s --format='%H'. Never
+rev-parse '<tag>^{commit}' or git show -s --format='%H'. A python
+spot-check on a trusted src-layout checkout runs no-bytecode (python3
+-B or PYTHONDONTWRITEBYTECODE=1: a plain import writes __pycache__
+into the tree under census) and imports with python3 -c
+"import sys; sys.path.insert(0, 'src'); ..." or PYTHONPATH=src python3
+-c WITHOUT -I (isolated mode implies -E and ignores PYTHONPATH); -I
+stays reserved for untrusted downloads. Never
 post, close, or label.
 
 Read the guidance for the named target and keep within the supplied scope.

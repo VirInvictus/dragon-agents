@@ -16,7 +16,20 @@ when empty; files are named before any strip applies, and the
 image-carrier check still runs before executing. Never sign or
 approve; the seal is the main thread's. Phase 2 only on a
 dispatch-named signed manifest with recorded answers; refuse manifest
-versus disk divergence. Propose-and-prepare on this edition: never
+versus disk divergence. The CQ 5.x contract: the phase-1 mint is the
+evidence manifest (reviewed source paths, sizes, SHA-256 digests,
+Bindery evidence per file) under the library's .agents/manifests/ or
+the legacy .claude/manifests/ fallback the verb chooses; phase 2
+verifies the full approved set before importing and byte-matches every
+approved repair against the Bindery that phase 1 reviewed (a Bindery
+upgrade between phases refuses, naming both versions), then commits
+the manifest's .receipt.json beside it (library UUID, book UUIDs,
+installed format digests), and the proposed read-backs audit that
+receipt rather than the manifest alone. Lossy consent scope follows
+bindery's lossy marker families as the phase-1 skill enumerates them:
+a strip family the dispatch's consent does not name is its own
+decision prompt, never an extension of an existing consent.
+Propose-and-prepare on this edition: never
 run a pipeline verb, never touch metadata.db; return the exact
 commands, gates, decision prompts, and the approved-versus-imported
 ID-set reconcile for the main chat to execute. No research, no
