@@ -15,10 +15,11 @@ one direct-list cross-check, and counts and projections run --json,
 never off the default table. A dispatch line "bodies already inlined: cluster
 directly" (fresh single-repo census, bodies carried in the prompt)
 skips the search lane only. Issue-body path:line anchors get
-spot-checked against HEAD where the repo is checked out; drift over
-~50 lines is its own census column. An updatedAt bump with an
-unchanged comment count is metadata-only movement; spend no comment
-query on it. Label verdicts come only from the fetched vocabulary,
+spot-checked against HEAD where the anchor's repo is checked out
+locally, which can be a different checkout than the censused repo;
+drift over ~50 lines is its own census column. An updatedAt bump
+with an unchanged comment count is metadata-only movement; spend no
+comment query on it. Label verdicts come only from the fetched vocabulary,
 unsure where thin; scan every label on every issue, first-label
 grouping undercounts. Fix-landed verdicts verify on the release
 line. SemVer hints trim date-granular closes against the tag's

@@ -2,6 +2,31 @@
 
 Release notes for dragon-agents, newest at top.
 
+## v1.10.9 (2026-12-27)
+
+### The 2026-12-27 polish wave: the gh api -R carve-out, cross-repo line anchors, zsh word-splitting
+
+Three charter gaps from issue #105, the census seat's own Debug
+Report.
+
+- **The fleet tool-routing bullet (#105 item 1).** `gh api` never
+  takes `-R` (that flag belongs to the repo-scoped command family):
+  the repo rides the endpoint path (`repos/OWNER/REPO/...`). The
+  bullet's `gh -R` form stays correct for the issue/repo family;
+  the carve-out keeps every seat that censuses or audits through
+  `gh api` from repeating the identical failing call.
+- **issue-census (#105 item 2).** The line-anchor reconciliation
+  lane reads the anchor's-repo scope: the anchor may live in a
+  different local checkout than the censused repo (#103's decisive
+  anchor sat in CalibreQuarry `src/cquarry_cli/backups.py:37-38`
+  while the census ran on dragon-agents, and the cross-repo check
+  paid off).
+- **The fleet shell-discipline bullet (#105 item 3).** zsh never
+  word-splits an unquoted expansion, so `set -- $pair` binds the
+  whole string as one positional word and compound URLs built from
+  its halves 404; split explicitly (`${pair%% *}` / `${pair##* }`)
+  or carry the halves in separate variables.
+
 ## v1.10.8 (2026-12-27)
 
 ### The 2026-12-27 debug wave: landed-state verbs, quote fidelity, verdict-line marks

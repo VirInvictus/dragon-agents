@@ -20,6 +20,17 @@
 # wave and so lacked lines until now. A future wave that changes
 # one of these charters beyond a shared fleet bullet must remove
 # its line and propagate.
+#
+# 2026-12-27 wave (zcode v1.10.9 / codex-v0.3.10): the shared fleet
+# tool-routing bullet gained the gh api -R carve-out and the
+# shell-discipline bullet gained the zsh word-splitting rule
+# (issue #105 items 1 and 3); no codex profile carries either fleet
+# bullet, so the charter changes are wording-only on the codex
+# side. issue-census is no longer acked: its charter changed beyond
+# the fleet bullets (the line-anchor lane's anchor's-repo scope,
+# #105 item 2) and its profile was propagated in the same wave. A
+# future wave that changes one of these charters beyond a shared
+# fleet bullet must remove its line and propagate.
 assay
 cascade-checker
 charter-architect
@@ -37,7 +48,6 @@ duplication-scout
 fleet-sync-auditor
 git-archaeologist
 imprint
-issue-census
 latro
 ledger-analyst
 librarian

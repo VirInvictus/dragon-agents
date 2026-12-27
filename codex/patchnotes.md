@@ -1,5 +1,17 @@
 # Codex edition patch notes
 
+## codex-v0.3.10 (2026-12-27)
+
+### Propagate the cross-repo line-anchor lane into the profiles
+
+Propagates the zcode v1.10.9 line-anchor scope fix (issue #105,
+item 2): issue-census's profile reads the anchor's-repo scope, so
+an anchor can be reconciled in a different local checkout than the
+censused repo. The zcode-side fleet-bullet amendments (the `gh api`
+`-R` carve-out, the zsh word-splitting rule) have no profile
+counterpart: the codex profiles carry neither fleet bullet. VERSION
+bump is the profile-change release signal per the profile-bump gate.
+
 ## codex-v0.3.9 (2026-12-27)
 
 ### Propagate the 2026-12-27 debug wave into the profiles
