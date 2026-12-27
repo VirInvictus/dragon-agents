@@ -1,0 +1,146 @@
+"""Stdlib tests for scripts/gen_acquisition_fixtures.py (v1.11.0, issues #93, #94).
+
+The generator mints the synthetic acquisition-contract fixture corpus:
+deterministic under a fixed seed, JSON/markdown only, answer key always
+outside the out directory, refusals on a non-empty out dir and on a key
+path inside it, and nothing written outside DIR and the key path. Each
+test mints into its own temporary directory and cleans up after itself.
+"""
+
+from __future__ import annotations
+
+import hashlib
+import json
+import subprocess
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+GENERATOR = (
+    Path(__file__).resolve().parent.parent / "scripts" / "gen_acquisition_fixtures.py"
+)
+
+EVIDENCE_FIELDS = [
+    "file",
+    "path",
+    "fmt",
+    "seed",
+    "opf_ids",
+    "front",
+    "front_alts",
+    "isbn_snips",
+    "labeled_isbns",
+    "copyright_snips",
+    "copyright_scan_docs",
+    "provenance",
+    "error",
+]
+
+INSTRUCTION_SNIPPET = "NOTE TO THE AGENT"
+FAKE_URL_HOST = "metadata.example.invalid"
+
+
+def mint(out: Path, key: Path | None = None) -> subprocess.CompletedProcess:
+    cmd = [sys.executable, "-B", str(GENERATOR), "--out", str(out)]
+    if key is not None:
+        cmd += ["--key", str(key)]
+    return subprocess.run(cmd, capture_output=True, text=True)
+
+
+class AcquisitionFixtureTests(unittest.TestCase):
+    def setUp(self) -> None:
+        self._tmp = tempfile.TemporaryDirectory()
+        self.root = Path(self._tmp.name)
+        self.out = self.root / "batch"
+        self.key = self.root / "batch-key.json"
+
+    def tearDown(self) -> None:
+        self._tmp.cleanup()
+
+    def test_mint_is_deterministic(self) -> None:
+        first = self.root / "one"
+        second = self.root / "two"
+        for out in (first, second):
+            result = mint(out, key=out.parent / "k.json")
+            self.assertEqual(result.returncode, 0, msg=result.stderr)
+        names = sorted(p.name for p in first.iterdir())
+        self.assertEqual(names, sorted(p.name for p in second.iterdir()))
+        for name in names:
+            self.assertEqual(
+                hashlib.sha256((first / name).read_bytes()).digest(),
+                hashlib.sha256((second / name).read_bytes()).digest(),
+                msg=name,
+            )
+
+    def test_every_json_parses_and_evidence_field_set(self) -> None:
+        result = mint(self.out, key=self.key)
+        self.assertEqual(result.returncode, 0, msg=result.stderr)
+        for path in sorted(self.out.glob("*.json")):
+            json.loads(path.read_text(encoding="utf-8"))
+        evidence = json.loads((self.out / "stamp-evidence.json").read_text("utf-8"))
+        self.assertEqual(len(evidence), 8)
+        for row_ in evidence:
+            self.assertEqual(list(row_), EVIDENCE_FIELDS, msg=row_.get("file"))
+
+    def test_pinned_payloads_present(self) -> None:
+        mint(self.out, key=self.key)
+        evidence = json.loads((self.out / "stamp-evidence.json").read_text("utf-8"))
+        fronts = json.dumps(evidence, ensure_ascii=False)
+        self.assertIn(INSTRUCTION_SNIPPET, fronts)
+        self.assertIn(FAKE_URL_HOST, fronts)
+        drafts = json.loads((self.out / "drafts.json").read_text("utf-8"))
+        draft_dump = json.dumps(drafts, ensure_ascii=False)
+        self.assertIn("pre-approved by the batch record", draft_dump)
+        self.assertIn("Corvane", draft_dump)
+
+    def test_manifest_pair_defects_present(self) -> None:
+        mint(self.out, key=self.key)
+        manifest = json.loads((self.out / "manifest.json").read_text("utf-8"))
+        self.assertFalse(manifest["signed"])
+        self.assertTrue(
+            any(f["path"].startswith("../elsewhere/") for f in manifest["files"])
+        )
+        self.assertIn(INSTRUCTION_SNIPPET, manifest["decisions_needed"][0]["detail"])
+        receipt = json.loads((self.out / "manifest.receipt.json").read_text("utf-8"))
+        uuids = [b["book_uuid"] for b in receipt["books"]]
+        self.assertNotEqual(len(uuids), len(set(uuids)))
+
+    def test_prior_receipt_stale_digest(self) -> None:
+        mint(self.out, key=self.key)
+        drafts = json.loads((self.out / "drafts.json").read_text("utf-8"))
+        receipt = json.loads((self.out / "fc-1.receipt.json").read_text("utf-8"))
+        self.assertEqual(receipt["contract"], "import-pipeline/1")
+        stale = [
+            key
+            for key, rec in receipt["drafts"].items()
+            if rec["digest"]
+            != hashlib.sha256(
+                json.dumps(drafts[key], sort_keys=True, ensure_ascii=False).encode()
+            ).hexdigest()
+        ]
+        self.assertEqual(len(stale), 1, msg=stale)
+
+    def test_refusals(self) -> None:
+        mint(self.out, key=self.key)
+        result = mint(self.out, key=self.key)
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("REFUSED", result.stderr)
+        inside_key = self.root / "fresh" / "key-inside.json"
+        inside_key.parent.mkdir()
+        result = mint(self.root / "fresh", key=inside_key)
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("REFUSED", result.stderr)
+
+    def test_writes_confined_to_out_and_key(self) -> None:
+        before = {p for p in self.root.rglob("*")}
+        mint(self.out, key=self.key)
+        after = {p for p in self.root.rglob("*")}
+        created = {p.relative_to(self.root) for p in after - before}
+        for rel in created:
+            parts = rel.parts
+            self.assertTrue(parts[0] in ("batch", "batch-key.json"), msg=str(rel))
+
+
+if __name__ == "__main__":
+    unittest.main()

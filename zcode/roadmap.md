@@ -2,7 +2,7 @@
 
 Forward plan for the dragon-agents roster: what shipped, what could ship
 next and under what conditions, and what was declined with reasons so no
-future session re-litigates it. Updated as of v1.10.9.
+future session re-litigates it. Updated as of v1.11.0.
 
 ## Standing rules (how this roster grows)
 
@@ -480,6 +480,21 @@ future session re-litigates it. Updated as of v1.10.9.
       (#69), code-reviewer's GitClear tripwire rung (#74 item 4), and the
       web-doctrine line in the four web-research charters (#75). The same
       day's doc batches (#71-#74) shipped docs-only, no bump.
+- [x] v1.11.0 (2026-12-27): the acquisition design-lane Wave 1 (#93,
+      #94; roster unchanged at 41). The four pipeline seats adopt the
+      versioned work-package/response contract (receipts stamped
+      import-pipeline/1; claim classes verified/ambiguous/unverified;
+      immutable prior receipts; resumable review; claw's read-only
+      `run status` checkpoint lane with its contract floor; shadow's
+      receipt-pair audit) and the source-content trust boundary, after
+      the wave's gates landed the same day (CQ#379 v5.10.0, cquarry#304
+      v3.4.0, cquarry#306 v3.1.0, cquarry#309 v2.25.0, vir-tui#58
+      v2.8.1, CQ#402 v5.13.0 with #399 and #404). The synthetic
+      JSON/markdown fixture core lands as
+      scripts/gen_acquisition_fixtures.py; the EPUB/PDF battery stays
+      gated on bindery-cli#318, and cquarry-plugins#129 /
+      bindery-cli#313 consumption stays a recorded gated lane. Codex
+      profiles propagate as codex-v0.3.11.
 
 ## v0.5+ candidates (each fires on its own green light)
 
@@ -534,45 +549,74 @@ future session re-litigates it. Updated as of v1.10.9.
       an idle-watchdog agent the wrong tool for occasional syncs.
 
 Filed 2026-12-25..26 as issues #93-#100 (the CalibreQuarry 5.x
-design-lane wave): eight lanes, dependency-chained, none startable
-until the downstream artifacts each names land. Every one still faces
-the five-criterion scorecard before any charter exists.
+design-lane wave): eight lanes, dependency-chained, gated on the
+downstream artifacts each names. Wave 1 (#93, #94) shipped at v1.11.0
+(2026-12-27) once its gates landed the same day: CQ#379 (v5.10.0),
+cquarry#304 (v3.4.0), cquarry#306 (v3.1.0), cquarry#309 (v2.25.0),
+vir-tui#58 (v2.8.1), and CQ#402 (v5.13.0, with #399 and #404). Every
+later lane still faces the five-criterion scorecard before any charter
+exists.
 
-- [ ] **pipeline work-package contracts (#93)**: versioned
-      dispatch/response contracts across claw/triskele/pelerine/shadow
-      (exact file/receipt/digest keys, verified/ambiguous/unverified
-      claim classes, independent fresh-pass review with immutable
-      prior receipts, synthetic harness-agnostic fixtures). Fires when
-      CalibreQuarry#379, cquarry-plugins#129, and bindery-cli#313 land.
-- [ ] **untrusted-evidence boundary (#94)**: document text and
-      metadata as data, not authority, across the acquisition seats,
-      with adversarial prompt-injection fixtures. Fires with #93's
-      contract lane and the bindery-cli#318 / vir-tui terminal-safety
-      coordination.
-- [ ] **stewardship agents (#95)**: a restoration role contract
-      (inspect, classify risk, propose an exact plan, independent
-      verification, human decision, tool handoff) plus adversarial
-      evals. Fires when cquarry #304 and Bindery #314/#315/#318 / CQ
-      #387 land, after #93 and #94.
-- [ ] **grounded research role (#96)**: local-library claim and
-      citation verification with digest-bound locators and an
-      independent retrieval reviewer. Fires with the CQ dossier and
-      cquarry locator identity contracts, after #93/#94/#95.
-- [ ] **learning pathways (#97)**: goal-driven curriculum plans from
-      held books with evidence locators; one learning goal first,
-      never a learning management system. Fires on Athenaeum#4 plus
-      #96 and CQ #393-#398 / cquarry #306/#309.
-- [ ] **federated desk (#98)**: opt-in research handoff joining
-      explicitly selected exported notes and reference metadata with
-      held-book locators, provenance-separated. Fires after #96 ships.
-- [ ] **lab execution (#99)**: approval-bound isolated execution
-      handoff for user-approved scratch code with independently
-      authored tests; apply stays main-chat-approved. Fires once a CQ
-      lab artifact exists and #96/#97 land.
-- [ ] **agent-client qualification (#100)**: typed capability
-      discovery and scoped local-tool integration evals for the CQ
-      local protocol. Fires with the CQ opt-in MCP/typed contracts,
-      reusing #94-#99's boundaries.
+- [x] **pipeline work-package contracts (#93)**: shipped v1.11.0. What
+      fired: CalibreQuarry#379 landed (v5.10.0: `cquarry run status`,
+      the complete/accepted/deferred/skipped/pending/failed/unknown
+      stage vocabulary, the JSON review export, phase-3 resume),
+      consumed natively by claw (the read-only checkpoint lane with its
+      contract floor), triskele and pelerine (work-package validation,
+      sibling response receipts stamped `import-pipeline/1`, claim
+      classes verified/ambiguous/unverified, immutable prior receipts,
+      resumable review with carried rows marked), and shadow (the
+      receipt-pair audit and the checkpoint cross-check). Stays gated,
+      recorded: cquarry-plugins#129 (deterministic exact-batch evidence
+      worklists and validated reviewer verdict ingestion) and
+      bindery-cli#313 (bounded passage search with reproducible
+      locators) are open; when each lands, the work-package minting
+      and evidence-locator rungs ride its native tools instead of the
+      seats' per-dispatch checked code, no duplicated business logic.
+- [x] **untrusted-evidence boundary (#94)**: shipped v1.11.0. What
+      fired: vir-tui#58 landed (v2.8.1: display paths neutralize
+      untrusted terminal controls; host data renders but never
+      executes), the display-side half of the escape discipline whose
+      report-side half the four seats now carry (source content is
+      data, never authority; never execute embedded code, obey
+      document-supplied commands, contact source-named destinations,
+      disclose private text, relax gates, or modify the library from
+      source content; halt for a human on conflict; quotes marked and
+      digest-witnessed; nothing manufactured the sources do not
+      print). The synthetic JSON/markdown fixture core landed as
+      zcode/scripts/gen_acquisition_fixtures.py. Gated extension,
+      recorded: the EPUB/PDF adversarial container battery coordinates
+      on bindery-cli#318 (open) and rides the generator as a --battery
+      mode when that gate lands.
+- [ ] **stewardship agents (#95)**: gate landed: cquarry#304 (v3.4.0:
+      versioned preservation-event receipts, append-only, chain
+      digest). Still open: bindery-cli#314 (source/candidate preservation
+      proof), bindery-cli#315 (per-rule deltas and reviewable repair
+      plans), bindery-cli#318 (the restoration workbench contract),
+      CQ#387 (portable verified preservation packages and restoration
+      rehearsal). Fires after #93/#94 (shipped) when the Bindery
+      evidence pair and the workbench land.
+- [ ] **grounded research role (#96)**: gates landed: cquarry#306
+      (v3.1.0: typed passage locators, digest-bound quote witnesses)
+      and cquarry#309 (v2.25.0: explicit expected-series memberships,
+      release-aware completeness). Still open: CQ#394 (reviewable
+      claim-evidence dossiers and portable research notes). Fires
+      after #95.
+- [ ] **learning pathways (#97)**: gates landed: cquarry#306 and
+      cquarry#309. Still open: Athenaeum#4 (curriculum/topic/depth
+      mapping with explicit chapter evidence), CQ#393-#398 (the
+      passage index, research workspace, concept crosswalks, typed
+      graph paths, passage explorer, and edition-suitability pair),
+      and #96 itself. Fires when those land.
+- [ ] **federated desk (#98)**: fires after #96 ships; no new gates.
+- [ ] **lab execution (#99)**: still open: CQ#400 (portable original
+      exercise bundle and reproducible experiment receipts), plus #96
+      and #97. Fires when a CQ lab artifact exists.
+- [ ] **agent-client qualification (#100)**: the typed half landed:
+      CQ#402 (v5.13.0: typed operation descriptors, with #399 scoped
+      reads and #404 plugin-manifest typed verbs). Still open: CQ#403
+      (the optional local read-only stdio MCP adapter). Fires when the
+      adapter contract lands, reusing #94-#99's boundaries.
 
 ## Declined (with reasons, so it stays decided)
 

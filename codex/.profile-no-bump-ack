@@ -31,13 +31,19 @@
 # #105 item 2) and its profile was propagated in the same wave. A
 # future wave that changes one of these charters beyond a shared
 # fleet bullet must remove its line and propagate.
+#
+# 2026-12-27 wave (zcode v1.11.0 / codex-v0.3.11): the acquisition
+# contract wave (issues #93, #94) changed all four pipeline charters
+# beyond fleet bullets and all four profiles were propagated in the
+# same wave, so their ack lines are removed. A future wave that
+# changes one of these charters without propagating must re-add its
+# line here with a dated comment.
 assay
 cascade-checker
 charter-architect
 ci-posture-auditor
 ci-triage
 claim-verifier
-claw
 code-reviewer
 data-analyst
 debt-census
@@ -52,7 +58,6 @@ latro
 ledger-analyst
 librarian
 music-archivist
-pelerine
 pixel-judge
 release-auditor
 release-executor
@@ -60,14 +65,12 @@ repo-cartographer
 repo-marketer
 schedule-analyst
 security-auditor
-shadow
 slop-reader
 spec-compliance-reviewer
 stock-broker
 subscription-watchdog
 syshealth-auditor
 test-gap-analyst
-triskele
 upstream-triage
 vault-archivist
 workspace-sentinel

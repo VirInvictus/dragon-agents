@@ -22,6 +22,15 @@ tracks the separate marketplace plugin.
   dereference rule.
 - `codex-v0.3.7`, 2026-12-21. Propagate the 2026-12-21 debug wave into the
   profiles.
+- `codex-v0.3.8`, 2026-12-27. Propagate the CQ 5.x contract and debug wave
+  (claw, shadow, pelerine, issue-census, five review profiles).
+- `codex-v0.3.9`, 2026-12-27. Propagate the 2026-12-27 debug wave
+  (release-auditor, slop-reader, claim-verifier).
+- `codex-v0.3.10`, 2026-12-27. Propagate the cross-repo line-anchor lane
+  into issue-census.
+- `codex-v0.3.11`, 2026-12-27. Propagate the acquisition contract wave:
+  work-package and response contracts plus the source-content trust
+  boundary on all four pipeline profiles.
 
 ## Open
 

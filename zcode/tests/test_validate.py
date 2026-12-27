@@ -580,5 +580,79 @@ class QuietModeTests(unittest.TestCase):
         validate.failures.clear()
 
 
+class AcquisitionPinsLiveTests(unittest.TestCase):
+    """The v1.11.0 acquisition-contract pins read green on the live tree.
+
+    Same shape as QuietModeTests: the real validator as a subprocess
+    against the live tree, read-only. These go green exactly when the
+    wave's charter clauses land.
+    """
+
+    def run_validator(self) -> subprocess.CompletedProcess:
+        script = Path(__file__).resolve().parent.parent / "scripts" / "validate.py"
+        return subprocess.run(
+            [sys.executable, "-B", str(script)],
+            capture_output=True,
+            text=True,
+        )
+
+    def assert_pin(self, output: str, label: str) -> None:
+        self.assertIn(f"[ok  ] {label}", output, msg=output)
+
+    def test_trust_boundary_pins(self) -> None:
+        result = self.run_validator()
+        self.assertEqual(result.returncode, 0, msg=result.stdout)
+        for seat in ("claw", "triskele", "pelerine", "shadow"):
+            self.assert_pin(
+                result.stdout,
+                f"{seat}: charter carries the source-content trust boundary",
+            )
+
+    def test_claw_pins(self) -> None:
+        result = self.run_validator()
+        self.assertEqual(result.returncode, 0, msg=result.stdout)
+        self.assert_pin(
+            result.stdout, "claw: charter carries the work-package contract"
+        )
+        self.assert_pin(
+            result.stdout, "claw: charter carries the read-only checkpoint surface"
+        )
+
+    def test_triskele_pins(self) -> None:
+        result = self.run_validator()
+        self.assertEqual(result.returncode, 0, msg=result.stdout)
+        self.assert_pin(
+            result.stdout, "triskele: charter carries the work-package contract"
+        )
+        self.assert_pin(
+            result.stdout, "triskele: charter pins the claim-class vocabulary"
+        )
+        self.assert_pin(
+            result.stdout, "triskele: charter pins the immutable-prior rule"
+        )
+
+    def test_pelerine_pins(self) -> None:
+        result = self.run_validator()
+        self.assertEqual(result.returncode, 0, msg=result.stdout)
+        self.assert_pin(
+            result.stdout, "pelerine: charter carries the receipt-and-priors contract"
+        )
+        self.assert_pin(
+            result.stdout, "pelerine: charter pins the key-rejection vocabulary"
+        )
+        self.assert_pin(result.stdout, "pelerine: charter pins the digest-binding rule")
+
+    def test_shadow_pins(self) -> None:
+        result = self.run_validator()
+        self.assertEqual(result.returncode, 0, msg=result.stdout)
+        self.assert_pin(
+            result.stdout, "shadow: charter carries the contract audit surface"
+        )
+        self.assert_pin(
+            result.stdout,
+            "shadow: charter carries the two read-only pipeline exceptions",
+        )
+
+
 if __name__ == "__main__":
     unittest.main()

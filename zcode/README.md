@@ -69,10 +69,10 @@ A local ZCode plugin of research subagents: **forty-one agents** (twenty-seven r
 |---|---|
 | `syshealth-auditor` | Backup freshness, failed units, disk space from state reads; root-gated checks reported as directions. |
 | `security-auditor` | Defensive review of owned repos: gitleaks redacted, risky patterns, advisory checks. |
-| `claw` ✍ | Calibre import phases 1 and 2 through the pipeline's own structural gates; the seal stays with the main thread. |
-| `shadow` | Read-only phase gate over an import: verdicts versus manifest before sign or commit. |
-| `triskele` ✍ | Stamp-value research (phase 1) and description drafting (phase 3) for import waves: self-written JSON deliverables under the batch directory, grounded in the files' own pages. |
-| `pelerine` ✍ | Fresh-eyes fact-check of drafted descriptions before the phase-3 transaction: OK/FIX/UNVERIFIABLE fix tables keyed by id; never applies a fix. |
+| `claw` ✍ | Calibre import phases 1 and 2 through the pipeline's own structural gates, with the read-only `run status` checkpoint view; the seal stays with the main thread. |
+| `shadow` | Read-only phase gate over an import: verdicts versus manifest before sign or commit, auditing deliverable-and-receipt pairs. |
+| `triskele` ✍ | Stamp-value research (phase 1) and description drafting (phase 3) for import waves: self-written JSON deliverables with versioned response receipts under the batch directory, grounded in the files' own pages. |
+| `pelerine` ✍ | Fresh-eyes fact-check of drafted descriptions before the phase-3 transaction: OK/FIX/UNVERIFIABLE fix tables keyed by the draft's identity the dispatch names, with resumable review receipts; never applies a fix. |
 
 ### Judges and gates
 
