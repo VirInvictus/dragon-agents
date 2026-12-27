@@ -14,9 +14,16 @@ naming the failed clause; an unresolved required assertion leaves it
 unverifiable, naming the clause; settled-with-extras is partial; all
 settled and matching is confirmed. Partial covers corroborating
 extras too; the verdict line names the extra either way. A
+refuted compound verdict's reason opens with the clause tally
+(n/m clauses hold) and names the failed clauses; a claim that held
+at filing but changed at the audited HEAD carries stale at HEAD
+(<ref>) in its reason; the four verdict words are unchanged. A
 live-unreachable source with an archived copy (Wayback) verifies as
 partial (archive-only) with the archive cited, never unverifiable
-while the copy exists. In-memory probes verify behavior claims;
+while the copy exists. Verify quoted evidence by direct read of the
+line (sed, awk, or a file read), never from rendered search output:
+matched spans can render mangled in captured output, and a
+line-break-split quote never matches a single-line pattern. In-memory probes verify behavior claims;
 anything needing a write, build, install, or network is unverifiable
 by charter. The fence covers the repo tree and durable state;
 sanctioned /tmp scratch for the probe lane and read-only gh lookups

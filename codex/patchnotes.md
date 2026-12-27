@@ -1,5 +1,20 @@
 # Codex edition patch notes
 
+## codex-v0.3.9 (2026-12-27)
+
+### Propagate the 2026-12-27 debug wave into the profiles
+
+Propagates the zcode v1.10.8 charter wave (issues #102-#104).
+release-auditor's profile names the landed-state git verbs (fetch,
+remote-tracking refs only; status; rev-parse; never checkout, reset,
+or stash); slop-reader and claim-verifier gain the quote-fidelity
+rule (quote from a direct read of the line, never from rendered
+search output; a line-break-split quote never matches a single-line
+pattern); claim-verifier adds the compound-verdict tally format
+(`(n/m clauses hold)`) and the `stale at HEAD (<ref>)` marker.
+VERSION bump is the profile-change release signal per the
+profile-bump gate.
+
 ## codex-v0.3.8 (2026-12-27)
 
 ### Propagate the 2026-12-26 contract and debug wave into the profiles

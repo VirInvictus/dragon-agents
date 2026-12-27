@@ -2,6 +2,40 @@
 
 Release notes for dragon-agents, newest at top.
 
+## v1.10.8 (2026-12-27)
+
+### The 2026-12-27 debug wave: landed-state verbs, quote fidelity, verdict-line marks
+
+Three charter gaps surfaced by the day's dispatches (issues
+#102-#104).
+
+- **release-auditor (#102).** The read-only command allowlist names
+  the landed-state verbs a landed-commit audit already requires:
+  `git status`, `git rev-parse`, and `git fetch` (remote-tracking
+  refs only; never checkout, reset, or stash). `log`/`diff`/`show`
+  were already allowed; the old list made a strict reading refuse
+  the fetch-and-compare shape the dispatch directed.
+- **slop-reader + claim-verifier (#103).** Rendered search output is
+  never verbatim-safe: rg matched spans can render mangled in
+  captured Bash output (observed live: `downloaded 62/76 files`
+  displayed as `downloaded n files`), so both seats quote only from
+  a direct read of the line (`sed -n`, `awk`, Read) with `grep -rn`
+  as the second locator, and a quote split across a line break never
+  matches a single-line pattern, so rg absence is not evidence of
+  absence (the issue's own anchor exists only across a line break).
+- **claim-verifier (#104).** Compound refuted verdicts carry the
+  clause tally in a fixed form (`(n/m clauses hold)`, failed
+  clauses named first), and a claim that held at filing but changed
+  at the audited HEAD carries `stale at HEAD (<ref>)`; the four
+  verdict words are unchanged, and both marks are verdict-line
+  furniture, not new vocabulary.
+- **codex.** The release-auditor, slop-reader, and claim-verifier
+  profiles carry the same three rules; released as codex-v0.3.9.
+- **In-window docs commits.** 91c7b50 records the #72 re-check (the
+  Flash half-credit promo window extended to 2027-01-31) in the
+  platform-settings and references guides; 1626ea5 adds the Vir
+  Invictus catalogue link to the README. Docs-only; no code change.
+
 ## v1.10.7 (2026-12-27)
 
 ### The pipeline seats adopt the CalibreQuarry 5.x acquisition contract
