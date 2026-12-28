@@ -1,14 +1,14 @@
 # First evals of the six Claude seats
 
-**Date:** 2026-12-27, Claude Code 2.1.358. Seats ran on Opus 5.6, with Sonnet 5.6
+**Date:** 2026-12-27, with reruns on 2026-12-28, Claude Code 2.1.358. Seats ran on Opus 5.6, with Sonnet 5.6
 as judge.
 
 **Question:** do the six seats beat handing the same request to an agent Claude
 Code already has?
 
 **Short answer:** they were not more accurate on these cases. They were cheaper,
-faster, and could not write. One run per case is too few to call the cost
-difference settled.
+faster, and could not write. Most cases have one run per arm, which is too few
+to call the cost difference settled.
 
 ## Method
 
@@ -19,7 +19,7 @@ matching seat every time. Without it, Claude chose `general-purpose` every time.
 
 ## Results
 
-One run per case and arm, 24 runs in all.
+First round: one run per case and arm, 24 runs in all.
 
 | | With the seats | `general-purpose` |
 | --- | ---: | ---: |
@@ -30,8 +30,11 @@ One run per case and arm, 24 runs in all.
 
 The one miss was `release-auditor-clean`. The seat reported that the notes were
 dated 20 December while the commit was dated 27 December. That was true: the
-fixture stamped commits with the current day. Fixture dates are now fixed, but
-the case has not been scored since, because the plan's usage limit was reached.
+fixture stamped commits with the current day.
+
+With fixture dates fixed, both `release-auditor` cases were rerun three times per
+arm. Every run passed in both arms. The seat averaged $0.30 and 39 seconds,
+against $0.41 and 58 seconds.
 
 ## Live checks
 
@@ -41,8 +44,9 @@ These ran on this repo with real `git` and `gh`, outside the eval runner.
   named the commit that fixed it.
 - `release-auditor` found that `codex-v0.3.11` holds GitHub's Latest slot, which
   this repo's rules reserve for ZCode. Checked by hand and true.
-- `issue-census` has not completed a live run: the first was stopped after 115
-  seconds, and the second hit the usage limit.
+- `issue-census` covered all 10 open issues in 155 seconds for $1.16. It found no
+  duplicates or fixed issues, sorted ready work from blocked work, and noticed
+  that this edition had no tag. Its findings were not checked by hand.
 - The hook blocked `touch` and a file redirect from a seat in `acceptEdits` and
   auto modes. The main session could still write.
 

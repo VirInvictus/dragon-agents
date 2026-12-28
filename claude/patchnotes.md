@@ -2,7 +2,7 @@
 
 Notes for the Claude Code edition, newest at top.
 
-## claude-v0.1.0 (2026-12-27): six read-only seats
+## claude-v0.1.0 (2026-12-28): six read-only seats
 
 The first Claude Code edition. It adds `issue-census`, `ci-triage`,
 `release-auditor`, `claim-verifier`, `spec-compliance-reviewer`, and
@@ -15,11 +15,11 @@ The first Claude Code edition. It adds `issue-census`, `ci-triage`,
   target repo's own rules. The plugin adds about 600 tokens to a session.
 - **Checks.** A validator rejects fields Claude Code would silently ignore. CI
   runs it with the hook and validator tests.
-- **Evals.** Twelve cases compare each seat with a built-in agent. In the first
-  round the seats passed 11 and the built-in agent passed 12, at a mean list
-  price of $0.28 against $0.37. The miss came from a fixture error that is fixed
-  but not yet rerun. See
-  [the results](docs/guide/research/seat-evals-2026-12-27.md).
+- **Evals.** Twelve cases compare each seat with a built-in agent. The seats were
+  no more accurate, but cost less: a mean list price of $0.28 against $0.37 in
+  the first round. One seat missed a case because of a fixture error, and passed
+  all six reruns after the fix. See
+  [the results](https://github.com/VirInvictus/dragon-agents/blob/main/claude/docs/guide/research/seat-evals-2026-12-27.md).
 
 Not included: `repo-cartographer` and `code-reviewer`. They will be added only if
 they beat Explore and `/code-review`.
