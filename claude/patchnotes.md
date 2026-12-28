@@ -2,6 +2,13 @@
 
 Notes for the Claude Code edition, newest at top.
 
+## 2026-12-28: two candidate seats not added
+
+`code-reviewer` and `repo-cartographer` were built and tested against
+`/code-review` and Explore. The reviewer found about the same bugs at nearly
+twice the cost. The mapper was cheaper but missed more. Neither was added. See
+[the comparison](docs/guide/research/candidate-seats-2026-12-28.md).
+
 ## claude-v0.1.0 (2026-12-28): six read-only seats
 
 The first Claude Code edition. It adds `issue-census`, `ci-triage`,

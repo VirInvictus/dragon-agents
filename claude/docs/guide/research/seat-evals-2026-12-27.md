@@ -59,5 +59,5 @@ These ran on this repo with real `git` and `gh`, outside the eval runner.
   evals do not test a seat's own `git` commands.
 - **Evals use the same allowance as normal work.** The full set at one run per
   arm cost $8.10 at list price.
-- `repo-cartographer` and `code-reviewer` have not been built or tested against
-  Explore and `/code-review`.
+- `repo-cartographer` and `code-reviewer` were tested later and not added. See
+  [the comparison](candidate-seats-2026-12-28.md).
