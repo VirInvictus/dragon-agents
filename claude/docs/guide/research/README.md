@@ -1,0 +1,8 @@
+# claude research
+
+| Question | Report |
+| --- | --- |
+| Should there be a Claude Code edition, and what shape? | [Claude Code for agentic work, 2026-12-27](claude-code-optimization-2026-12-27.md) |
+
+Reports are dated snapshots. When a fact changes, add a new report or a dated
+note, and update the operator page.

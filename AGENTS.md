@@ -7,6 +7,8 @@ implementations and guidance.
   evidence, and permissions.
 - Read [ZCode guidance](zcode/AGENTS.md) for its charters, tool fences, and
   marketplace workflow. The root `marketplace.json` points to `./zcode`.
+- Read [Claude guidance](claude/AGENTS.md) for the Claude Code lane. It holds
+  research only; no edition ships from it yet.
 - Keep the root Codex discovery links pointed at the canonical edition files.
   For work spanning editions, read both sets of guidance and run both suites.
 - Keep release lines independent. ZCode's manifest version agrees with

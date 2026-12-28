@@ -12,6 +12,9 @@ The root marketplace entry loads the plugin from `zcode/`. The root
 `.codex` and `.agents` links give Codex one repo-scoped discovery path for
 the content in `codex/`.
 
+Two more folders hold research and ship no agents: [`claude/`](claude/README.md)
+for Claude Code and [`gemini/`](gemini/README.md) for Google's CLIs.
+
 ## Architecture and evaluation
 
 The editions share a repository, not a runtime. Codex separates research profiles, routing decisions and approved write handoffs; the main chat owns edits and publication. Routing inputs describe permissions already granted by the host rather than granting permissions themselves.
