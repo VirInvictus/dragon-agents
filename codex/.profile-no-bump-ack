@@ -74,3 +74,17 @@ test-gap-analyst
 upstream-triage
 vault-archivist
 workspace-sentinel
+
+#
+# 2026-12-28 wave (zcode v1.11.1, no codex tag): the shared fleet
+# rg-discipline bullet gained the #106 recurrence note (the compound
+# `-rn` trap and the rerun-before-conclusions rule). No codex profile
+# carries the rg-discipline text, so the charter change is
+# wording-only on the codex side for the five seats the gate flags.
+# A future wave that changes one of these charters beyond a shared
+# fleet bullet must remove its line and propagate.
+claw
+issue-census
+pelerine
+shadow
+triskele
