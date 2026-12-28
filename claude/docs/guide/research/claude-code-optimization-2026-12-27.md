@@ -16,6 +16,11 @@ it was. Source ids `[S-n]` and local ids `[L-n]` are listed at the end.
 *Reported* means a user filed it and it was not reproduced here. *Inferred*
 means reasoning from the others.
 
+> **Update, 2026-12-27, after review:** the catalog is now excluded, and a
+> session here starts at 25,890 tokens. `socat` is installed. The first six
+> seats and the hook are built; see [the patch notes](../../../patchnotes.md).
+> The text below is unchanged.
+
 ## Findings first
 
 1. **The workspace catalog is the largest cost on this machine.** A fresh

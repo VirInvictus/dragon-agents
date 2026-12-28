@@ -1,0 +1,5 @@
+schema_version: "1.1"
+name: release-auditor-planted
+tags: [release-auditor]
+context:
+  scaffold_script: fixture.sh

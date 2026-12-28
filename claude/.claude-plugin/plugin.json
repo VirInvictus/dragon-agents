@@ -1,0 +1,8 @@
+{
+  "name": "dragon-agents",
+  "version": "0.1.0",
+  "description": "Read-only research agents for issue, CI, release, spec, dependency, and claim checks, with a hook that blocks shell writes.",
+  "author": { "name": "Vir Invictus" },
+  "repository": "https://github.com/VirInvictus/dragon-agents",
+  "license": "MIT"
+}

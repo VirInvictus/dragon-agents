@@ -28,6 +28,8 @@ jobs:
         run: python zcode/scripts/validate.py
       - name: Validate Codex roles and routes
         run: python codex/scripts/validate_codex.py
+      - name: Validate Claude seats and hook
+        run: python claude/scripts/validate_claude.py
       - name: Charter-bump gate (diff vs base)
         run: |
           if [ "${{ github.event_name }}" = "pull_request" ]; then
@@ -57,4 +59,7 @@ jobs:
         run: python -m unittest discover -s tests -v
       - name: Run Codex routing tests
         working-directory: codex
+        run: python -m unittest discover -s tests -v
+      - name: Run Claude hook and validator tests
+        working-directory: claude
         run: python -m unittest discover -s tests -v

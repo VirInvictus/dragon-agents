@@ -1,0 +1,11 @@
+{
+  "name": "dragon-agents-claude",
+  "owner": { "name": "Vir Invictus" },
+  "plugins": [
+    {
+      "name": "dragon-agents",
+      "source": "./",
+      "description": "Read-only Dragon Agents for Claude Code."
+    }
+  ]
+}

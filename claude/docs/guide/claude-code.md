@@ -8,8 +8,8 @@ holds the evidence. Checked on Claude Code 2.1.358 with Opus 5.6.
 
 | What starts | Tokens |
 | --- | ---: |
-| Session in this repo, as configured | 97,902 |
-| Same, without the workspace catalog | 25,857 |
+| Session in this repo, with the workspace catalog | 97,902 |
+| Same, without the catalog (the current setup) | 25,890 |
 | Custom agent, default | 77,796 |
 | Custom agent with `omitClaudeMd: true` | 4,089 |
 
@@ -19,8 +19,7 @@ each pair.
 Claude Code reads `AGENTS.md` files in this repo and its parent folders without
 help. Adding a project `CLAUDE.md` turns that off by default.
 
-To skip the catalog, add this to `~/.claude/settings.json`. It is a proposal and
-has not been applied:
+Since 2026-12-27, this line in `~/.claude/settings.json` skips the catalog:
 
 ```json
 { "claudeMdExcludes": ["/home/bdkl/.gitrepos/AGENTS.md"] }

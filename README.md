@@ -1,19 +1,20 @@
 # Dragon Agents
 
-Two agent editions share this repository's default branch. Each owns its
+Three agent editions share this repository's default branch. Each owns its
 roster, workflow guide, version, and release notes.
 
 | Edition | Start here | Release line |
 | --- | --- | --- |
 | Codex | [Profiles, routing, and installation](codex/README.md) | `codex-v*` |
+| Claude Code | [Plugin with six read-only seats](claude/README.md) | `claude-v*` |
 | ZCode | [Marketplace plugin and charters](zcode/README.md) | `v*` |
 
 The root marketplace entry loads the plugin from `zcode/`. The root
 `.codex` and `.agents` links give Codex one repo-scoped discovery path for
 the content in `codex/`.
 
-Two more folders hold research and ship no agents: [`claude/`](claude/README.md)
-for Claude Code and [`gemini/`](gemini/README.md) for Google's CLIs.
+[`gemini/`](gemini/README.md) holds research on Google's CLIs and ships no
+agents.
 
 ## Architecture and evaluation
 
@@ -24,13 +25,15 @@ The editions share a repository, not a runtime. Codex separates research profile
 - [Research and evaluation protocol](codex/docs/guide/research/README.md): how model and role choices are evaluated.
 - [ZCode edition](zcode/README.md): marketplace plugin and charters.
 
-## Verify both editions
+## Verify the editions
 
 ```sh
 python3 zcode/scripts/validate.py
 python3 codex/scripts/validate_codex.py
+python3 claude/scripts/validate_claude.py
 (cd zcode && python3 -m unittest discover -s tests -v)
 (cd codex && python3 -m unittest discover -s tests -v)
+(cd claude && python3 -m unittest discover -s tests -v)
 ```
 
 ## Reporting issues

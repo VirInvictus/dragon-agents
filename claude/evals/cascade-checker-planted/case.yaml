@@ -1,0 +1,5 @@
+schema_version: "1.1"
+name: cascade-checker-planted
+tags: [cascade-checker]
+context:
+  scaffold_script: fixture.sh

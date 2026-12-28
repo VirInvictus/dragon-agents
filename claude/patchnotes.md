@@ -1,7 +1,28 @@
 # claude patchnotes
 
-Notes for the claude lane, newest at top. Dated entries only until an edition
-exists to tag.
+Notes for the Claude Code edition, newest at top.
+
+## claude-v0.1.0 (2026-12-27): six read-only seats
+
+The first Claude Code edition. It adds `issue-census`, `ci-triage`,
+`release-auditor`, `claim-verifier`, `spec-compliance-reviewer`, and
+`cascade-checker`, written fresh for current Claude models.
+
+- **Read-only shell.** A hook allows these seats a list of read commands and
+  blocks everything else, including scripts and file redirects. If the hook
+  fails, the command is blocked. It does not affect the main session.
+- **Small start.** Seats skip `CLAUDE.md` and `AGENTS.md` at launch and read the
+  target repo's own rules. The plugin adds about 600 tokens to a session.
+- **Checks.** A validator rejects fields Claude Code would silently ignore. CI
+  runs it with the hook and validator tests.
+- **Evals.** Twelve cases compare each seat with a built-in agent. In the first
+  round the seats passed 11 and the built-in agent passed 12, at a mean list
+  price of $0.28 against $0.37. The miss came from a fixture error that is fixed
+  but not yet rerun. See
+  [the results](docs/guide/research/seat-evals-2026-12-27.md).
+
+Not included: `repo-cartographer` and `code-reviewer`. They will be added only if
+they beat Explore and `/code-review`.
 
 ## 2026-12-27: the lane opens with research
 

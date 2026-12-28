@@ -1,3 +1,4 @@
 .zcode/
 .ruff_cache/
 __pycache__/
+claude/evals/results/
