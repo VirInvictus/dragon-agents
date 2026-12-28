@@ -2,6 +2,17 @@
 
 Release notes for dragon-agents, newest at top.
 
+## v1.11.1 (2026-12-28)
+
+### The tool-trap charter wave: the rg replace-flag recurrence and the gh isLatest gap
+
+Two tool-friction debug filings, both recurring in live dispatches, land as fleet charter text (issues #106 and #111).
+
+- **rg replace-flag clause strengthened across all 41 charters (issue #106).** The short-form rg-discipline line now names the second occurrence (cascade-checker, 2026-12-27, after slop-reader's #103 instance), calls out the compound `-rn` as carrying the same trap, and adds the recovery discipline: a corrupted-looking render is rerun with `rg -n` before any conclusion is drawn from it, and quotes come only from a direct read of the line.
+- **release-auditor gains the gh isLatest fallback (issue #111).** The sweep steps now state that gh 2.104.0's `gh release view --json` rejects `isLatest` (unknown field, empty output, a spurious first-compare diff), that Latest status verifies through `gh release list` or the valid field set, and that an isLatest-based query failing is a tool-version artifact, never a finding.
+
+Charter-content change across agents/, so the charter-bump gate is satisfied by this version bump; validate.py and the test suite run green before the tag.
+
 ## v1.11.0 (2026-12-27)
 
 ### The acquisition contract wave: versioned work packages, response receipts, and the source-content trust boundary
