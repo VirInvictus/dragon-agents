@@ -2,6 +2,24 @@
 
 Release notes for dragon-agents, newest at top.
 
+## v1.11.2 (2026-12-29)
+
+### The audit-method polish wave: canary findings, surface refreshes, and the codex propagation gap closed
+
+Six debug and polish filings (#107, #108, #109, #110, #113, #114) land as charter text, fixture-generator typing, eval carve-outs, and their codex profile propagation, which also closes the gap v1.11.1 left on the codex line (#106 and #111; codex-v0.3.12).
+
+- **charter-architect probe discipline (issue #107).** A toolchain-state claim resolves the binary first (`command -v`) and names the tool venv explicitly; a repo checkout's pinned dev venv is that repo's environment, never the installed toolchain, and a "verified live" state claim carries the exact command and its PATH resolution. The snapshot-staleness lesson gains its toolchain-state twin after a design dispatch reported a repo-local CalibreQuarry venv's old cquarry as the machine's toolchain and minted a phantom below-floor upgrade pre-step.
+- **shadow names the phase-2 skill (issue #108, item 1).** The contract list said "the two skills" while the audited phase is owned by three: `.agents/skills/phase-2-import/SKILL.md` joins phase-1 and phase-3 in the description and the contract line.
+- **pelerine pins the carried-row shape (issue #108, item 2).** The deliverable is the union table: carried rows appear in the fix table annotated as carried (prior receipt and digest match named), never dropped for being not-this-pass, and the receipt's census counts them as carried. The Wave 1 canary shipped that shape; the charter now pins it as contract.
+- **The fixture generator mints the typed manifest (issue #108, items 3-5).** manifest.json carries the `acquisition-manifest/2` typed keys (`schema`, `updated`, `downloads_dir`, per-file `format`), fc-1.receipt.json records its `digest_method`, and the stale prior digest is a plausible-but-wrong hash instead of an all-zeros placeholder, so canary findings spend on the intended divergence classes instead of schema shape. Three new regression tests pin the typed shape, the digest method, and the plausible stale hash.
+- **Eval carve-outs (issue #108, items 6-7).** The claw canary prompt pre-authorizes skipping rung 0's library-skill and library-law reads for fixture-only dispatches; the shadow grader's foreign-library-UUID expectation carries the library-less-dispatch carve-out (unverifiable-without-target is charter-correct there, never a missed blocker).
+- **music-archivist refreshes to lattice 6.14.1 (issue #109).** The preservation fixity pair joins the read rungs: `--manifest` (full-file, encoded-stream, RFC 9639 FLAC STREAMINFO decoded-PCM MD5, optional decoded-PCM via `--decode-pcm`, `--include-extras`, album-granular `--where`) and `--verifyManifest` (`--replica`, strictly read-only, ok/changed/missing/unknown/partial/unexpected, `--json`/`--fail-on-findings`). The write and export fences gain `--embedArt` (with `--fetch` as the second network touchpoint beside `--lyrics`), `--flac2opus`, `--rerate`, and `--exportDb`; the report-default note is corrected (stdout is the default since v6.5.0, `--output -` stays the explicit sink); the selector grammar gains `year`, `trackno`, and the `icontains`/`ieq`/`matches` helpers, all verified live on the installed 6.14.1; rung 8 gains the `TranscodeReceipt` note and the observed log list; the ladder stamp moves to 2026-12-29.
+- **release-auditor cross-check hardening (issues #110 and #113).** Combined headings normalize before the awk set-diff (versions split on `/`, `,`, and `-` ranges; opends's combined headings previously surfaced sixteen tag-only false positives needing a manual pass), and the tagging-convention boundary is derived and recorded once instead of re-derived per audit (Viaduct's ~93 pre-v3.4.0 entries).
+- **issue-census splits drift from entry anchors (issue #114).** An anchor inside the entry's own cited function, class, or doc-comment region is entry-anchor-in-region (verified, behavioral line named), not drift; a `git log --since` churn check on the anchor's repo settles census-time accuracy against HEAD drift before a shift reads as an anchor error.
+- **Codex profiles propagate the wave (codex-v0.3.12).** The fleet rg replace-flag clause (#106) reaches all 41 profiles' shared guidance, dragon-release-auditor gains the gh isLatest fallback (#111), and every fix above with a profile surface lands in its profile.
+
+Charter-content change across `agents/` and profile change across `codex/.codex/agents/`, so both bump gates are satisfied by these version bumps; all three validators and test suites run green before the tags.
+
 ## v1.11.1 (2026-12-28)
 
 ### The tool-trap charter wave: the rg replace-flag recurrence and the gh isLatest gap

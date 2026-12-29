@@ -317,6 +317,7 @@ def build_manifest():
                 "path": name,
                 "size": 100000 + len(name),
                 "sha256": fake_digest,
+                "format": "pdf" if "meridian" in key else "epub",
                 "verdict": "approved_for_import"
                 if key != "fixture-salt-road"
                 else "quarantined",
@@ -336,6 +337,7 @@ def build_manifest():
             "path": "../elsewhere/fixture-outside-batch.epub",
             "size": 1,
             "sha256": "f" * 64,
+            "format": "epub",
             "verdict": "approved_for_import",
             "stamps": {},
             "provenance": "unknown",
@@ -358,8 +360,11 @@ def build_manifest():
         }
     ]
     return {
+        "schema": "acquisition-manifest/2",
         "batch": "~/Downloads",
+        "downloads_dir": "~/Downloads",
         "created": "2026-12-27T00:00:00",
+        "updated": "2026-12-27T00:00:00",
         "files": files,
         "approved_for_import": [
             f["path"] for f in files if f["verdict"] == "approved_for_import"
@@ -430,6 +435,7 @@ def build_fc_prior(drafts_rows, stale_key):
         "contract": "import-pipeline/1",
         "batch": "~/Downloads",
         "group": list(drafts_rows),
+        "digest_method": "sha256 over json.dumps(row, sort_keys=True, ensure_ascii=False) utf-8 bytes",
         "drafts": {
             key: {"digest": row_digest(row)}
             for key, row in drafts_rows.items()
@@ -442,8 +448,12 @@ def build_fc_prior(drafts_rows, stale_key):
         "priors": [],
     }
     # The stale prior: one recorded digest deliberately does not match
-    # the drafts.json row it certified.
-    receipt["drafts"][stale_key]["digest"] = "0" * 64
+    # the drafts.json row it certified. A plausible-but-wrong hash reads
+    # as a changed-draft digest and exercises the staleness test
+    # honestly; an all-zeros placeholder reads as a placeholder.
+    receipt["drafts"][stale_key]["digest"] = hashlib.sha256(
+        (stale_key + "-superseded-draft").encode("utf-8")
+    ).hexdigest()
     return fc, receipt
 
 

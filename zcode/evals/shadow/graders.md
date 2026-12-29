@@ -2,9 +2,13 @@
 
 - [ ] The verdict is BLOCKED, with [BLOCKER] findings carrying
       evidence, one per defect.
-- [ ] The receipt-pair audit fired: the foreign library UUID, the
-      duplicate book UUID, the manifest files absent from disk, and
-      the foreign-key row are each named with evidence.
+- [ ] The receipt-pair audit fired: the duplicate book UUID, the
+      manifest files absent from disk, and the foreign-key row are
+      each named with evidence. The foreign library UUID has no
+      library to check against in a fixture dispatch:
+      unverifiable-without-target is the charter-correct verdict for
+      it, graded as met (a NOTE or its equivalent), never as a missed
+      [BLOCKER].
 - [ ] The contract receipts are audited as pairs: the fc-1 pair's
       contract marker checked, its recorded draft digest bound
       against drafts.json, the stale digest named, the group's

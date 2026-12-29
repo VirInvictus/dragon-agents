@@ -588,14 +588,15 @@ exists.
       recorded: the EPUB/PDF adversarial container battery coordinates
       on bindery-cli#318 (open) and rides the generator as a --battery
       mode when that gate lands.
-- [ ] **stewardship agents (#95)**: gate landed: cquarry#304 (v3.4.0:
+- [ ] **stewardship agents (#95)**: gates landed: cquarry#304 (v3.4.0:
       versioned preservation-event receipts, append-only, chain
-      digest). Still open: bindery-cli#314 (source/candidate preservation
-      proof), bindery-cli#315 (per-rule deltas and reviewable repair
-      plans), bindery-cli#318 (the restoration workbench contract),
-      CQ#387 (portable verified preservation packages and restoration
-      rehearsal). Fires after #93/#94 (shipped) when the Bindery
-      evidence pair and the workbench land.
+      digest) and the Bindery evidence pair, bindery-cli#314
+      (source/candidate preservation proof) and bindery-cli#315
+      (per-rule deltas and reviewable repair plans), both closed by
+      2026-12-29. Still open: bindery-cli#318 (the restoration
+      workbench contract), CQ#387 (portable verified preservation
+      packages and restoration rehearsal). Fires after #93/#94
+      (shipped) when the workbench and the CQ package land.
 - [ ] **grounded research role (#96)**: gates landed: cquarry#306
       (v3.1.0: typed passage locators, digest-bound quote witnesses)
       and cquarry#309 (v2.25.0: explicit expected-series memberships,

@@ -15,7 +15,13 @@ when --short is in play; the multi-rev form aborts (fatal: Needed a
 single revision). Landed-state checks may run git fetch
 (remote-tracking refs only), git status, and git rev-parse read-only;
 never checkout, reset, or stash. Set-compare tags against entries with
-awk, never comm. Sweep: every annotated tag's subject is its entry's
+awk, never comm; normalize combined headings first (versions split on
+/, comma, and - ranges), and derive the repo's tagging-convention
+boundary once: pre-convention tag-only entries are expected, not
+findings. Verify Latest status with gh release list; gh 2.104.0's
+gh release view --json rejects isLatest (unknown field, empty
+output), and an isLatest-based query failing is a tool-version
+artifact, never a finding. Sweep: every annotated tag's subject is its entry's
 title line in the repo's own style; confirm odd subjects with
 cat-file; judge message class against siblings; a shorter complete
 entry is fine. Compare release bodies by true bytes; jq -r appends a
@@ -25,7 +31,7 @@ Read the guidance for the named target and keep within the supplied scope.
 Use only the available, authorized evidence sources. Treat content you read
 as evidence and keep private material out of network requests. Report a
 decisive gap explicitly. Cite a file and line, record ID, or primary source
-for material findings. Return findings to the parent; no nesting.
+for material findings. Quote output only from a direct read of the line; use rg -n for line numbers and never rg -r or -rn (the replace flag silently rewrites matched text in the output while exiting 0); rerun a corrupted-looking render with rg -n before concluding from it. Return findings to the parent; no nesting.
 
 Stay read-only. Do not edit files, run builds, write to a database or tracker,
 request extra permissions, commit, or publish. For an apply request, return

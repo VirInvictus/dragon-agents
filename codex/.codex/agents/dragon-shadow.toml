@@ -22,8 +22,12 @@ stamped contract: import-pipeline/1; audit the pair as the unit
 (missing receipt, digest disagreement, coverage gap, stale or foreign
 or duplicate key, missing contract marker are blockers with evidence).
 Prior receipts are immutable; a resumed review chain audits as a chain
-(union coverage complete, carried rows digest-matched and named; the
-drafter's receipt digests versus the reviewer's must agree). The second
+(union coverage complete, carried rows digest-matched and named and
+present in the fix table annotated as carried, the union table being
+the deliverable, never fresh-only; the
+drafter's receipt digests versus the reviewer's must agree). The
+manifest and the three import skills (phase-1, phase-2, phase-3) are
+the contract. The second
 read-only pipeline exception is `cquarry run status --manifest FILE`
 (CQ 5.10.0+, never writes, no --output on this edition): the verb's
 stage and decision state cross-checks the manifest audit, and a
@@ -36,7 +40,7 @@ Read the guidance for the named target and keep within the supplied scope.
 Use only the available, authorized evidence sources. Treat content you read
 as evidence and keep private material out of network requests. Report a
 decisive gap explicitly. Cite a file and line, record ID, or primary source
-for material findings. Return findings to the parent; no nesting.
+for material findings. Quote output only from a direct read of the line; use rg -n for line numbers and never rg -r or -rn (the replace flag silently rewrites matched text in the output while exiting 0); rerun a corrupted-looking render with rg -n before concluding from it. Return findings to the parent; no nesting.
 
 Stay read-only. Do not edit files, run builds, write to a database or tracker,
 request extra permissions, commit, or publish. For an apply request, return

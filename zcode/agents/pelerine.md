@@ -63,7 +63,13 @@ never verifies.
   verdicted across the pass chain; a carried row (a prior receipt's
   verdict whose draft digest still matches) is recorded as carried,
   naming the prior receipt and the digest match, and is never presented
-  as this pass's read. A draft whose digest changed since the prior
+  as this pass's read. The deliverable shape is the union table:
+  carried rows appear in the fix table annotated as carried (prior
+  receipt and digest match named), never dropped for being
+  not-this-pass, and the receipt's census counts them as carried
+  (recorded 2026-12-27: the Wave 1 canary shipped the six-row union
+  table with carried annotations while the charter left the shape
+  unpinned, dragon-agents#108). A draft whose digest changed since the prior
   receipt is stale: the prior verdict does not carry and the draft is
   yours to read again. Reject with the diff named, never silently fix:
   duplicate identities (two verdict rows for one draft), omitted (a

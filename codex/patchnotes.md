@@ -1,5 +1,24 @@
 # Codex edition patch notes
 
+## codex-v0.3.12 (2026-12-29)
+
+### Propagate the audit-method polish wave and close the v1.11.1 gap
+
+Propagates the zcode v1.11.2 charter wave into the profiles and closes
+the propagation gap v1.11.1 left: the rg replace-flag recovery
+discipline (#106) reaches all 41 profiles' shared guidance, and
+dragon-release-auditor gains the gh isLatest fallback note (#111).
+Per profile: charter-architect carries the toolchain-state probe
+discipline (#107); shadow the three-skill contract and the carried-row
+union shape, pelerine the union-table deliverable and the recorded
+digest method (#108); music-archivist the lattice 6.14 preservation
+fixity pair and the
+grown write/export fence (#109); release-auditor the combined-heading
+normalization and the convention-boundary rule (#110, #113);
+issue-census the entry-anchor-in-region split and the churn check
+(#114). VERSION bump is the profile-change release signal per the
+profile-bump gate.
+
 ## codex-v0.3.11 (2026-12-27)
 
 ### Propagate the acquisition contract wave into the profiles

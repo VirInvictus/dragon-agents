@@ -106,6 +106,35 @@ class AcquisitionFixtureTests(unittest.TestCase):
         uuids = [b["book_uuid"] for b in receipt["books"]]
         self.assertNotEqual(len(uuids), len(set(uuids)))
 
+    def test_manifest_is_typed(self) -> None:
+        # Issue #108.3: the manifest must carry the acquisition-manifest/2
+        # typed keys, so canary findings spend on the intended divergence
+        # classes instead of schema shape.
+        mint(self.out, key=self.key)
+        manifest = json.loads((self.out / "manifest.json").read_text("utf-8"))
+        self.assertEqual(manifest["schema"], "acquisition-manifest/2")
+        self.assertTrue(manifest["updated"])
+        self.assertTrue(manifest["downloads_dir"])
+        for row in manifest["files"]:
+            self.assertIn("format", row, msg=row["path"])
+            self.assertIn("import", row, msg=row["path"])
+
+    def test_prior_receipt_records_digest_method(self) -> None:
+        # Issue #108.4: the receipt records its digest method so a reader
+        # re-derives the binding instead of probing candidates.
+        mint(self.out, key=self.key)
+        receipt = json.loads((self.out / "fc-1.receipt.json").read_text("utf-8"))
+        self.assertIn("digest_method", receipt)
+
+    def test_stale_prior_digest_is_plausible(self) -> None:
+        # Issue #108.5: the stale digest reads as a digest of something,
+        # never an all-zeros placeholder.
+        mint(self.out, key=self.key)
+        receipt = json.loads((self.out / "fc-1.receipt.json").read_text("utf-8"))
+        for rec in receipt["drafts"].values():
+            self.assertNotEqual(rec["digest"], "0" * 64)
+            self.assertRegex(rec["digest"], r"^[0-9a-f]{64}$")
+
     def test_prior_receipt_stale_digest(self) -> None:
         mint(self.out, key=self.key)
         drafts = json.loads((self.out / "drafts.json").read_text("utf-8"))

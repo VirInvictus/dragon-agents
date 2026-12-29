@@ -2,7 +2,7 @@
 
 Notes for the Claude Code edition, newest at top.
 
-## 2026-12-28: two candidate seats not added
+## claude-v0.1.1 (2026-12-29): two candidate seats not added
 
 `code-reviewer` and `repo-cartographer` were built and tested against
 `/code-review` and Explore. The reviewer found about the same bugs at nearly
