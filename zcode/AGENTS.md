@@ -12,7 +12,7 @@ Guidance for anyone, agent or human, working in this edition. It is the source o
 - `.zcode-plugin/plugin.json`: the plugin manifest (name, version, description, author, license) and nothing else.
 - `scripts/validate.py`: structural checks, with the stdlib test suite for them under `tests/`; CI runs both on every push.
 - `evals/<seat>/`: a dispatch prompt, the graders for its report, and a script that builds its input. Not every seat has one. See [evals/README.md](evals/README.md).
-- `docs/guide/`: the published optimization-guide arsenal (model routing, platform settings, subagent design, fleet operations, merged references, and the two verbatim research reports under `research/`). Docs-only commits to it follow the no-bump precedent; it is prose the roster ships, not charter surface, so validate.py does not check it, and the slop-reader gate applies to changes the way it does to any commissioned text.
+- `docs/guide/`: the published optimization-guide arsenal (model routing, platform settings, subagent design, fleet operations, merged references, and the dated research reports under `research/`). Docs-only commits to it follow the no-bump precedent; it is prose the roster ships, not charter surface, so validate.py does not check it. The slop-reader gate applies to the guide pages and READMEs, as to any commissioned text. Dated reports under `research/`, in every edition, are exempt: they stay as their dispatch wrote them, because a style edit can change a cited claim (#172). Correct a wrong fact with a dated note or a new report.
 - `skills/`: six Obsidian skills vendored verbatim from the official obsidianmd/obsidian-skills repository (commit 1c3f6df5, MIT), plus the merged community CLI-audit reference; `skills/ATTRIBUTION.md` carries the provenance, commit pins, license chain, and vet record, and `skills/README.md` the local orientation. Vendored bodies are never edited in place; improvements go upstream or ride a re-vendor.
 
 ## Non-negotiables
@@ -83,6 +83,23 @@ python3 scripts/check_docs.py
 - **Version agreement:** the version in `plugin.json` must match the newest heading in `patchnotes.md`. Docs-only commits add no heading and need no bump.
 - **What a charter must say** is listed in the `RULES` table in `validate.py`, by seat and phrase. To change a pinned sentence, change the table in the same commit.
 - `--quiet` prints failures only.
+
+## Rule census (every three months)
+
+Rules get added after real failures, and nothing else removes them. Each one costs every dispatch some context, so every three months check whether they are still needed (#171). Run it in the main thread, with an issue sweep if one is due. It needs no new seat.
+
+1. **List the rules:** `shared/fleet-rules.md`, the `RULES` table in `scripts/validate.py`, and `../claude/shared/seat-rules.md`.
+2. **Find each rule's age and cause.** From the repo root, `git log -S'<phrase>' --reverse --date=short --format='%ad %h %s' | head -1` names the commit that added it, and usually the issue. Do not limit it to a path: the files moved on 2026-12-05, so a path dates every older rule to that day.
+3. **Mark a rule as a candidate** when one of these is true:
+   - the tool or harness bug behind it is fixed, shown by running the failing case again;
+   - it guards against a habit of a model that no seat uses now;
+   - another rule, a hook, or a tool's own refusal already covers it.
+
+   Age alone is not a reason. Neither is silence in the `debug` issues, since a rule that works leaves no trace. Fences on writing, publishing, credentials, and the library are never candidates only because nothing has gone wrong.
+4. **Report** each candidate with its phrase, age, cause, and the evidence. Brandon decides each one.
+5. **Remove approved rules in their own release,** from the source file, the `RULES` table, and the Codex profiles together. Name the old rule and its issue in the patchnotes, so that it can come back if the failure does.
+
+The first census is due at the end of March 2027, with the review of the unused seats.
 
 ## Release flow
 

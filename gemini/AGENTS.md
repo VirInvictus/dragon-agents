@@ -12,6 +12,8 @@ agent files.
   (`gemini-cli.md` plus `references.md`), following the sibling
   editions; `patchnotes.md` in this folder records lane work, newest at
   top, dated entries (no version tags until an edition exists to tag).
+  The slop-reader gate covers the guide pages, not the dated reports: see
+  [the ZCode guidance](../zcode/AGENTS.md#what-lives-here).
 - The machine runs two products; never conflate them. `gemini`
   (open-source, `~/.gemini/settings.json`, oauth-personal,
   gemini-3.1-pro-preview) and `agy` (closed-source Antigravity CLI,

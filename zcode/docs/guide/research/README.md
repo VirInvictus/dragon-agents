@@ -8,6 +8,10 @@ Each includes its own sources table, dead-end log, and unknowns
 section; the distilled findings live one directory up, and
 [../references.md](../references.md) merges the citation lists.
 
+The reports are archives. They stay as written and do not go through the
+slop-reader gate, which covers the guide pages built from them. A wrong
+fact gets a dated note or a new report.
+
 - [glm53-optimization-report.md](glm53-optimization-report.md): 42
   sources on GLM-5.3 / GLM-5.3-Flash optimization, plan mechanics, and
   known bugs. *Vetted and refreshed 2026-12-18 (see

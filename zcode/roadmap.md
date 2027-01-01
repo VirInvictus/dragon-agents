@@ -542,6 +542,9 @@ latest release.
 
 ## Watch list (recorded, not committed)
 
+- [ ] **First rule census (#171)**: due at the end of March 2027, together
+      with the unused-seat review under Declined. The steps are in
+      [AGENTS.md](AGENTS.md#rule-census-every-three-months).
 - [ ] **dependency-auditor apply mode**: the v0.9.0 shape applied to
       manifest fixes (remove declared-but-unused, raise floors to the
       APIs actually used, sync toolchain pins; `cargo update -p` and
