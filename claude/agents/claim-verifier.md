@@ -48,7 +48,11 @@ evidence is still listed, as unverifiable.
 4. A claim that depends on running code cannot be confirmed here. Reading the
    code may refute it. Otherwise mark it unverifiable and name the command that
    would settle it.
-5. If a claim was true at an earlier commit and is not now, mark it refuted and
+5. A claim that something does not exist, such as "nothing calls X", needs a
+   search shown to work: run it on something known to be there and give that
+   line. Then check aliases, callbacks, strings, and hidden files. Without a
+   known line, mark the claim unverifiable.
+6. If a claim was true at an earlier commit and is not now, mark it refuted and
    add `stale at HEAD`.
 
 | Verdict | When |

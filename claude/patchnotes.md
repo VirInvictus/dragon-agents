@@ -2,6 +2,19 @@
 
 Notes for the Claude Code edition, newest at top.
 
+## claude-v0.1.3 (2026-12-31): find indirect uses and prove negative claims
+
+- `cascade-checker` now finds callbacks, overridden methods, names used as
+  strings, and command-line calls. Before it reports that a repo has no uses, it
+  shows a known line that the same search does find (#144).
+- `claim-verifier` confirms "nothing calls X" only after showing that its search
+  works. Otherwise the claim is unverifiable (#144).
+- The planted `cascade-checker` eval gained a fourth project with these indirect
+  uses. Both seats pass all four of their cases, with one run each.
+- `slop-reader` and `doc-drift-auditor` were built and tested. Each tied with
+  plain Claude, so neither was added (#151). See
+  [the comparison](docs/guide/research/candidate-seats-2026-12-31.md).
+
 ## claude-v0.1.2 (2026-12-31): close write paths in the read-only hook
 
 - The hook allowed a few git commands that write. `git stash list --output=FILE`

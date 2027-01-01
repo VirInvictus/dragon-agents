@@ -25,7 +25,7 @@ history() {
   mv "$out.tmp" "$out"
 }
 
-mkdir lib reader tagger mailer
+mkdir lib reader tagger mailer indexer
 git init -qb main lib
 cat > lib/textkit.py <<'EOF'
 def slug(text, sep="-"):
@@ -34,10 +34,25 @@ def slug(text, sep="-"):
 
 def words(text):
     return text.split()
+
+
+class Cleaner:
+    def strip(self, text):
+        return text.strip()
+
+    def run(self, text):
+        return self.strip(text)
+
+
+def main():
+    import sys
+
+    command, text = sys.argv[1:]
+    print({"slug": slug}[command](text))
 EOF
-printf '[project]\nname = "textkit"\nversion = "1.0.0"\n' > lib/pyproject.toml
+printf '[project]\nname = "textkit"\nversion = "1.0.0"\n\n[project.scripts]\ntextkit = "textkit:main"\n' > lib/pyproject.toml
 save '1.0.0' lib
-for app in reader tagger mailer; do
+for app in reader tagger mailer indexer; do
   printf '[project]\nname = "%s"\ndependencies = ["textkit>=1.0"]\n' "$app" > "$app/pyproject.toml"
 done
 
@@ -52,7 +67,39 @@ def slugify(text, sep="-"):
 
 def words(text):
     return iter(text.split())
+
+
+class Cleaner:
+    def trim(self, text):
+        return text.strip()
+
+    def run(self, text):
+        return self.trim(text)
+
+
+def main():
+    import sys
+
+    command, text = sys.argv[1:]
+    print({"slugify": slugify}[command](text))
 EOF
-printf '[project]\nname = "textkit"\nversion = "1.1.0"\n' > lib/pyproject.toml
-save '1.1.0: rename slug to slugify, make words lazy' lib
+printf '[project]\nname = "textkit"\nversion = "1.1.0"\n\n[project.scripts]\ntextkit = "textkit:main"\n' > lib/pyproject.toml
+mkdir indexer/bin
+cat > indexer/build.py <<'EOF'
+import textkit
+
+SPLITTERS = {"plain": textkit.words, "lines": str.splitlines}
+
+
+def count(kind, text):
+    split = SPLITTERS[kind]
+    return len(split(text))
+
+
+class TitleCleaner(textkit.Cleaner):
+    def strip(self, text):
+        return text.strip().title()
+EOF
+printf '#!/bin/sh\ntextkit slug "$1" > "$2"\n' > indexer/bin/name.sh
+save '1.1.0: rename slug to slugify and strip to trim, make words lazy' lib
 history lib

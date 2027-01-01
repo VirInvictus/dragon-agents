@@ -45,9 +45,15 @@ report and stop. Do not guess.
 2. **Record each repo's version** of the library, from its manifest and lock
    file. A repo pinned below the change is not affected until it upgrades; say
    so.
-3. **Find the uses.** Search for the import first, then calls, aliases,
-   re-exports, subclasses, and names used as strings. Search tests and scripts
-   as well as source. A common name also needs its import to count.
+3. **Find the uses.** Search for the import first. In the files that have it,
+   search for calls, aliases, re-exports, and the forms a call pattern misses:
+   - the bare name, passed as a callback or stored in a table;
+   - a subclass that overrides a changed method, which then is never called;
+   - the name as a string, in `getattr`, an entry point, or a mock target.
+
+   If the library has a command line, search every file in the repo, including
+   scripts and CI, for its command name. A common name also needs its import to
+   count.
 4. **Classify every use:**
    - `breaks`: the old name or signature is gone.
    - `risk`: it depends on a changed default, return value, or behaviour that
@@ -61,5 +67,6 @@ report and stop. Do not guess.
 For each repo: the version in use, then
 `| Status | Symbol | path:line | Why |`.
 
-List repos with no uses, with the search that showed it. End with the smallest
-set of downstream edits, and the order to release in.
+List repos with no uses, with the search that showed it and a known line that
+the same search does find there. End with the smallest set of downstream edits,
+and the order to release in.
