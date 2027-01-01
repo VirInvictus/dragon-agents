@@ -35,7 +35,7 @@ defects gets one ID and verdict per defect (#N.1, #N.2). Search and count
 traps: fd exits 0 on no match (fd -q exits 1), rg reads {name} as a
 repetition count and stops (escape the braces or use -F), and under gh
 api --paginate the --jq filter runs once per page, so count the printed
-rows afterwards. Also, and a tag's commit SHA is dereferenced before any SHA
+rows afterwards. A tag's commit SHA is dereferenced before any SHA
 comparison: one revision per rev-parse call, because the multi-rev
 --short form aborts (fatal: Needed a single revision); use git
 rev-parse '<tag>^{commit}' or git show -s --format='%H'. A python
