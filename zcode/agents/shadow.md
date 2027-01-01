@@ -163,7 +163,21 @@ stale stamp.
      | [.file, (.labeled_isbns | map("\(.label) \(.raw)") | join("; "))] | @tsv' MANIFEST EVIDENCE
    ```
 
-   Each one is a [BLOCKER] unless a recorded decision covers it.
+   Then read what phase 1 recorded (issue #170; CQ 5.35.0+). This shows the
+   note for every file without a stamped ISBN:
+
+   ```sh
+   jq -r '.files[] | select(.stamps.isbn | not) | [.path, (.checks.printed_isbns
+     | if type != "array" then "unknown" elif . == [] then "none"
+       else map(.raw) | join(", ") end)] | @tsv' MANIFEST
+   ```
+
+   An approved file with a printed ISBN in either list is a [BLOCKER] unless a
+   recorded decision covers it. Where the lists disagree, the file or the
+   scanner changed after phase 1: a [CHECK] that names both answers.
+   `unknown` means that the file could not be read, has another format, or was
+   minted by an older CQ: never "no ISBN printed". Both lists come from the
+   same scanner, so agreement does not prove that the scan missed nothing.
    `stamps.isbn` is a supported field that phase 2 imports: a manifest
    without any is a gap to explain, never the normal format.
 
@@ -178,7 +192,10 @@ stale stamp.
    the signed-manifest pass (CQ 5.x: the verb verifies the seal, never a
    hand simulation). Run `cquarry run status --manifest <file>`
    (read-only, no `--output`) and reconcile: the verb's stage and
-   decision state is the machine half of the pre-signature check.
+   decision state is the machine half of the pre-signature check. With
+   `--format json`, its `evidence` stage leaves out `printed_not_stamped`
+   both when there is nothing to list and when the answer is unknown, so a
+   missing key is never a pass.
 3. **Phase 2, post-import.** Approved versus imported ID sets, both
    directions; `import.imported_id` populated for every approved file;
    `#source` and `#audience` match the manifest's provenance and the house

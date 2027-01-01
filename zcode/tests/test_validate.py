@@ -776,6 +776,11 @@ class AcquisitionPinsLiveTests(unittest.TestCase):
         )
         for seat in ("claw", "shadow"):
             self.assert_pin(result.stdout, f"{seat}: charter carries the junk check")
+            self.assert_pin(
+                result.stdout,
+                f"{seat}: charter reads phase 1's printed-ISBN record "
+                "and keeps unknown apart",
+            )
 
     def test_triskele_pins(self) -> None:
         result = self.run_validator()

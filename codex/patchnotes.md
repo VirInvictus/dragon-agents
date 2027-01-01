@@ -1,5 +1,14 @@
 # Codex edition patch notes
 
+## codex-v0.7.0 (2027-01-01): carry the printed-ISBN record check
+
+Matches ZCode v2.2.0.
+
+- `dragon-claw` and `dragon-shadow` compare printed ISBNs with the record that
+  phase 1 keeps since CalibreQuarry 5.35.0 (#170).
+- No record means unknown, never "prints no ISBN". The same goes for a missing
+  `printed_not_stamped` list in `run status`.
+
 ## codex-v0.6.0 (2027-01-01): stop losing printed ISBNs, and check corrections
 
 Matches ZCode v2.1.0.

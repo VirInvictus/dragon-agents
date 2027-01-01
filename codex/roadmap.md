@@ -42,6 +42,8 @@ The Codex, ZCode, and Claude editions ship from `main`. The
 - `codex-v0.5.0`, 2027-01-01. Remove three unused profiles; 38 remain.
 - `codex-v0.6.0`, 2027-01-01. Carry the printed-ISBN and correction checks from
   ZCode v2.1.0.
+- `codex-v0.7.0`, 2027-01-01. Carry the printed-ISBN record check from ZCode
+  v2.2.0.
 
 ## Open
 

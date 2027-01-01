@@ -12,7 +12,13 @@ A hit in the approved set blocks until the title page settles it.
 Compare with what the books print, too: run cquarry stamp evidence FILES
 --copyright-doc --out under /tmp when that write is allowed, or ask for its
 output. An approved file whose labeled_isbns is not empty and whose
-stamps.isbn is missing blocks unless a recorded decision covers it. A
+stamps.isbn is missing blocks unless a recorded decision covers it. So does
+one with a number in the manifest's checks.printed_isbns, which phase 1 records
+since CQ 5.35.0; there an empty list means none and a missing key means unknown,
+never none. Report files where the two disagree. Both use one scanner, so
+agreement does not prove that the scan missed nothing. run status leaves out
+printed_not_stamped when there is nothing to list and when the answer is unknown,
+so a missing key is never a pass. A
 manifest with no ISBNs is a gap to explain, never the normal format.
 cquarry --search --format json is a plain list, and --book ID --format json
 a list of items that hold a book object; neither has a books key. Manifest decisions use kind, not type. In metadata.db the series number is

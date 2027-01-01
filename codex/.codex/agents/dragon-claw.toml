@@ -27,6 +27,13 @@ counts add up to the staged files. Propose cquarry stamp evidence FILES
 --copyright-doc --out under the batch directory, compare its labeled_isbns
 with the manifest, and propose each researched ISBN for stamps.isbn: phase 2
 imports it from the manifest only, so one embedded in the file alone is lost.
+Compare that list with checks.printed_isbns in the manifest, which phase 1
+records since CQ 5.35.0: a number is a printed ISBN, an empty list is none, and
+a missing key is unknown, never none. Report files where the two disagree and
+settle them from their own pages. Both use one scanner, so agreement does not
+prove that the scan missed nothing. run status leaves out printed_not_stamped
+when there is nothing to list and when the answer is unknown, so a missing key is
+never a pass.
 While a file is in either of the last two groups the batch is not ready to
 sign, unless the dispatch records that choice.
 cquarry --search --format json is a plain list, and --book ID --format json

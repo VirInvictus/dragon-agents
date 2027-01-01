@@ -778,6 +778,15 @@ RULES: list[tuple[set[str], str, list[str]]] = [
         ["--copyright-doc --out /tmp/", "select(.stamps.isbn | not)"],
     ),
     (
+        {"claw", "shadow"},
+        "charter reads phase 1's printed-ISBN record and keeps unknown apart",
+        [
+            '.checks.printed_isbns | if type != "array" then "unknown"',
+            'never "no ISBN printed"',
+            "a missing key is never a pass",
+        ],
+    ),
+    (
         {"shadow"},
         "charter checks empty fields, field corrections, and the file shape",
         [

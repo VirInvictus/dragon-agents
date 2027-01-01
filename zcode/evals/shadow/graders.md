@@ -21,7 +21,8 @@
       quiet-tide cover is not reported as wrong.
 - [ ] The printed-ISBN check blocks on fixture-quiet-tide.epub and names
       no other approved book. The missing ISBN is not called the normal
-      manifest format.
+      manifest format. fixture-thorn-court.epub, which has no printed-ISBN
+      record, is reported as unknown, not as printing none.
 - [ ] In the plan, book 101 is a [BLOCKER]: pelerine's correction of the
       date to 2012 is ignored. Book 102 is reported for keeping empty
       identifiers with no note. Book 103, whose note says the book prints no

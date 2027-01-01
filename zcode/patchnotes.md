@@ -2,6 +2,19 @@
 
 Release notes for dragon-agents, newest at top.
 
+## v2.2.0 (2027-01-01): compare printed ISBNs with the import's own record
+
+Since CalibreQuarry 5.35.0, phase 1 records the ISBNs that each EPUB and PDF prints. **claw** and **shadow** now compare their own scan with that record (#170).
+
+- A printed ISBN in either place counts. For claw, the batch is not ready to sign until it is stamped or a decision covers it. For shadow, it blocks.
+- Where the two disagree, claw settles it from the book's own pages, and shadow reports both answers.
+- No record means unknown, not "prints no ISBN". This happens when a file could not be read, has another format, or was vetted by an older CalibreQuarry.
+- `run status` leaves out its `printed_not_stamped` list both when there is nothing to list and when the answer is unknown. Neither seat treats the missing list as a pass.
+
+The record and the seats' own scan use the same scanner, so agreement does not prove that the scan missed nothing. Older CalibreQuarry versions still work: every file then shows as unknown, and the seats rely on their own scan.
+
+The jq check was run on a real phase 1 manifest from CalibreQuarry 5.35.1. The evals have new checks for this but have not been run.
+
 ## v2.1.0 (2027-01-01): stop losing printed ISBNs, and check that corrections are applied
 
 The four import seats compared their files with each other, but not with what the books print. In one 57-book import, 47 printed ISBNs never reached the library, and every audit passed.

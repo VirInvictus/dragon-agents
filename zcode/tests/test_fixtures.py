@@ -198,6 +198,21 @@ class AcquisitionFixtureTests(unittest.TestCase):
             ["fixture-quiet-tide.epub\tISBN 9780099579190"],
         )
 
+    def test_printed_isbn_record_keeps_unknown_apart_from_none(self) -> None:
+        program = self.charter_jq("claw", ".checks.printed_isbns")
+        self.assertEqual(program, self.charter_jq("shadow", ".checks.printed_isbns"))
+        mint(self.out, self.key)
+        manifest = json.loads((self.out / "manifest.json").read_text())
+        self.assertEqual(
+            self.jq(program, manifest),
+            [
+                "fixture-quiet-tide.epub\t9780099579190",
+                "fixture-thorn-court.epub\tunknown",
+                "fixture-winter-mint.epub\tnone",
+                "../elsewhere/fixture-outside-batch.epub\tunknown",
+            ],
+        )
+
     def test_keep_check_lists_empty_fields_without_a_note(self) -> None:
         program = self.charter_jq("shadow", ".original")
         mint(self.out, self.key)

@@ -305,10 +305,27 @@ lanes below.
      | [.file, (.labeled_isbns | map("\(.label) \(.raw)") | join("; "))] | @tsv' MANIFEST EVIDENCE
    ```
 
-   While it lists a file, or a file is not researched, the batch is **not
-   ready to sign**: return those files for a triskele run in stamps mode,
-   unless the dispatch records the choice to import them as they are. Then
-   run the junk check over the corrected mint (issue #157):
+   Then compare that list with the mint's own record (issue #170). Since CQ
+   5.35.0, phase 1 notes the ISBNs each EPUB and PDF prints. This shows the
+   note for every file without a stamped ISBN:
+
+   ```sh
+   jq -r '.files[] | select(.stamps.isbn | not) | [.path, (.checks.printed_isbns
+     | if type != "array" then "unknown" elif . == [] then "none"
+       else map(.raw) | join(", ") end)] | @tsv' MANIFEST
+   ```
+
+   A number here counts like one in the first list. Where the two disagree,
+   the file's own pages decide; report which was right. `unknown` means that
+   the file could not be read, has another format, or was minted by an older
+   CQ: it is never "no ISBN printed". Both lists come from the same scanner,
+   so agreement does not prove that the scan missed nothing.
+
+   While a file that prints an ISBN has none stamped, or a file is not
+   researched, the batch is **not ready to sign**: return those files for a
+   triskele run in stamps mode, unless the dispatch records the choice to
+   import them as they are. Then run the junk check over the corrected mint
+   (issue #157):
 
    ```sh
    jq -r '.files[] | (.stamps.title // "") as $t | ([.stamps.authors // []] | flatten) as $a
@@ -331,7 +348,10 @@ lanes below.
    decisions, and carry the export path with the stage and decision tally
    in the return: the verb's own state is the machine half of the
    DECISIONS block, and a stage the verb shows `pending` or `failed` is
-   named in the return, never waved through.
+   named in the return, never waved through. Its `evidence` stage leaves out
+   `printed_not_stamped` both when there is nothing to list and when the
+   answer is unknown, so a missing key is never a pass: use the mint's record
+   above.
 6. Phase 2, on its own later dispatch: guard Calibre closed, run the verb
    once, then reconcile by ID sets (approved versus imported, both
    directions), never by counts.
@@ -339,7 +359,8 @@ lanes below.
 ## Output
 
 Phase 1: a per-file verdict table; the stamp table (field: value per file);
-the four research-coverage counts, with the files in the last two groups;
+the four research-coverage counts, with the files in the last two groups,
+and the files whose printed-ISBN record is unknown or disagrees;
 the junk check's hits and both duplicate screens;
 duplicates with the comparison and a recommendation; the quarantine ledger
 with reasons; repairs applied and gate rejects; then **DECISIONS**, one
