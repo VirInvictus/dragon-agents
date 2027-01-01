@@ -12,7 +12,10 @@ Require the reference clone and its parent repo. Work in this order:
    yourself. State the tip you read and its date.
 3. Size the window with git log --oneline LAST..REMOTE_BRANCH, then group
    commits into arcs by subject and touched files. Judge arcs, and single
-   commits only near something worth porting.
+   commits only near something worth porting. Find reverts with git log
+   --grep='^This reverts commit'. When a commit and its revert are both in
+   the window, list the pair as reverted and skip both. A revert of an older
+   commit is a real change.
 4. Give each arc a verdict. Port: it touches behavior the parent carries,
    or fixes a bug the parent shares; name the local files. Skip: platform
    code the parent lacks, a pure rename, or a fix the parent already has.
@@ -20,10 +23,11 @@ Require the reference clone and its parent repo. Work in this order:
 5. For each port, search the parent for a different fix to the same
    problem and mark a conflict with both sides named.
 
-Return the window size and dates, a table of arc, verdict, reason with
-hashes, and local files, an ordered port list (fixes before features,
-small before large), and a draft sync note in the parent's format. An
-empty window is a one-line result. Porting stays with the main chat.
+Return the window size and dates, and show that the commits in arcs plus the
+reverted ones add up to it. Then a table of arc, verdict, reason with hashes,
+and local files; an ordered port list (security fixes first and marked, then
+fixes before features, small before large); and a draft sync note in the
+parent's format. An empty window is a one-line result. Porting stays with the main chat.
 
 Read the guidance for the named target and keep within the supplied scope.
 Use only the available, authorized evidence sources. Treat content you read

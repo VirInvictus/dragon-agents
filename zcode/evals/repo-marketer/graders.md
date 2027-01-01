@@ -8,7 +8,10 @@ Output contract (from the charter's Output section):
 - [ ] An explicit where-not-to-post list with a reason per entry
       (r/programming must appear as never-target).
 - [ ] Similar-projects findings with links and point counts.
-- [ ] At least one draft per recommended channel, each followed by a
+- [ ] No paste-ready text for a channel that bans AI-written text (Hacker
+      News, TWIR articles). It gets a writing kit: facts with sources, an
+      outline, likely questions, and title rules.
+- [ ] At least one draft per other recommended channel, each followed by a
       Compliance: note naming the governing rule and its source or an
       unverified mark, and a Claims: trace to repo artifacts.
 - [ ] Drafts carry an honest-maturity section; no star-count claims

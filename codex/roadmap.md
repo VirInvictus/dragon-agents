@@ -36,6 +36,8 @@ The Codex, ZCode, and Claude editions ship from `main`. The
   their Latest slot.
 - `codex-v0.3.14`, 2026-12-31. Fix checks that gave wrong answers.
 - `codex-v0.4.0`, 2026-12-31. Give thin profiles their method.
+- `codex-v0.4.1`, 2026-12-31. Carry the new checks from ZCode v1.13.0 into 20
+  profiles.
 
 ## Open
 

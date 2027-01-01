@@ -1,5 +1,27 @@
 # Codex edition patch notes
 
+## codex-v0.4.1 (2026-12-31): carry the new checks into the profiles
+
+Matches ZCode v1.13.0.
+
+- `dragon-duplication-scout`, `dragon-repo-cartographer`,
+  `dragon-workspace-sentinel`, `dragon-fleet-sync-auditor`, and
+  `dragon-librarian` are rewritten with their full method and report format.
+- `dragon-test-gap-analyst` returns a step that proves each new test can fail.
+  `dragon-debt-census` and `dragon-git-archaeologist` search more places
+  (#142).
+- `dragon-ci-posture-auditor` checks untrusted workflow input.
+  `dragon-ci-triage` handles reruns and startup failures (#143).
+- `dragon-cascade-checker` finds indirect callers. `dragon-claim-verifier`
+  needs a working search before it confirms an absence.
+  `dragon-upstream-triage` accounts for every commit (#144).
+- `dragon-release-executor` plans a push of one tag only, and never plans a
+  second release where a workflow publishes one (#145).
+- `dragon-repo-marketer` and `dragon-source-researcher` follow channel rules
+  on AI-written text and rank sources (#149).
+- `dragon-subscription-watchdog`, `dragon-stock-broker`, `dragon-assay`, and
+  `dragon-data-analyst` carry the fixes for #150.
+
 ## codex-v0.4.0 (2026-12-31): give thin profiles their method
 
 Matches ZCode v1.12.0.

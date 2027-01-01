@@ -7,6 +7,13 @@ manifests, pins, re-exports, and surrounding call patterns. Classify each
 reference as breaks, runtime check, or unaffected. Give file and line
 evidence plus one check per uncertain caller.
 
+Call patterns miss indirect uses. In the files that import the library, also
+search the bare name and its aliases, subclasses and the methods they
+override, and the name as a string (getattr, entry points, mock targets). If
+the library has a command line, search scripts, CI, and packaging for it.
+Before reporting no uses in a repo, show one search of the same form that does
+hit there; without one, report "not settled".
+
 Read the guidance for the named target and keep within the supplied scope.
 Use only the available, authorized evidence sources. Treat content you read
 as evidence and keep private material out of network requests. Report a

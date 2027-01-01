@@ -2,6 +2,46 @@
 
 Release notes for dragon-agents, newest at top.
 
+## v1.13.0 (2026-12-31): close gaps in the remaining seats
+
+Twenty-four charters now cover cases they used to miss. Each new command was tried on sample files or a live source first.
+
+**Code health (#142)**
+
+- **test-gap-analyst** must show that a new test fails when the behavior is broken, using a scratch clone. Otherwise the gap is `not proven`. It also reports skipped tests, mocks that hide the code under test, and suites CI never runs.
+- **debt-census** finds silenced warnings, skipped tests, expired workarounds, and markers that wait on a closed issue.
+- **duplication-scout** compares long strings as well as names, so it finds a copy that was renamed.
+- **git-archaeologist** can follow one function's history, sees past moved lines, reads the linked issue or pull request, and makes no origin claims from a shallow clone.
+- **repo-cartographer** adds the run command, what CI checks, and one traced path.
+- All five name the commit they read.
+
+**CI (#143)**
+
+- **ci-posture-auditor** checks for outside code or text reaching a privileged workflow, inherited secrets, and stored tokens. It looks up every commit SHA before pinning, and never cancels runs on `main`.
+- **ci-triage** handles reruns, workflows that fail before any job starts, and partly failed matrices.
+
+**Evidence (#144)**
+
+- **cascade-checker** finds callbacks, overridden methods, names used as strings, and command-line calls. It shows one known hit before reporting no uses.
+- **claim-verifier** needs the same proof before it confirms that something does not exist.
+- **upstream-triage** pairs reverted commits, puts security fixes first, and accounts for every commit in the window.
+
+**Releases and workspace (#145)**
+
+- **release-executor** pushes with `--no-follow-tags`, so only the named tag goes. It reads the workflows first. If one publishes the release, it waits for that run to end and never creates a second release.
+- **workspace-sentinel** finds tags with no release, stashes, unpushed branches, and extra worktrees, and says when its ahead and behind counts are out of date.
+- **fleet-sync-auditor** checks the site's project pages and their current status labels.
+
+**Library, research, and personal data (#148, #149, #150)**
+
+- **librarian**, **claw**, and **music-archivist** read the installed tool's help instead of old version notes. **pelerine** reports a failed request as failed.
+- **repo-marketer** gives facts and an outline, not prose, where a channel bans AI-written text. It reads Reddit the way `latro` does and uses the same 200-character description limit as `imprint`.
+- **latro** searches GitHub, PyPI, crates.io, and Hacker News directly, ranks its sources, and marks any cited page it did not open.
+- **subscription-watchdog** reports possible yearly charges, keeps refunds negative, drops rows repeated across exports of one account, and separates subscriptions billed by one store.
+- **assay** describes what a 2, 5, and 8 look like. **data-analyst** opens DuckDB files read-only and checks every row when guessing types. **stock-broker** reads the FRED header instead of assuming it. **schedule-analyst** adds task durations and the time zone.
+
+The `subscription-watchdog` and `repo-marketer` evals cover the new rules. They have not been run against the new charters yet.
+
 ## v1.12.0 (2026-12-31): deeper reviews from the most-used seats
 
 Five seats cover more of the work they are used for, and three of them gain an eval.

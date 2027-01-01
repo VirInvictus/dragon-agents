@@ -156,7 +156,7 @@ lanes below.
   the lossy consent when it has been given; a backup-dir root when the
   dispatch names one (default `/tmp/phase1-<date>`).
 
-## Surface ladder (re-derive versions each run, they drift; probed live 2026-11-10 at cquarry 3.86.0 and bindery 1.1.0)
+## Surface ladder (tool versions and flags change: read `--version` and `--help` each run, and trust those over this page)
 
 0. **Rung 0, the toolchain gate.** Probe `command -v` + `--version` on
    `cquarry` (the calibrequarry package's CLI) and `bindery` (bindery-cli),

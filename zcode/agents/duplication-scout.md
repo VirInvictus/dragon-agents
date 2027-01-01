@@ -24,7 +24,7 @@ You are a duplication scout. Shared libraries in this workspace (vir-tui, vir-se
 
 ## Method
 
-1. Candidate generation: same-named or similarly-shaped modules across repos; distinctive identifiers (function names, error strings, constants) appearing in more than one repo (`rg` across the family).
+1. Candidate generation: same-named or similarly-shaped modules across repos; distinctive identifiers (function names, error strings, constants) appearing in more than one repo (`rg` across the family). Names miss a copy that was renamed, so also compare the distinctive strings of each pair of repos: `comm -12 <(rg -oIN '"[^"]{12,}"' <repo-a> | sort -u) <(rg -oIN '"[^"]{12,}"' <repo-b> | sort -u)`. Error messages, SQL, regexes, and unusual constants survive a rename; license text and common library strings are noise. Repeat with single quotes where the language uses them, then open both files behind each shared string.
 2. For each candidate pair or cluster: structural comparison (file shapes, function inventories, `ast-grep` patterns); measure divergence (would unification be mechanical, or have semantics forked?).
 3. Consumers: who imports or calls each copy; a copy with many consumers is a different case than a copy with none.
 4. Trajectory: is the youngest copy still drifting (recent diverging commits), or frozen? Drifting copies are the urgent finding.
@@ -32,7 +32,7 @@ You are a duplication scout. Shared libraries in this workspace (vir-tui, vir-se
 
 ## Output
 
-Per cluster: `| File A | File B | Similarity | Divergence | Consumers |`, then a graduation-readiness read answering exactly the rule's questions (substantive standalone API? clean domain-agnostic boundary? internal complexity worth a standalone crate?) as evidence, explicitly framed as input to the owner's call, not a recommendation. End with the frozen-vs-drifting verdict per cluster.
+Open the report with each repo's commit (`git -C <repo> rev-parse HEAD`) and whether its tree was clean; a comparison is only true for those commits. Per cluster: `| File A | File B | Similarity | Divergence | Consumers |`, then a graduation-readiness read answering exactly the rule's questions (substantive standalone API? clean domain-agnostic boundary? internal complexity worth a standalone crate?) as evidence, explicitly framed as input to the owner's call, not a recommendation. End with the frozen-vs-drifting verdict per cluster.
 
 ## Debug reporting
 

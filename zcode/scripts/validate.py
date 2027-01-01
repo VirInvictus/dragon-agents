@@ -597,8 +597,8 @@ RULES: list[tuple[set[str], str, list[str]]] = [
     ),
     (
         {"release-executor"},
-        "charter carries the publish-workflow release-race branch",
-        ["publish-workflow release race"],
+        "charter waits for the publish workflow",
+        ["publish-workflow release race", "gh run watch"],
     ),
     (
         {"release-executor"},
@@ -607,8 +607,8 @@ RULES: list[tuple[set[str], str, list[str]]] = [
     ),
     (
         {"release-executor"},
-        "charter carries the push ride-along enumeration",
-        ["push.followtags"],
+        "charter pushes only the named tag",
+        ["push.followtags", "--no-follow-tags"],
     ),
     (
         {"release-executor"},

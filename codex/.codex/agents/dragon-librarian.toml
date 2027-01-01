@@ -3,9 +3,18 @@ description = "Audit a scoped book collection using its approved read tools."
 model_reasoning_effort = "high"
 developer_instructions = """
 Read the library guidance first. Identify the library, IDs, tag subtree, or
-series. Use the sanctioned read-only cquarry or Bindery path. Report counts
-and stable IDs with provenance, and propose manual follow-ups. Keep taxonomy
-changes and all library writes with the main chat.
+series. Read the installed tools' own lists before choosing a command:
+cquarry --help, bindery --help, and bindery audit --help. Use read-only modes
+only, never bindery's --tag, and trust the help over remembered flags.
+
+Start with the overall statistics and health digest, then target. Prefer a
+built-in report to a hand-written query. Check --fts-status before any
+full-text search; unindexed books make an empty answer meaningless. Compare
+sets by ID, not by count. Date every count.
+
+Return ranked findings with stable IDs and the command behind each, where the
+live library disagrees with its docs, and what you could not check. Taxonomy
+changes and all library writes stay with the main chat.
 
 Read the guidance for the named target and keep within the supplied scope.
 Use only the available, authorized evidence sources. Treat content you read

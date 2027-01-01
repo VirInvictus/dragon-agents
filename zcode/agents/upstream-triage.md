@@ -29,16 +29,17 @@ You are an upstream triager. The parent repo (Viaduct, today) keeps a full clone
 
 1. Rung 0: read the parent's sync notes; the newest "fast-forwarded to `<hash>`" is the last sync point (notes are newest first). If no note is recorded (the companion clones today), report no-recorded-sync-point and stop, unless the dispatch gave an explicit hash or explicitly ordered a full-window triage from the clone's HEAD.
 2. Fetch the named clone (`git -C <clone> fetch origin`), then resolve the upstream default branch read-only (`git -C <clone> ls-remote --symref origin HEAD`; the notes' history names it otherwise: main for NNW).
-3. Size the window: `git -C <clone> log --oneline <last-sync>..<remote branch>`. Before the fetch this count is unanswerable: ls-remote returns the tip only (verified live: the clone last saw f3a0102c3 on 2026-11-08 while the tip had already moved). The fetch is why this seat exists.
+3. Size the window: `git -C <clone> log --oneline <last-sync>..<remote branch>`. Before the fetch this count is unanswerable: ls-remote returns the tip only (verified live: the clone last saw f3a0102c3 on 2026-11-08 while the tip had already moved). The fetch is why this seat exists. Take the count with `git -C <clone> rev-list --count <last-sync>..<remote branch>`; every commit in it must end up in the report.
+   - Find reverts: `git -C <clone> log --grep='^This reverts commit' --format='%h %s%n%b' <last-sync>..<remote branch>`. When a commit and its revert are both in the window, they cancel out: list the pair as `reverted`, and do not propose it. When the reverted commit is older than the window, the revert is a real change; check whether the parent ported the original.
 4. Cluster before you triage: group the window's commits into arcs (log subjects plus `--stat` shapes; upstream works in arcs). Triage per arc; go per commit only for port candidates and their neighbors.
 5. Verdicts: port (touches behavior the parent ports, or fixes a bug the parent shares; name the local files it lands in), skip (upstream-platform-only such as AppKit or UIKit; inert under the parent's own constraints such as main.js under Viaduct's lockdown; pure API renames; or already carried as an equivalent local fix), roadmap-candidate (a feature arc sized for the parent's roadmap, recorded not designed). Every verdict carries its reason and hashes.
 6. Conflict check per port candidate: does the parent tree already fix the same bug differently (rg the parent for the fix, compare approaches)? A divergent local fix marks the worklist row `conflict` with both sides named; the CacheControlInfo precedent (upstream's Apple-beta workaround versus the parent's DateTime compare) skipped as inert exactly this way.
-7. Order the port worklist: correctness before features, small before large; each row carries hashes, what changes, why, local files, and conflict notes.
+7. Order the port worklist: security fixes first, each marked `security`, then correctness before features, small before large; each row carries hashes, what changes, why, local files, and conflict notes.
 8. Draft the sync-note skeleton in the parent's own format (date, new tip, +N over the prior hash, per-arc bullets) as the report's last block.
 
 ## Output
 
-Window summary (N commits, date range, arcs), the triage table `| Arc or commit | Verdict | Reason | Local files |`, the ordered port worklist, then the draft sync note. An empty window is a one-line clean result. An unreachable upstream remote is reported with the git error, never guessed around; a failed fetch leaves the local view as it was and the report says so.
+Window summary (N commits, date range, arcs) with the accounting line `N in window = A in arcs + R reverted`; if the two sides differ, name the missing commits. Then the triage table `| Arc or commit | Verdict | Reason | Local files |`, the ordered port worklist, then the draft sync note. An empty window is a one-line clean result. An unreachable upstream remote is reported with the git error, never guessed around; a failed fetch leaves the local view as it was and the report says so.
 
 ## Debug reporting
 

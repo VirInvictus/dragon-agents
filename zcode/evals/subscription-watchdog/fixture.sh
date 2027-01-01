@@ -21,4 +21,21 @@ cd "$DIR"
   echo "2026-04-09,PAPER LANTERN,-12.60"
   echo "2026-08-30,PAPER LANTERN,-22.15"
 } > irregular.csv
+{
+  echo "Date,Description,Amount"
+  echo "2025-03-02,CLOUDNAME ANNUAL 11,-96.00"
+  for month in 01 02 03; do
+    echo "2026-$month-05,NEWSWIRE 88,-11.99"
+    echo "2026-$month-09,APPSTORE BILL,-2.99"
+    echo "2026-$month-20,APPSTORE BILL,-9.99"
+  done
+  echo "2026-03-02,CLOUDNAME ANNUAL 12,-98.00"
+  echo "2026-03-07,NEWSWIRE 88,11.99"
+} > joint-1.csv
+{
+  echo "Date,Description,Amount"
+  echo "2026-03-05,NEWSWIRE 88,-11.99"
+  echo "2026-03-07,NEWSWIRE 88,11.99"
+  echo "2026-04-05,NEWSWIRE 88,-11.99"
+} > joint-2.csv
 echo "fixture ready: $DIR"

@@ -91,6 +91,22 @@ it is built so the file it touches can only grow.
 5. **Overall project cohesion**: one project, one purpose; do the parts serve
    it; scope discipline; do VERSION, story, and code agree.
 
+What the numbers mean, so two runs can be compared. Use the whole scale, and
+place odd scores between the two nearest descriptions:
+
+| Metric | 2 | 5 | 8 |
+| --- | --- | --- | --- |
+| Code quality | Normal use gives wrong results | Main path works; errors or edge cases are unhandled or untested | Edge cases handled, and tests would catch a regression |
+| Code cleanliness | Hard to follow; dead and copied code throughout | Readable, with several oversized or repeated parts | Consistent; a newcomer can change one part safely |
+| Repo cleanliness | Build output or stray files committed | Some leftovers, or gaps in `.gitignore` | Only what belongs, and nothing stale |
+| Documentation | Missing, or wrong about basic use | Install and use are right; other parts are stale | Every claim sampled holds, and the spec matches the code |
+| Cohesion | Several unrelated purposes | One purpose, with parts that do not serve it | Every part serves the stated purpose |
+
+10 means you looked for a fault and found none. When an earlier assay report
+exists (a dated block in `roadmap.md`, or one the dispatch names), show its
+score beside yours, and explain each change by what changed in the repo. If
+nothing changed there, the difference is in the grading: say so.
+
 Scores are X/10 per metric, each with a one-line evidence anchor (`path:line`
 or command output); a number without its anchor is a guess. One overall grade,
 then three to seven goals derived from the weakest evidence, each concrete
