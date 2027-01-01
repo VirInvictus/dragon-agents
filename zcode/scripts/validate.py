@@ -927,7 +927,8 @@ def check_evals(root: Path = ROOT) -> None:
     A seeded seat directory must name a charter on the current roster and
     hold nonempty prompt.md and graders.md (issue #29), with the failing
     path named. Seeding stays incremental: an absent evals/ directory or
-    one with no seat directories passes.
+    one with no seat directories passes. Every eval must say where its input
+    comes from: a fixture.sh, or a `Live target:` line in the prompt (#127).
     """
     evals_dir = root / "evals"
     if not evals_dir.is_dir():
@@ -943,6 +944,16 @@ def check_evals(root: Path = ROOT) -> None:
             path = evals_dir / seat / filename
             ok = path.is_file() and bool(path.read_text(encoding="utf-8").strip())
             check(f"evals/{seat}/{filename} exists and is nonempty", ok)
+        prompt = evals_dir / seat / "prompt.md"
+        text = prompt.read_text(encoding="utf-8") if prompt.is_file() else ""
+        built = (evals_dir / seat / "fixture.sh").is_file()
+        check(
+            f"evals/{seat}/ has a fixture.sh or a live target",
+            f"/tmp/dragon-evals/{seat}" in text if built else "Live target:" in text,
+            "the prompt must name the folder fixture.sh builds"
+            if built
+            else "add fixture.sh, or a `Live target:` line to prompt.md",
+        )
 
 
 PATCHNOTES_HEADING = re.compile(r"^## v(\d+\.\d+\.\d+)")

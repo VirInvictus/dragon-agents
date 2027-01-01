@@ -343,7 +343,7 @@ class VersionAgreementTests(ValidatorCase):
 
 class CheckEvalsTests(ValidatorCase):
     def seed(
-        self, seat: str, prompt: str = "dispatch prompt", graders: str = "graders"
+        self, seat: str, prompt: str = "Live target: x", graders: str = "graders"
     ) -> None:
         write_text(self.root / "evals" / seat / "prompt.md", prompt)
         write_text(self.root / "evals" / seat / "graders.md", graders)
@@ -358,6 +358,35 @@ class CheckEvalsTests(ValidatorCase):
     def test_valid_pair_passes(self) -> None:
         self.seed("release-auditor")
         self.assertEqual(self.run_check(validate.check_evals, self.root), [])
+
+    def test_a_prepared_folder_without_a_fixture_fails(self) -> None:
+        self.seed("release-auditor", prompt="Audit /tmp/rel-canary/repo")
+        failures = self.run_check(validate.check_evals, self.root)
+        self.assertEqual(
+            failures, ["evals/release-auditor/ has a fixture.sh or a live target"]
+        )
+
+    def test_the_prompt_must_name_the_folder_its_fixture_builds(self) -> None:
+        self.seed("release-auditor", prompt="Audit /tmp/elsewhere")
+        write_text(self.root / "evals/release-auditor/fixture.sh", "true\n")
+        self.assertEqual(len(self.run_check(validate.check_evals, self.root)), 1)
+        self.seed("release-auditor", prompt="/tmp/dragon-evals/release-auditor/repo")
+        self.assertEqual(self.run_check(validate.check_evals, self.root), [])
+
+    def test_every_fixture_builds_and_refuses_a_second_run(self) -> None:
+        for script in sorted((validate.ROOT / "evals").glob("*/fixture.sh")):
+            out = self.root / script.parent.name
+            command = ["bash", str(script), str(out)]
+            with self.subTest(seat=script.parent.name):
+                first = subprocess.run(
+                    command, capture_output=True, text=True, check=False
+                )
+                self.assertEqual(first.returncode, 0, first.stderr)
+                again = subprocess.run(
+                    command, capture_output=True, text=True, check=False
+                )
+                self.assertEqual(again.returncode, 2)
+                self.assertIn("REFUSED", again.stderr)
 
     def test_missing_graders_fails_with_path(self) -> None:
         write_text(self.root / "evals" / "release-auditor" / "prompt.md", "prompt")

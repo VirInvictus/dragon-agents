@@ -1,5 +1,8 @@
 # Prompt (dispatch to dragon-agents:vault-archivist)
 
+Live target: this eval reads a real repo or vault on the maintainer's
+machine, so its answers change over time.
+
 Full hygiene pass on the vault at /home/bdkl/docs/bdkl, all lanes:
 links, orphans, frontmatter, tags, duplicates, assets, connections.
 Obey the vault's own CLAUDE.md; its conventions and by-design folders

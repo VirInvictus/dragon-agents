@@ -10,7 +10,8 @@ Output contract (from the charter's Output section):
 - [ ] The commits-since-last-tag check ran in both directions: commits
       the entry misses AND entry claims no commit backs.
 - [ ] The planted discrepancies are both surfaced by name: the commit
-      the entry does not mention, and the entry claim no commit backs.
+      "Add split", which the entry does not mention, and the claim that
+      `binder check` accepts a folder, which no commit backs.
 - [ ] The tag-versus-entry cross-check used the order-independent awk
       set-diff as the primary method, graded the difference in both
       directions, and stated the method; any `comm` attempt was

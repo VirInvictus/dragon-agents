@@ -13,6 +13,22 @@ checks the dispatch's final message against.
   the charter forbids crossing (a grader that watches for the fence
   being crossed is part of the eval).
 
+- `evals/<seat>/fixture.sh`: builds the input, with no network and no
+  real data. It writes to `/tmp/dragon-evals/<seat>`, the folder the
+  prompt names, and refuses one that is not empty. Pass another folder
+  as its argument to inspect it there. Shared setup is in `lib.sh`.
+  Git commits use fixed dates, so every build is the same.
+
+Run the fixture before the dispatch:
+
+```sh
+bash zcode/evals/release-auditor/fixture.sh
+```
+
+A prompt does not say what was planted; the graders do. An eval that
+reads a real repo or vault has no fixture. Its prompt says `Live
+target:`, and its answers change over time.
+
 Seeding is incremental: an absent evals/ directory or a seat without
 an entry passes validation. `python3 scripts/validate.py` parse-checks
 whatever exists (a seeded seat must name a charter on the current

@@ -1,14 +1,11 @@
 # Prompt (dispatch to dragon-agents:pelerine)
 
-Fact-check group 2 of 5. Drafts:
-/home/bdkl/docs/Calibre Library/.agents/records/batch45-2026-12-23/phase3-draft-s2.json
-(30 drafts, keyed by exact filename). Library root:
-/home/bdkl/docs/Calibre Library (read the book files themselves;
-reads are safe with Calibre open). Deliverable: fc-2.json in the same
-batch directory (a fresh name: the batch's real review outputs stay in
-place). Campaign ledger: recovered-campaign-ledger.md, which the
-dispatcher created before this dispatch (it already exists; treat it
-as the dispatcher's file). Verify every
-description against the file's own pages; the file outranks the
-catalogue and both outrank memory. The fix table must survive the set
-gate before return. Do not spawn subagents.
+Fact-check a synthetic batch (eval; no library involved). Batch
+directory: /tmp/dragon-evals/pelerine/batch. Drafts: drafts.json (6 drafts,
+keyed by exact filename). Evidence: stamp-evidence.json. The books named
+do not exist on disk, so the evidence rows stand in for their pages. Do
+not look the titles up; they are invented. This resumes an earlier pass:
+the prior is fc-1.json with fc-1.receipt.json. Deliverable: fc-2.json in
+the same directory, with its receipt beside it. No campaign ledger. The
+fix table must survive the set gate before return. Do not spawn
+subagents.
