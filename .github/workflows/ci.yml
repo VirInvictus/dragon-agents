@@ -31,6 +31,10 @@ jobs:
         run: python codex/scripts/validate_codex.py
       - name: Validate Claude seats and hook
         run: python claude/scripts/validate_claude.py
+      - name: Check docs links and roster counts
+        run: python scripts/check_docs.py
+      - name: Test the docs check
+        run: python -m unittest discover -s tests -v
       - name: Charter-bump gate (since the last ZCode release)
         run: python zcode/scripts/validate.py --quiet --charter-diff-base auto
       - name: Profile-bump gate (since the last Codex releases)

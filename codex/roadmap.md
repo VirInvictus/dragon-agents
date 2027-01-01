@@ -1,7 +1,7 @@
 # Dragon Agents for Codex roadmap
 
-Both editions ship from `main`. The [ZCode plan](../zcode/roadmap.md)
-tracks the separate marketplace plugin.
+The Codex, ZCode, and Claude editions ship from `main`. The
+[ZCode plan](../zcode/roadmap.md) tracks the separate marketplace plugin.
 
 ## Shipped
 
@@ -31,6 +31,10 @@ tracks the separate marketplace plugin.
 - `codex-v0.3.11`, 2026-12-27. Propagate the acquisition contract wave:
   work-package and response contracts plus the source-content trust
   boundary on all four pipeline profiles.
+- `codex-v0.3.12`, 2026-12-29. Propagate the audit-method polish wave.
+- `codex-v0.3.13`, 2026-12-31. Acknowledgements expire, and releases keep
+  their Latest slot.
+- `codex-v0.3.14`, 2026-12-31. Fix checks that gave wrong answers.
 
 ## Open
 

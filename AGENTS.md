@@ -11,6 +11,8 @@ implementations and guidance.
   evals. It loads from `claude/` with its own marketplace file.
 - Keep the root Codex discovery links pointed at the canonical edition files.
   For work spanning editions, read each edition's guidance and run each suite.
+- After a docs or roster change, run `python3 scripts/check_docs.py`. It checks
+  relative links, the README roster tables, and the stated counts.
 - Keep release lines independent. ZCode's manifest version agrees with
   `zcode/patchnotes.md` and tags use `vX.Y.Z`. Codex's version comes from
   `codex/VERSION` and tags use `codex-vX.Y.Z` with notes from

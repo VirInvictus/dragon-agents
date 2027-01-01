@@ -4,7 +4,7 @@
 charter-architect design dispatch's final message (read-only design mode;
 probe log below; no session run, no quota consumed, no credential file
 touched). The decision record this annex supports is the "Edition decision
-record (2026-12-19)" section of [../../AGENTS.md](../../AGENTS.md); the
+record (2026-12-19)" section of [../../../AGENTS.md](../../../AGENTS.md); the
 lane declined an edition the same day. Verdict: **declined (for today)**,
 a timing verdict, not a feasibility one.
 
@@ -281,7 +281,7 @@ the official binary.
 
 ## Revisit triggers
 
-Recorded in [../../AGENTS.md](../../AGENTS.md): (1) a named recurring job
+Recorded in [../../../AGENTS.md](../../../AGENTS.md): (1) a named recurring job
 inside agy sessions, two real dispatches in one month where dragon-seat
 work would have run in agy; (2) quota headroom or separation; (3) surface
 stabilization (the tool-validation hang bug fixed, frontmatter schema

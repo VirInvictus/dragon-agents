@@ -199,6 +199,6 @@ twice wiped it to "inherit default" on this setup.
 
 Practical sources for every claim above: [references.md](references.md),
 section "Model routing". The deep version, with all numbers and their
-as-of dates, is [research/glm53-optimization-report.md](../research/glm53-optimization-report.md)
-(Q3) and [research/harness-optimization-report.md](../research/harness-optimization-report.md)
+as-of dates, is [research/glm53-optimization-report.md](research/glm53-optimization-report.md)
+(Q3) and [research/harness-optimization-report.md](research/harness-optimization-report.md)
 (Q5, "cheap verification").

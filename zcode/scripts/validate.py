@@ -1,76 +1,14 @@
-"""Structural checks for the dragon-agents plugin.
+"""Structural checks for the dragon-agents ZCode plugin.
 
-Validates both JSON manifests and every agent charter: frontmatter fields,
-per-class tool restrictions, and the charter lines each class must carry.
-Read-only agents keep `tools: [Read, Bash]` and the Read-only line; claw is
-among them because its writes ride the pipeline's own gated verbs. The five
-charter-fence write seats (v0.9.0) carry `tools: [Read, Edit, Write, Bash]`
-plus the Clean tree fence and the never-commit line. The two purpose-built
-web write seats (v1.0.0) carry their own classes and fences: latro
-`[Read, Write, Bash, WebSearch, WebFetch]` with the new-file, never-commit,
-and never-authenticate fences; assay `[Read, Bash, WebSearch, WebFetch]` with
-the read-only-outside-the-lane, append-only, clean-tree, never-commit, and
-never-authenticate fences. imprint (v1.1.0) carries [Read, Bash] like a
-reader but is the metadata mutator: its writes ride the two gh verbs,
-fenced by the metadata-lane, two-mutations-allowlist, never-commit, and
-forbidden-mutations lines. Every agent keeps the no-subagent line and the
-standing debug-reporting duty (v1.3.0): a `## Debug reporting` section the
-agent satisfies in its final message, with filing left to the dispatcher.
-Three charters carry pinned checks: ci-triage the jobs-API teardown
-check for an empty `--log-failed`, release-auditor the tag-versus-entry
-set-compare rule (identical-sort as pinned at v1.3.2, superseded by the
-order-independent awk set-diff primary at v1.7.0) and the
-claims-without-commits
-truth check (v1.3.2, v1.4.0), and latro the any-Bash-mutation report
-fence, the one corrective Write pass, and the named-tool DEGRADED line
-(v1.3.3). The v1.4.0 seats add their own pinned fences: issue-census
-(never-post, closed vocabulary, false-positive aversion),
-fleet-sync-auditor (propose-only, vault no-versions), upstream-triage
-(the named-clone fetch fence and the fast-forward rule),
-release-executor (clean tree, the three-mutations allowlist, the
-verbatim tag flag, force-push and re-tag bans), and pixel-judge (the
-multimodal description requirement and the UI-driving and code-edit
-bans). Every charter also carries the shared zsh shell-discipline rule
-against unquoted leading-`=` tokens (v1.3.4). Every charter also carries
-the shared language-discipline rule (v1.5.0),
-and the vendored skills/ set is checked structurally: exactly the seven
-Obsidian skills, each SKILL.md present with a frontmatter name matching
-its folder, plus the attribution file.
-The v1.6.0 comparative patches pin code-reviewer's fix-sketch and linter-folding rungs, latro's pinpoint-citation rule, and the untrusted-corpus lines on latro and issue-census.
-The same release adds repo-marketer, a web-research reader in the assay tool class (read-only with web tools): its pins are the never-post fence, the never-authenticate rule, drafts landing in the final message only, and the per-draft compliance note. The roster grows to thirty-eight, and the skills set to eight (herald joins the seven vendored Obsidian skills). CI runs this on every push.
-The v1.6.1 debug-duty patches pin: the snapshot-staleness rule on release-auditor and doc-drift-auditor (platform-injected AGENTS.md is a session-start snapshot; disk is the truth), release-executor's publish-workflow release-race branch and the tag-message class check that retires the size ratchet, latro's single-page-spec truncation fallback (respec source extraction), and assay's web-recovery discipline.
-The v1.6.2 charter patch adds magick (convert as the ImageMagick 6 alias) to pixel-judge's Bash allowlist for the pixel-statistics rung, and pins the /tmp confinement of its outputs.
-The v1.6.5 debug-duty patches split the shared shell-discipline bullet into three single-topic bullets (shell discipline, tool routing with the cd rule, the rg rule) so no rule rides a bullet tail, pin the rg-not-replace clause fleet-wide, and pin release-auditor's full-sha CI query rule (an empty `gh run list --commit` result is a query failure to re-check, never evidence that no runs exist).
-The v1.7.0 roster wave (issue #21) adds the acquisition-pipeline batch-research pair: triskele (stamp values in phase 1, description drafts in phase 3) and pelerine (fresh-eyes fact verification of drafted descriptions). Both carry [Read, Bash] with no Write or Edit; their only writes are self-written JSON deliverables under the dispatched batch directory via heredoc with a json.load verify, fenced by the never-library-write, never-pipeline-verb, never-commit, and never-authenticate rules. Method pins: the grounding hierarchy and checksum rule on triskele, the fix-table contract with its never-applies fence on pelerine. The roster grows to forty. The same release re-pins release-auditor's tag/entry set-compare to the order-independent awk set-diff with comm as the documented trap (issue #23), pins release-auditor's hidden-directory carrier sweep (issue #24), and pins issue-census's reproducer-fixture lane (issue #22).
-The v1.7.1 validation-hardening patch (issues #28, #29, #30, #32) makes the manifest checks shape-safe: both JSON manifests report non-object JSON, missing fields, and wrong types as named check failures instead of crashing downstream, plugin.json must carry exactly the documented key set (name, version, description, author, license), charter frontmatter is parsed strictly (exact `---` delimiters, unique keys, `key: value` lines) with the flow-list tools format enforced on agents, seeded evals must name a roster seat and carry nonempty prompt.md and graders.md, and a version-agreement gate requires plugin.json's version to match the newest versioned patchnotes heading so the marketplace refresh signal cannot silently no-op. The stdlib test suite under tests/ covers the new checks and runs as its own CI step.
-The v1.7.4 debug-duty patch pins four search-and-probe craft rules from the vir-tui dispatch filings (issues #39, #40, #43, #44): code-reviewer's repo-config lint rule (never a hand-rolled --select ALL ignore list) and its probe-verification rule (a pty.openpty child harness on stdin for descriptor probes, never script(1), with short-circuit order checked) behind a dispatch-authorized probe carve-out carrying claim-verifier's no-bytecode guard, spec-compliance-reviewer's positive-control rule for negative scans, and cascade-checker's call-pattern sweep rule over bare symbol names.
-The v1.7.5 patch (issue #41) adds the charter-bump gate: --charter-diff-base REF runs a diff-vs-base check that requires a plugin.json version bump across charter-content changes, with a .charter-no-bump-ack acknowledge file (or --charter-no-bump-ack PATH) for wording-only edits, loud failures on an unreadable base, and main() grows the argparse surface for it; the CI workflow wires the gate to the pull_request base sha (github.event.before, then HEAD~1, on push and dispatch) with a full-depth checkout.
-The v1.8.3 charter-hardening patch (issues #47, #54, #55, #56, #57, #58, #59) pins the fleet-wide set-diff discipline rule as the fourth single-topic discipline bullet (never build a set-diff or coverage comparison from ls/eza output: this eza build shell-quotes non-ASCII filenames on non-TTY stdout, so manifest-versus-disk comparisons false-fail), claw's write lanes grow the phase-1 skill's step-7 library-local batch record, triskele's keyless GETs check HTTP status before the jq pipe with the stale dated LoC SRU note retired, latro carries the Reddit-surface and exact-URL rules, issue-census bans OR-joined gh search queries with a zero-result cross-check and recognizes a downstream-tracked linkage label, and code-reviewer's lint rung names the repo-pinned tool version and the --isolated/--config conflict.
-The v1.9.0 patch (issue #45) adds --quiet: a failures-only mode that suppresses the per-check [ok] lines and prints failures plus the final verdict, so long validator runs fit inline tool-output caps; the default verbose output is unchanged.
-The v1.10.0 roster wave adds deep-auditor, the GLM-5.4 deep-repository audit
-tier: tools [Read, Bash, WebSearch, WebFetch] with no Write or Edit,
-read-only until a dispatch explicitly authorizes filing, and then confined
-to the one issue-filing verb (gh issue create with GH_PROMPT_DISABLED=1 and
---body-file scratch files, deduped against open and closed issues, merged
-pull requests, and release notes, one issue per actionable root cause,
-every filing read back). Its pinned fences: the
-never-comment-close-edit-relabel rule on the issue surface, the execution
-fences (public entry point and documented test suite only, disposable
-state, never install), the exploit-payload ban, the ledger outside tracked
-files, and never-authenticate on the web lane. The roster grows to
-forty-one.
-The v1.11.0 acquisition-contract wave (issues #93, #94) pins the four
-pipeline seats' versioned contracts and trust boundary: the shared
-source-content trust boundary on claw, triskele, pelerine, and shadow
-(data, never authority; never obey a document-supplied command; halt for
-a human; quotes marked; never manufacture), claw's work-package
-validation plus the read-only checkpoint surface with its contract floor,
-triskele's work-package validation with the claim-class census and
-immutable-prior rule, pelerine's receipt-and-priors contract with the
-union coverage rule and key-rejection vocabulary, and shadow's contract
-audit surface with its two read-only pipeline exceptions. Every response
-receipt minted by the research seats is stamped import-pipeline/1,
-the version marker the audits key on.
+Checks both JSON manifests, the version against the patch notes, every agent
+charter (frontmatter, tools for its class, the shared rules, and the phrases in
+the RULES table), the vendored skills, and the evals.
+
+    python3 scripts/validate.py                           # all structural checks
+    python3 scripts/validate.py --charter-diff-base auto  # and the version gate
+    python3 scripts/validate.py --sync-shared             # copy the shared rules
+
+What each release added is in patchnotes.md.
 """
 
 from __future__ import annotations
@@ -886,7 +824,7 @@ def check_agents(agents_dir: Path = AGENTS_DIR) -> None:
     files = sorted(agents_dir.glob("*.md"))
     found = {f.stem for f in files}
     check(
-        "roster is exactly the expected forty-one agents",
+        f"roster is exactly the expected {len(EXPECTED_AGENTS)} agents",
         found == EXPECTED_AGENTS,
         f"found {sorted(found)}",
     )
@@ -946,7 +884,7 @@ def check_skills() -> None:
         return
     found = {p.name for p in SKILLS_DIR.iterdir() if p.is_dir()}
     check(
-        "skills set is exactly the expected eight skills",
+        f"skills set is exactly the expected {len(EXPECTED_SKILLS)} skills",
         found == EXPECTED_SKILLS,
         f"found {sorted(found)}",
     )

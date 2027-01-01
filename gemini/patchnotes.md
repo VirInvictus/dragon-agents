@@ -4,6 +4,13 @@ Notes for the gemini lane (Antigravity CLI and Gemini CLI research, and any
 future edition work), newest at top. Dated entries only; this lane has no
 version tags until an edition exists to tag.
 
+## 2026-12-31: edition conditions checked again
+
+The edition stays declined. [AGENTS.md](AGENTS.md) records the status of all
+four conditions. The hang on a misspelled tool name is fixed in `agy` 1.6.7,
+but the weekly Gemini limit was nearly used up by normal work. The README no
+longer names CLI versions, which go stale.
+
 ## 2026-12-20: distilled guide page
 
 ### gemini/docs/guide/ exists: the Antigravity CLI research becomes operator guidance

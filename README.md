@@ -31,9 +31,11 @@ The editions share a repository, not a runtime. Codex separates research profile
 python3 zcode/scripts/validate.py
 python3 codex/scripts/validate_codex.py
 python3 claude/scripts/validate_claude.py
+python3 scripts/check_docs.py
 (cd zcode && python3 -m unittest discover -s tests -v)
 (cd codex && python3 -m unittest discover -s tests -v)
 (cd claude && python3 -m unittest discover -s tests -v)
+python3 -m unittest discover -s tests -v
 ```
 
 ## Reporting issues

@@ -202,4 +202,4 @@ the pin table is re-verified after every reinstall rather than assumed.
 Every number above is sourced with its as-of date in
 [references.md](references.md) (sections "Platform mechanics" and
 "Known bugs"). The deep version is
-[research/glm53-optimization-report.md](../research/glm53-optimization-report.md).
+[research/glm53-optimization-report.md](research/glm53-optimization-report.md).

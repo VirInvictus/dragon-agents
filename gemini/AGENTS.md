@@ -50,6 +50,25 @@ casual scaffold:
   documented or measured, so a subset size is arithmetic rather than
   eviction behavior.
 
+### Status on 2026-12-31 (`agy` 1.6.7)
+
+| Condition | Status | Evidence |
+| --- | --- | --- |
+| A named recurring job | Probably met | `/audit` was typed 49 times and `/issue-sweep` 13 times in December, over 13 days. Both can use seats. The count doesn't show that a seat would have helped. |
+| Quota headroom | **Not met** | `agy usage --json` showed 1% of the weekly Gemini limit left, four days before its reset. The separate Claude and GPT limit was unused. |
+| Hang fixed, schema stable | **Half met** | A subagent with a misspelled tool name now fails within 10 seconds: `unknown component: tool "read_fiel" not found in registry`. The same subagent spelled correctly worked. Only one minor release line (1.6) has been seen, so stability over two is not shown. |
+| Budget accounting known | Partly met | The 1.6.7 changelog says that agents count against the 20,000 tokens unless `subagent: false` is set. It gives no size for each. |
+
+The decision stands: no edition. Quota is now the main obstacle. The two
+test runs, one small subagent each on Claude Sonnet 5.5 (Low), used about 3%
+of that group's weekly limit.
+
+If a pilot happens, start with seats that only read and that those two skills
+can use: `issue-census`, `repo-cartographer`, `claim-verifier`,
+`spec-compliance-reviewer`, `ci-triage`, and `slop-reader`. Write short
+descriptions. All 41 ZCode ones come to about 7,600 tokens, over a third of
+the budget, and six in the Claude edition's style would be about 450.
+
 When the conditions fire, the shape is a six-to-eight-seat pilot under
 `gemini/` (markdown subagents, a validate_gemini.py, an agents.json
 manifest registration into the repo), mirroring codex-v0.1.0; the

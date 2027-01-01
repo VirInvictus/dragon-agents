@@ -4,7 +4,7 @@
 [![Release](https://img.shields.io/github/v/tag/VirInvictus/dragon-agents)](https://github.com/VirInvictus/dragon-agents/releases)
 [![ci](https://github.com/VirInvictus/dragon-agents/actions/workflows/ci.yml/badge.svg)](https://github.com/VirInvictus/dragon-agents/actions/workflows/ci.yml)
 
-A local ZCode plugin of research subagents: **forty-one agents** (twenty-seven read-only, thirteen chartered write seats, one multimodal judge) and **eight skills**, installed through a directory marketplace. Read-only agents gather and report; the main thread decides and edits. Write seats exist only under chartered fences: propose-first, enumerated apply, read-back verification, never a commit. No agent spawns subagents. Every dispatch ends with a debug report of the friction it hit, filed by the dispatcher as issues so the roster keeps a dated improvement record.
+A local ZCode plugin of research subagents: **41 agents** (27 read-only, 13 chartered write seats, one multimodal judge) and **8 skills**, installed through a directory marketplace. Read-only agents gather and report; the main thread decides and edits. Write seats exist only under chartered fences: propose-first, enumerated apply, read-back verification, never a commit. No agent spawns subagents. Every dispatch ends with a debug report of the friction it hit, filed by the dispatcher as issues so the roster keeps a dated improvement record.
 
 **Fleet at a glance**
 
@@ -147,15 +147,12 @@ heading), every charter's frontmatter and tool class, and
 the pinned fence lines each charter must carry (read-only lines,
 never-commit fences, the shell and language discipline rules, per-seat
 method pins such as the census's never-post fence), the exact roster
-of forty-one, the eight-skill set, and the evals convention. Run both
+and skill set, and the evals convention. Run both
 before committing; CI runs the validator and the test suite on every push.
 
 `evals/<seat>/` holds per-seat dispatch prompts and output-shape
-graders; the convention is documented and seeded incrementally (twelve
-seats seeded so far); an empty or absent directory passes
-validation,
-while a seeded seat must name a roster charter and carry both files
-nonempty).
+graders, plus a script that builds the input. Not every seat has one;
+[evals/README.md](evals/README.md) explains the format.
 
 `AGENTS.md` documents the plugin's rules, the marketplace mechanics,
 and the runtime gotchas; read it before changing how the plugin is

@@ -1,10 +1,11 @@
 # gemini lane
 
 Research lane for Google's agent CLIs on this machine: the open-source
-Gemini CLI (`gemini`, currently 0.74.0) and the closed-source Antigravity
-CLI (`agy`, currently 1.6.0). No edition exists; the 2026-12-19
+Gemini CLI (`gemini`) and the closed-source Antigravity
+CLI (`agy`). No edition exists; the 2026-12-19
 charter-architect design dispatch declined one on the scorecard, with
-revisit conditions recorded in [AGENTS.md](AGENTS.md). This folder
+revisit conditions and their current status recorded in
+[AGENTS.md](AGENTS.md). This folder
 carries research and its own patchnotes.
 
 Start at [docs/guide/gemini-cli.md](docs/guide/gemini-cli.md), the

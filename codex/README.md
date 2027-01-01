@@ -1,7 +1,7 @@
 # Dragon Agents for Codex
 
-Dragon Agents gives Codex 40 job-specific research profiles, a routing skill,
-and workflows for 12 jobs that can hand off an approved write to the main
+Dragon Agents gives Codex 41 job-specific research profiles, a routing skill,
+and workflows for 13 jobs that can hand off an approved write to the main
 chat. The [routing table](.agents/skills/dragon-route/references/routes.toml)
 is the complete roster and lists every profile, required capability, and model
 preference. The [model trials](docs/guide/research/model-evidence-2026-12-05.md)

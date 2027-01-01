@@ -7,7 +7,7 @@ How the roster is run on a normal day and a bad day.
 The platform default for concurrent subagents is twenty, with a
 three-layer nesting cap and a spawn error that explicitly tells the
 orchestrator not to retry. This fleet holds a standing budget of four,
-a deliberate third of the ceiling, for three reasons recorded in its
+a deliberate fifth of the ceiling, for three reasons recorded in its
 own history:
 
 1. **Storm headroom.** Hosted-model providers degrade under

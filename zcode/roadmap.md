@@ -2,7 +2,8 @@
 
 Forward plan for the dragon-agents roster: what shipped, what could ship
 next and under what conditions, and what was declined with reasons so no
-future session re-litigates it. Updated as of v1.11.0.
+future session re-litigates it. [patchnotes.md](patchnotes.md) has the
+latest release.
 
 ## Standing rules (how this roster grows)
 
@@ -516,7 +517,8 @@ future session re-litigates it. Updated as of v1.11.0.
       Why: ZCode's model pins live in client settings and global-file
       prose, both wipe-vulnerable on reinstall; a repo-checked table
       makes pin recovery and seat routing mechanically verifiable.
-- [ ] **Docs-roster parity gate**: validate that prose roster listings
+- [x] **Docs-roster parity gate** (2026-12-31, `scripts/check_docs.py`
+      at the repo root, which also checks relative links): validate that prose roster listings
       (the ZCode global's name list, README fleet tables) cover
       `agents/*.md` exactly. The Codex CI proves declared-vs-documented
       gates work; content-level drift like the assay rubric mismatch is
