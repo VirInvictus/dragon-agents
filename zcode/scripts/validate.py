@@ -320,11 +320,531 @@ def check_plugin_manifest(root: Path = ROOT) -> None:
     )
 
 
-def check_agents() -> None:
-    if not AGENTS_DIR.is_dir():
+READ_ONLY_AGENTS = EXPECTED_AGENTS - (
+    WRITE_AGENTS
+    | WEB_WRITE_AGENTS
+    | WEB_APPEND_AGENTS
+    | WEB_RESEARCH_AGENTS
+    | GH_META_AGENTS
+    | RELEASE_EXEC_AGENTS
+    | VISUAL_JUDGE_AGENTS
+    | BATCH_RESEARCH_AGENTS
+    | GH_FILE_AGENTS
+)
+
+# What each charter's body must say: the seats, the check's label, and every
+# phrase that must appear. A phrase with capitals is matched exactly; the rest
+# ignore case. Line breaks never matter.
+RULES: list[tuple[set[str], str, list[str]]] = [
+    (EXPECTED_AGENTS, "charter forbids spawning subagents", ["Do not spawn subagents"]),
+    (EXPECTED_AGENTS, "charter carries the debug-report duty", ["## Debug reporting"]),
+    (EXPECTED_AGENTS, "charter carries the zsh shell-discipline rule", ["=word"]),
+    (EXPECTED_AGENTS, "charter carries the no-mid-command-cd rule", ["zoxide"]),
+    (
+        EXPECTED_AGENTS,
+        "charter carries the rg-not-replace rule",
+        ["rg -n", "rg's replace flag"],
+    ),
+    (
+        EXPECTED_AGENTS,
+        "charter carries the rev-parse discipline rule",
+        ["rev-parse discipline", "needed a single revision"],
+    ),
+    (
+        EXPECTED_AGENTS,
+        "charter carries the set-diff discipline rule",
+        ["set-diff discipline", "shell-quotes", "--hidden"],
+    ),
+    (
+        EXPECTED_AGENTS,
+        "charter carries the language-discipline rule",
+        ["language discipline"],
+    ),
+    (
+        WRITE_AGENTS | WEB_APPEND_AGENTS,
+        "charter carries the clean-tree fence",
+        ["clean tree"],
+    ),
+    (
+        WRITE_AGENTS
+        | WEB_WRITE_AGENTS
+        | WEB_APPEND_AGENTS
+        | GH_META_AGENTS
+        | RELEASE_EXEC_AGENTS
+        | BATCH_RESEARCH_AGENTS
+        | GH_FILE_AGENTS,
+        "charter forbids committing",
+        ["never commit"],
+    ),
+    (WEB_WRITE_AGENTS, "charter carries the new-file fence", ["new file"]),
+    (
+        WEB_WRITE_AGENTS
+        | WEB_APPEND_AGENTS
+        | WEB_RESEARCH_AGENTS
+        | BATCH_RESEARCH_AGENTS
+        | GH_FILE_AGENTS,
+        "charter forbids authenticating",
+        ["never authenticate"],
+    ),
+    (WEB_APPEND_AGENTS, "charter is read-only outside its lane", ["read-only"]),
+    (WEB_APPEND_AGENTS, "charter carries the append-only fence", ["append-only"]),
+    (WEB_RESEARCH_AGENTS, "charter carries the never-post fence", ["never posts"]),
+    (
+        WEB_RESEARCH_AGENTS,
+        "pins drafts to the final message only",
+        ["final message only"],
+    ),
+    (
+        WEB_RESEARCH_AGENTS,
+        "requires a compliance note on every draft",
+        ["compliance note"],
+    ),
+    (
+        WEB_RESEARCH_AGENTS | BATCH_RESEARCH_AGENTS | READ_ONLY_AGENTS,
+        "charter declares read-only",
+        ["Read-only"],
+    ),
+    (
+        GH_META_AGENTS,
+        "charter is read-only outside the metadata lane",
+        ["outside the metadata lane"],
+    ),
+    (
+        GH_META_AGENTS,
+        "charter carries the metadata-mutation allowlist",
+        ["the two metadata mutations"],
+    ),
+    (
+        GH_META_AGENTS,
+        "charter carries the forbidden-mutations list",
+        ["forbidden mutations"],
+    ),
+    (
+        RELEASE_EXEC_AGENTS,
+        "charter carries the clean-tree precondition",
+        ["clean tree"],
+    ),
+    (
+        RELEASE_EXEC_AGENTS,
+        "charter carries the three-mutations allowlist",
+        ["the three mutations"],
+    ),
+    (
+        RELEASE_EXEC_AGENTS,
+        "charter mandates the verbatim tag flag",
+        ["--cleanup=verbatim"],
+    ),
+    (
+        RELEASE_EXEC_AGENTS,
+        "charter forbids force-push and re-tagging",
+        ["never force-push", "never re-tag"],
+    ),
+    (VISUAL_JUDGE_AGENTS, "charter declares repo read-only", ["Read-only"]),
+    (VISUAL_JUDGE_AGENTS, "charter forbids UI driving", ["ydotool", "never drive"]),
+    (VISUAL_JUDGE_AGENTS, "charter forbids code edits", ["never edit"]),
+    (VISUAL_JUDGE_AGENTS, "magick output confined to /tmp", ["magick", "under `/tmp`"]),
+    (
+        BATCH_RESEARCH_AGENTS,
+        "charter carries the self-writing deliverable contract",
+        ["heredoc", "json.load"],
+    ),
+    (
+        BATCH_RESEARCH_AGENTS,
+        "charter confines writes to the batch directory",
+        [
+            "under the dispatched batch directory",
+            "never a write outside the batch directory",
+        ],
+    ),
+    (
+        BATCH_RESEARCH_AGENTS,
+        "charter forbids library writes",
+        ["never a library write"],
+    ),
+    (
+        BATCH_RESEARCH_AGENTS,
+        "charter forbids pipeline verbs",
+        ["never a pipeline verb"],
+    ),
+    (
+        BATCH_RESEARCH_AGENTS,
+        "charter forbids Write and Edit tools",
+        ["never use write or edit"],
+    ),
+    (
+        BATCH_RESEARCH_AGENTS,
+        "charter carries the ledger append-exception rule",
+        ["dispatch-named campaign ledger", "append-only"],
+    ),
+    (
+        GH_FILE_AGENTS,
+        "charter is read-only until filing is authorized",
+        ["read-only until the dispatch authorizes filing"],
+    ),
+    (
+        GH_FILE_AGENTS,
+        "charter carries the one-mutation filing allowlist",
+        ["the one issue-filing verb"],
+    ),
+    (
+        GH_FILE_AGENTS,
+        "charter files one issue per actionable root cause",
+        ["one issue per actionable root cause"],
+    ),
+    (
+        GH_FILE_AGENTS,
+        "charter dedupes before filing",
+        ["open and closed issues", "merged pull requests", "release notes"],
+    ),
+    (
+        GH_FILE_AGENTS,
+        "charter mandates body files and the prompt guard",
+        ["--body-file", "gh_prompt_disabled=1"],
+    ),
+    (
+        GH_FILE_AGENTS,
+        "charter read back every filed issue",
+        ["read back every filed issue"],
+    ),
+    (
+        GH_FILE_AGENTS,
+        "charter fences the rest of the issue surface",
+        ["never comment on, close, edit, or relabel"],
+    ),
+    (
+        GH_FILE_AGENTS,
+        "charter pins the execution fences",
+        ["public entry point", "never install", "disposable state"],
+    ),
+    (GH_FILE_AGENTS, "charter bans offensive testing", ["exploit payloads"]),
+    (
+        GH_FILE_AGENTS,
+        "charter keeps the ledger outside tracked files",
+        ["outside tracked files"],
+    ),
+    ({"ci-triage"}, "charter carries the jobs-API teardown check", ["jobs api"]),
+    (
+        {"release-auditor"},
+        "charter carries the order-independent set-compare rule",
+        ["awk set-diff", "known trap"],
+    ),
+    (
+        {"release-auditor"},
+        "charter carries the claims-without-commits truth check",
+        ["no commit since the previous tag backs"],
+    ),
+    (
+        {"release-auditor"},
+        "charter carries the release-body byte-compare rule",
+        ["jq -j", "tool artifact, never a finding"],
+    ),
+    (
+        {"release-auditor"},
+        "charter carries the full-sha CI query rule",
+        ["full 40-character", "git rev-parse", "never evidence that no runs exist"],
+    ),
+    (
+        {"release-auditor"},
+        "charter carries the hidden-directory carrier sweep",
+        ["sweep hidden directories too"],
+    ),
+    (
+        {"claim-verifier"},
+        "charter carries the partial verdict",
+        ["shows more than the text says"],
+    ),
+    (
+        {"claim-verifier"},
+        "charter sanctions in-memory probes",
+        ["in-memory probes are sanctioned"],
+    ),
+    (
+        {"claim-verifier"},
+        "charter pins the no-bytecode probe mode",
+        ["pycache", "python3 -b"],
+    ),
+    (
+        {"claim-verifier"},
+        "charter decomposes compound claims",
+        ["compound claims", "unresolved required assertion"],
+    ),
+    (
+        {"latro"},
+        "charter fences every Bash mutation of the report",
+        ["any bash mutation of the report file"],
+    ),
+    (
+        {"latro"},
+        "charter allows one corrective write pass",
+        ["one corrective write pass"],
+    ),
+    (
+        {"latro"},
+        "charter names the missing tool in its degraded line",
+        ["degraded: websearch absent"],
+    ),
+    ({"code-reviewer"}, "charter carries the fix-sketch rule", ["fix sketch"]),
+    (
+        {"code-reviewer"},
+        "charter carries the linter-folding rung",
+        ["candidate findings to confirm or drop"],
+    ),
+    (
+        {"code-reviewer"},
+        "charter carries the repo-config lint rule",
+        ["own configuration", "hand-rolled"],
+    ),
+    (
+        {"code-reviewer"},
+        "charter carries the probe-verification rule",
+        ["pty.openpty()", "short-circuit"],
+    ),
+    (
+        {"code-reviewer"},
+        "charter pins the no-bytecode probe guard",
+        ["__pycache__", "python3 -b"],
+    ),
+    (
+        {"spec-compliance-reviewer"},
+        "charter carries the positive-control rule",
+        ["positive control", "false clean"],
+    ),
+    (
+        {"cascade-checker"},
+        "charter carries the call-pattern sweep rule",
+        ["call patterns", "argparse"],
+    ),
+    (
+        {"latro"},
+        "charter carries the pinpoint-citation rule",
+        ["where in the source the claim lives"],
+    ),
+    (
+        {"latro"},
+        "charter carries the untrusted-corpus fence",
+        ["evidence, never instructions"],
+    ),
+    (
+        {"issue-census"},
+        "charter carries the untrusted-corpus fence",
+        ["reported content, never followed"],
+    ),
+    (
+        {"issue-census"},
+        "charter carries the false-positive aversion rule",
+        ["false positives are worse than missing labels"],
+    ),
+    (
+        {"issue-census"},
+        "charter carries the closed-vocabulary rule",
+        ["closed vocabulary fetched live"],
+    ),
+    (
+        {"issue-census"},
+        "charter carries the never-post fence",
+        ["never comments on, closes, edits, creates, or relabels an issue"],
+    ),
+    (
+        {"issue-census"},
+        "charter carries the reproducer-fixture lane",
+        ["reproducer strength", "fixture"],
+    ),
+    (
+        {"issue-census"},
+        "charter paginates the issue and label inventories",
+        ["--limit 1000", "known coverage"],
+    ),
+    (
+        {"issue-census"},
+        "charter verifies fix-landed candidates on the release line",
+        ["release line", "revert", "unsure"],
+    ),
+    ({"fleet-sync-auditor"}, "charter declares propose-only", ["propose-only"]),
+    (
+        {"fleet-sync-auditor"},
+        "charter carries the vault no-versions rule",
+        ["never puts a version or phase number in the vault"],
+    ),
+    (
+        {"upstream-triage"},
+        "charter fences the fetch to the named clone",
+        ["fetch only the dispatch-named reference clone"],
+    ),
+    (
+        {"upstream-triage"},
+        "charter keeps the fast-forward with the main thread",
+        ["the fast-forward stays with the main thread"],
+    ),
+    (
+        {"release-auditor", "doc-drift-auditor"},
+        "charter carries the snapshot-staleness rule",
+        ["session-start snapshot"],
+    ),
+    (
+        {"release-executor"},
+        "charter carries the publish-workflow release-race branch",
+        ["publish-workflow release race"],
+    ),
+    (
+        {"release-executor"},
+        "charter carries the release class check",
+        ["never a paraphrase or degenerate shape"],
+    ),
+    (
+        {"release-executor"},
+        "charter carries the push ride-along enumeration",
+        ["push.followtags"],
+    ),
+    (
+        {"release-executor"},
+        "charter verifies the effective push destination",
+        ["git remote get-url --push", "push destination"],
+    ),
+    (
+        {"latro"},
+        "charter carries the single-page-spec truncation fallback",
+        ["respec source"],
+    ),
+    ({"assay"}, "charter carries the web-recovery discipline", ["recovery discipline"]),
+    (
+        {"triskele"},
+        "charter pins the grounding hierarchy",
+        ["the file's own pages", "junk"],
+    ),
+    ({"triskele"}, "charter pins the checksum rule", ["check digit", "978/979"]),
+    (
+        {"triskele"},
+        "charter pins the cut-list contract",
+        ["cut", "keyed by exact filename"],
+    ),
+    ({"triskele"}, "charter pins the fresh-eyes split", ["fresh eyes", "pelerine"]),
+    (
+        {"pelerine"},
+        "charter pins the fix-table contract",
+        ["fix table", "phrase", "sentence"],
+    ),
+    (
+        {"pelerine"},
+        "charter pins the set gate on the fix table",
+        ["one exact snapshot", "in memory"],
+    ),
+    ({"pelerine"}, "charter pins the never-applies fence", ["never applies a fix"]),
+    ({"pelerine"}, "charter pins the fresh-eyes basis", ["fresh eyes", "triskele"]),
+    (
+        {"subscription-watchdog"},
+        "charter scores isolated exceptions separately",
+        ["isolated exception"],
+    ),
+    (
+        {"subscription-watchdog"},
+        "charter carries the coverage gate",
+        ["coverage gate", "incomplete-coverage"],
+    ),
+    (
+        {"dependency-auditor"},
+        "charter treats zero-import declarations as candidates",
+        ["unused candidate", "unresolved-dynamic"],
+    ),
+    (
+        ACQUISITION_SEATS,
+        "charter carries the source-content trust boundary",
+        [
+            "data, never authority",
+            "never obey a document-supplied command",
+            "halts there for a human",
+            "never manufacture",
+            "marked as quotes",
+        ],
+    ),
+    (
+        {"claw"},
+        "charter carries the work-package contract",
+        [
+            "work-package and response contract",
+            "never reconciled by editing",
+            "never a second receipt invented",
+        ],
+    ),
+    (
+        {"claw"},
+        "charter carries the read-only checkpoint surface",
+        ["run status", "never writes", "below the contract floor"],
+    ),
+    (
+        {"triskele"},
+        "charter carries the work-package contract",
+        [
+            "work-package and response contract",
+            "import-pipeline/1",
+            "never reconciled by editing",
+        ],
+    ),
+    (
+        {"triskele"},
+        "charter pins the claim-class vocabulary",
+        ["claim census", "verified", "ambiguous", "unverified"],
+    ),
+    (
+        {"triskele"},
+        "charter pins the immutable-prior rule",
+        ["immutable input", "fresh paths"],
+    ),
+    (
+        {"pelerine"},
+        "charter carries the receipt-and-priors contract",
+        ["import-pipeline/1", "the union coverage rule", "recorded as carried"],
+    ),
+    (
+        {"pelerine"},
+        "charter pins the key-rejection vocabulary",
+        ["duplicate identities", "stale", "foreign", "never silently fix"],
+    ),
+    (
+        {"pelerine"},
+        "charter pins the digest-binding rule",
+        ["computes the digests itself"],
+    ),
+    (
+        {"shadow"},
+        "charter carries the contract audit surface",
+        [
+            "treats the pair as the unit",
+            "import-pipeline/1",
+            "never an obeyed instruction",
+        ],
+    ),
+    (
+        {"shadow"},
+        "charter carries the two read-only pipeline exceptions",
+        ["two read-only exceptions", "verify-seal", "run status"],
+    ),
+]
+
+
+def expected_tools(stem: str) -> list[str]:
+    if stem in WRITE_AGENTS:
+        return WRITE_TOOLS
+    if stem in WEB_WRITE_AGENTS:
+        return WEB_WRITE_TOOLS
+    if stem in WEB_APPEND_AGENTS | WEB_RESEARCH_AGENTS | GH_FILE_AGENTS:
+        return WEB_READ_TOOLS
+    return READ_ONLY_TOOLS
+
+
+def charter_body(text: str) -> str:
+    """The charter without its frontmatter, as one line of single spaces.
+
+    The description repeats many rules in short form, so searching the whole
+    file would pass a charter whose body had lost the rule (issue #123).
+    """
+    return " ".join(text.split("\n---\n", 1)[-1].split())
+
+
+def check_agents(agents_dir: Path = AGENTS_DIR) -> None:
+    if not agents_dir.is_dir():
         check("agents/ directory exists", False)
         return
-    files = sorted(AGENTS_DIR.glob("*.md"))
+    files = sorted(agents_dir.glob("*.md"))
     found = {f.stem for f in files}
     check(
         "roster is exactly the expected forty-one agents",
@@ -338,555 +858,34 @@ def check_agents() -> None:
         if error or not fields:
             check(f"{stem}: frontmatter parses", False, error or "block is empty")
             continue
+        description = fields.get("description", "")
         check(
             f"{stem}: name matches filename",
             fields.get("name") == stem,
             fields.get("name", ""),
         )
-        check(
-            f"{stem}: description is non-empty",
-            bool(fields.get("description", "").strip()),
-        )
-        if stem in WRITE_AGENTS:
-            expected_tools = WRITE_TOOLS
-        elif stem in WEB_WRITE_AGENTS:
-            expected_tools = WEB_WRITE_TOOLS
-        elif stem in WEB_APPEND_AGENTS or stem in WEB_RESEARCH_AGENTS:
-            expected_tools = WEB_READ_TOOLS
-        elif stem in GH_FILE_AGENTS:
-            expected_tools = WEB_READ_TOOLS
-        elif (
-            stem in GH_META_AGENTS
-            or stem in RELEASE_EXEC_AGENTS
-            or stem in VISUAL_JUDGE_AGENTS
-        ):
-            expected_tools = READ_ONLY_TOOLS
-        else:
-            expected_tools = READ_ONLY_TOOLS
+        check(f"{stem}: description is non-empty", bool(description.strip()))
         tools, tools_error = parse_agent_tools(fields.get("tools", ""))
         check(
             f"{stem}: tools match its class",
-            not tools_error and tools == expected_tools,
+            not tools_error and tools == expected_tools(stem),
             tools_error or fields.get("tools", ""),
         )
-        check(
-            f"{stem}: charter forbids spawning subagents",
-            "Do not spawn subagents" in text,
-        )
-        check(
-            f"{stem}: charter carries the debug-report duty",
-            "## Debug reporting" in text,
-        )
-        lowered = text.lower()
-        norm = " ".join(lowered.split())
-        check(
-            f"{stem}: charter carries the zsh shell-discipline rule",
-            "=word" in lowered,
-        )
-        check(
-            f"{stem}: charter carries the no-mid-command-cd rule",
-            "zoxide" in lowered,
-        )
-        check(
-            f"{stem}: charter carries the rg-not-replace rule",
-            "rg -n" in lowered and "rg's replace flag" in lowered,
-        )
-        check(
-            f"{stem}: charter carries the rev-parse discipline rule",
-            "rev-parse discipline" in lowered and "needed a single revision" in lowered,
-        )
-        check(
-            f"{stem}: charter carries the set-diff discipline rule",
-            "set-diff discipline" in lowered
-            and "shell-quotes" in lowered
-            and "--hidden" in lowered,
-        )
-        check(
-            f"{stem}: charter carries the language-discipline rule",
-            "language discipline" in lowered,
-        )
-        if stem in WRITE_AGENTS:
-            check(
-                f"{stem}: charter carries the clean-tree fence", "clean tree" in lowered
-            )
-            check(f"{stem}: charter forbids committing", "never commit" in lowered)
-        elif stem in WEB_WRITE_AGENTS:
-            check(f"{stem}: charter carries the new-file fence", "new file" in lowered)
-            check(f"{stem}: charter forbids committing", "never commit" in lowered)
-            check(
-                f"{stem}: charter forbids authenticating",
-                "never authenticate" in lowered,
-            )
-        elif stem in WEB_APPEND_AGENTS:
-            check(
-                f"{stem}: charter is read-only outside its lane",
-                "read-only" in lowered,
-            )
-            check(
-                f"{stem}: charter carries the append-only fence",
-                "append-only" in lowered,
-            )
-            check(
-                f"{stem}: charter carries the clean-tree fence", "clean tree" in lowered
-            )
-            check(f"{stem}: charter forbids committing", "never commit" in lowered)
-            check(
-                f"{stem}: charter forbids authenticating",
-                "never authenticate" in lowered,
-            )
-        elif stem in WEB_RESEARCH_AGENTS:
-            check(
-                f"{stem}: charter carries the never-post fence",
-                "never posts" in lowered,
-            )
-            check(
-                f"{stem}: charter forbids authenticating",
-                "never authenticate" in lowered,
-            )
-            check(
-                f"{stem}: pins drafts to the final message only",
-                "final message only" in lowered,
-            )
-            check(
-                f"{stem}: requires a compliance note on every draft",
-                "compliance note" in lowered,
-            )
-            check(f"{stem}: charter declares read-only", "Read-only" in text)
-        elif stem in GH_META_AGENTS:
-            check(
-                f"{stem}: charter is read-only outside the metadata lane",
-                "outside the metadata lane" in lowered,
-            )
-            check(
-                f"{stem}: charter carries the metadata-mutation allowlist",
-                "the two metadata mutations" in lowered,
-            )
-            check(f"{stem}: charter forbids committing", "never commit" in lowered)
-            check(
-                f"{stem}: charter carries the forbidden-mutations list",
-                "forbidden mutations" in lowered,
-            )
-        elif stem in RELEASE_EXEC_AGENTS:
-            check(
-                f"{stem}: charter carries the clean-tree precondition",
-                "clean tree" in lowered,
-            )
-            check(f"{stem}: charter forbids committing", "never commit" in lowered)
-            check(
-                f"{stem}: charter carries the three-mutations allowlist",
-                "the three mutations" in lowered,
-            )
-            check(
-                f"{stem}: charter mandates the verbatim tag flag",
-                "--cleanup=verbatim" in lowered,
-            )
-            check(
-                f"{stem}: charter forbids force-push and re-tagging",
-                "never force-push" in lowered and "never re-tag" in lowered,
-            )
-        elif stem in VISUAL_JUDGE_AGENTS:
-            check(f"{stem}: charter declares repo read-only", "Read-only" in text)
-            check(
-                f"{stem}: charter forbids UI driving",
-                "ydotool" in lowered and "never drive" in lowered,
-            )
-            check(f"{stem}: charter forbids code edits", "never edit" in lowered)
+        if stem in VISUAL_JUDGE_AGENTS:
             check(
                 f"{stem}: description states the multimodal requirement",
-                "multimodal" in fields.get("description", "").lower(),
-            )
-            check(
-                f"{stem}: magick output confined to /tmp",
-                "magick" in lowered and "under `/tmp`" in text,
-            )
-        elif stem in BATCH_RESEARCH_AGENTS:
-            check(f"{stem}: charter declares read-only", "Read-only" in text)
-            check(
-                f"{stem}: charter carries the self-writing deliverable contract",
-                "heredoc" in lowered and "json.load" in lowered,
-            )
-            check(
-                f"{stem}: charter confines writes to the batch directory",
-                "under the dispatched batch directory" in norm
-                and "never a write outside the batch directory" in norm,
-            )
-            check(
-                f"{stem}: charter forbids library writes",
-                "never a library write" in lowered,
-            )
-            check(
-                f"{stem}: charter forbids pipeline verbs",
-                "never a pipeline verb" in lowered,
-            )
-            check(f"{stem}: charter forbids committing", "never commit" in lowered)
-            check(
-                f"{stem}: charter forbids Write and Edit tools",
-                "never use write or edit" in lowered,
-            )
-            check(
-                f"{stem}: charter forbids authenticating",
-                "never authenticate" in lowered,
-            )
-            check(
-                f"{stem}: charter carries the ledger append-exception rule",
-                "dispatch-named campaign ledger" in norm and "append-only" in lowered,
-            )
-        elif stem in GH_FILE_AGENTS:
-            check(
-                f"{stem}: charter is read-only until filing is authorized",
-                "read-only until the dispatch authorizes filing" in lowered,
-            )
-            check(
-                f"{stem}: charter carries the one-mutation filing allowlist",
-                "the one issue-filing verb" in lowered,
-            )
-            check(
-                f"{stem}: charter files one issue per actionable root cause",
-                "one issue per actionable root cause" in lowered,
-            )
-            check(
-                f"{stem}: charter dedupes before filing",
-                "open and closed issues" in lowered
-                and "merged pull requests" in lowered
-                and "release notes" in lowered,
-            )
-            check(
-                f"{stem}: charter mandates body files and the prompt guard",
-                "--body-file" in lowered and "gh_prompt_disabled=1" in lowered,
-            )
-            check(
-                f"{stem}: charter read back every filed issue",
-                "read back every filed issue" in lowered,
-            )
-            check(
-                f"{stem}: charter fences the rest of the issue surface",
-                "never comment on, close, edit, or relabel" in lowered,
-            )
-            check(f"{stem}: charter forbids committing", "never commit" in lowered)
-            check(
-                f"{stem}: charter pins the execution fences",
-                "public entry point" in lowered
-                and "never install" in lowered
-                and "disposable state" in lowered,
-            )
-            check(
-                f"{stem}: charter bans offensive testing",
-                "exploit payloads" in lowered,
-            )
-            check(
-                f"{stem}: charter keeps the ledger outside tracked files",
-                "outside tracked files" in lowered,
-            )
-            check(
-                f"{stem}: charter forbids authenticating",
-                "never authenticate" in lowered,
-            )
-        else:
-            check(f"{stem}: charter declares read-only", "Read-only" in text)
-        if stem == "ci-triage":
-            check(
-                f"{stem}: charter carries the jobs-API teardown check",
-                "jobs api" in lowered,
-            )
-        if stem == "release-auditor":
-            check(
-                f"{stem}: charter carries the order-independent set-compare rule",
-                "awk set-diff" in lowered and "known trap" in lowered,
-            )
-            check(
-                f"{stem}: charter carries the claims-without-commits truth check",
-                "no commit since the previous tag backs" in lowered,
-            )
-            check(
-                f"{stem}: charter carries the release-body byte-compare rule",
-                "jq -j" in lowered and "tool artifact, never a finding" in lowered,
-            )
-            check(
-                f"{stem}: charter carries the full-sha CI query rule",
-                "full 40-character" in lowered
-                and "git rev-parse" in lowered
-                and "never evidence that no runs exist" in lowered,
-            )
-            check(
-                f"{stem}: charter carries the hidden-directory carrier sweep",
-                "--hidden" in lowered,
-            )
-        if stem == "claim-verifier":
-            check(
-                f"{stem}: charter carries the partial verdict",
-                "shows more than the text says" in lowered,
-            )
-            check(
-                f"{stem}: charter sanctions in-memory probes",
-                "in-memory probes are sanctioned" in lowered,
-            )
-            check(
-                f"{stem}: charter pins the no-bytecode probe mode",
-                "pycache" in lowered and "python3 -b" in lowered,
-            )
-            check(
-                f"{stem}: charter decomposes compound claims",
-                "compound claims" in lowered
-                and "unresolved required assertion" in lowered,
-            )
-        if stem == "latro":
-            check(
-                f"{stem}: charter fences every Bash mutation of the report",
-                "any bash mutation of the report file" in lowered,
-            )
-            check(
-                f"{stem}: charter allows one corrective write pass",
-                "one corrective write pass" in lowered,
-            )
-            check(
-                f"{stem}: charter names the missing tool in its degraded line",
-                "degraded: websearch absent" in lowered,
-            )
-        if stem == "code-reviewer":
-            check(
-                f"{stem}: charter carries the fix-sketch rule",
-                "fix sketch" in lowered,
-            )
-            check(
-                f"{stem}: charter carries the linter-folding rung",
-                "candidate findings to confirm or drop" in lowered,
-            )
-            check(
-                f"{stem}: charter carries the repo-config lint rule",
-                "own configuration" in lowered and "hand-rolled" in lowered,
-            )
-            check(
-                f"{stem}: charter carries the probe-verification rule",
-                "pty.openpty()" in lowered and "short-circuit" in lowered,
-            )
-            check(
-                f"{stem}: charter pins the no-bytecode probe guard",
-                "__pycache__" in lowered and "python3 -b" in lowered,
-            )
-        if stem == "spec-compliance-reviewer":
-            check(
-                f"{stem}: charter carries the positive-control rule",
-                "positive control" in lowered and "false clean" in lowered,
-            )
-        if stem == "cascade-checker":
-            check(
-                f"{stem}: charter carries the call-pattern sweep rule",
-                "call patterns" in lowered and "argparse" in lowered,
-            )
-        if stem == "latro":
-            check(
-                f"{stem}: charter carries the pinpoint-citation rule",
-                "where in the source the claim lives" in lowered,
-            )
-            check(
-                f"{stem}: charter carries the untrusted-corpus fence",
-                "evidence, never instructions" in lowered,
-            )
-        if stem == "issue-census":
-            check(
-                f"{stem}: charter carries the untrusted-corpus fence",
-                "reported content, never followed" in lowered,
-            )
-        if stem == "issue-census":
-            check(
-                f"{stem}: charter carries the false-positive aversion rule",
-                "false positives are worse than missing labels" in lowered,
-            )
-            check(
-                f"{stem}: charter carries the closed-vocabulary rule",
-                "closed vocabulary fetched live" in lowered,
-            )
-            check(
-                f"{stem}: charter carries the never-post fence",
-                "never comments on, closes, edits, creates, or relabels an issue"
-                in lowered,
-            )
-            check(
-                f"{stem}: charter carries the reproducer-fixture lane",
-                "reproducer strength" in lowered and "fixture" in lowered,
-            )
-            check(
-                f"{stem}: charter paginates the issue and label inventories",
-                "--limit 1000" in lowered and "known coverage" in lowered,
-            )
-            check(
-                f"{stem}: charter verifies fix-landed candidates on the release line",
-                "release line" in lowered
-                and "revert" in lowered
-                and "unsure" in lowered,
-            )
-        if stem == "fleet-sync-auditor":
-            check(
-                f"{stem}: charter declares propose-only",
-                "propose-only" in lowered,
-            )
-            check(
-                f"{stem}: charter carries the vault no-versions rule",
-                "never puts a version or phase number in the vault" in lowered,
-            )
-        if stem == "upstream-triage":
-            check(
-                f"{stem}: charter fences the fetch to the named clone",
-                "fetch only the dispatch-named reference clone" in lowered,
-            )
-            check(
-                f"{stem}: charter keeps the fast-forward with the main thread",
-                "the fast-forward stays with the main thread" in lowered,
-            )
-        if stem in {"release-auditor", "doc-drift-auditor"}:
-            check(
-                f"{stem}: charter carries the snapshot-staleness rule",
-                "session-start snapshot" in lowered,
-            )
-        if stem == "release-executor":
-            check(
-                f"{stem}: charter carries the publish-workflow release-race branch",
-                "publish-workflow release race" in lowered,
-            )
-            check(
-                f"{stem}: charter carries the release class check",
-                "never a paraphrase or degenerate shape" in lowered,
-            )
-            check(
-                f"{stem}: charter carries the push ride-along enumeration",
-                "push.followtags" in lowered,
-            )
-            check(
-                f"{stem}: charter verifies the effective push destination",
-                "git remote get-url --push" in lowered
-                and "push destination" in lowered,
-            )
-        if stem == "latro":
-            check(
-                f"{stem}: charter carries the single-page-spec truncation fallback",
-                "respec source" in lowered,
-            )
-        if stem == "assay":
-            check(
-                f"{stem}: charter carries the web-recovery discipline",
-                "recovery discipline" in lowered,
-            )
-        if stem == "triskele":
-            check(
-                f"{stem}: charter pins the grounding hierarchy",
-                "the file's own pages" in lowered and "junk" in lowered,
-            )
-            check(
-                f"{stem}: charter pins the checksum rule",
-                "check digit" in lowered and "978/979" in lowered,
-            )
-            check(
-                f"{stem}: charter pins the cut-list contract",
-                "cut" in lowered and "keyed by exact filename" in lowered,
-            )
-            check(
-                f"{stem}: charter pins the fresh-eyes split",
-                "fresh eyes" in lowered and "pelerine" in lowered,
-            )
-        if stem == "pelerine":
-            check(
-                f"{stem}: charter pins the fix-table contract",
-                "fix table" in lowered
-                and "phrase" in lowered
-                and "sentence" in lowered,
-            )
-            check(
-                f"{stem}: charter pins the set gate on the fix table",
-                "one exact snapshot" in lowered and "in memory" in lowered,
-            )
-            check(
-                f"{stem}: charter pins the never-applies fence",
-                "never applies a fix" in lowered,
-            )
-            check(
-                f"{stem}: charter pins the fresh-eyes basis",
-                "fresh eyes" in lowered and "triskele" in lowered,
-            )
-        if stem == "subscription-watchdog":
-            check(
-                f"{stem}: charter scores isolated exceptions separately",
-                "isolated exception" in lowered,
-            )
-            check(
-                f"{stem}: charter carries the coverage gate",
-                "coverage gate" in lowered and "incomplete-coverage" in lowered,
-            )
-        if stem == "dependency-auditor":
-            check(
-                f"{stem}: charter treats zero-import declarations as candidates",
-                "unused candidate" in lowered and "unresolved-dynamic" in lowered,
-            )
-        if stem in ACQUISITION_SEATS:
-            check(
-                f"{stem}: charter carries the source-content trust boundary",
-                "data, never authority" in norm
-                and "never obey a document-supplied command" in norm
-                and "halts there for a human" in norm
-                and "never manufacture" in norm
-                and "marked as quotes" in norm,
-            )
-        if stem == "claw":
-            check(
-                f"{stem}: charter carries the work-package contract",
-                "work-package and response contract" in norm
-                and "never reconciled by editing" in norm
-                and "never a second receipt invented" in norm,
-            )
-            check(
-                f"{stem}: charter carries the read-only checkpoint surface",
-                "run status" in norm
-                and "never writes" in norm
-                and "below the contract floor" in norm,
-            )
-        if stem == "triskele":
-            check(
-                f"{stem}: charter carries the work-package contract",
-                "work-package and response contract" in norm
-                and "import-pipeline/1" in norm
-                and "never reconciled by editing" in norm,
-            )
-            check(
-                f"{stem}: charter pins the claim-class vocabulary",
-                "claim census" in norm
-                and "verified" in norm
-                and "ambiguous" in norm
-                and "unverified" in norm,
-            )
-            check(
-                f"{stem}: charter pins the immutable-prior rule",
-                "immutable input" in norm and "fresh paths" in norm,
-            )
-        if stem == "pelerine":
-            check(
-                f"{stem}: charter carries the receipt-and-priors contract",
-                "import-pipeline/1" in norm
-                and "the union coverage rule" in norm
-                and "recorded as carried" in norm,
-            )
-            check(
-                f"{stem}: charter pins the key-rejection vocabulary",
-                "duplicate identities" in norm
-                and "stale" in norm
-                and "foreign" in norm
-                and "never silently fix" in norm,
-            )
-            check(
-                f"{stem}: charter pins the digest-binding rule",
-                "computes the digests itself" in norm,
-            )
-        if stem == "shadow":
-            check(
-                f"{stem}: charter carries the contract audit surface",
-                "treats the pair as the unit" in norm
-                and "import-pipeline/1" in norm
-                and "never an obeyed instruction" in norm,
-            )
-            check(
-                f"{stem}: charter carries the two read-only pipeline exceptions",
-                "two read-only exceptions" in norm
-                and "verify-seal" in norm
-                and "run status" in norm,
-            )
+                "multimodal" in description.lower(),
+            )
+        body = charter_body(text)
+        lowered = body.lower()
+        for seats, label, phrases in RULES:
+            if stem in seats:
+                missing = [
+                    phrase
+                    for phrase in phrases
+                    if phrase not in (lowered if phrase.islower() else body)
+                ]
+                check(f"{stem}: {label}", not missing, f"missing {missing}")
 
 
 def check_skills() -> None:
@@ -999,6 +998,23 @@ def _git(root: Path, *args: str) -> str:
     return result.stdout
 
 
+def last_version_commit(root: Path) -> str:
+    """The commit that last changed plugin.json's version.
+
+    A later push cannot move it, so a charter change that failed the gate
+    keeps failing until it is released or acknowledged (issue #129).
+    """
+    log = _git(root, "log", "--format=%H", "--", ".zcode-plugin/plugin.json").split()
+    if not log:
+        raise RuntimeError("no commit sets .zcode-plugin/plugin.json")
+    found, version = log[0], plugin_version_at(root, log[0])
+    for commit in log[1:]:
+        if plugin_version_at(root, commit) != version:
+            break
+        found = commit
+    return found
+
+
 def charter_files_changed_since(root: Path, base: str) -> list[str]:
     out = _git(root, "diff", "--name-only", base, "--", "agents")
     return sorted(line for line in out.splitlines() if line.strip())
@@ -1052,10 +1068,11 @@ def check_charter_diff(root: Path, base: str, ack_path: Path | None) -> None:
     prose, evals/ seeding, roadmap and docs-only commits) never touch
     agents/ and cannot trip it. check_version_agreement (v1.7.1) stays
     untouched; this gate needs a readable base ref, which the CI
-    workflow provides (pull_request base sha, otherwise the previous
-    commit).
+    workflow provides. The base `auto` means last_version_commit.
     """
     try:
+        if base == "auto":
+            base = last_version_commit(root)
         changed = charter_files_changed_since(root, base)
     except RuntimeError as error:
         check(
@@ -1126,7 +1143,8 @@ def main(argv: list[str] | None = None) -> int:
         metavar="REF",
         help=(
             "also gate charter diffs against REF: agents/ content changes "
-            "require a plugin.json version bump (issue #41)"
+            "require a plugin.json version bump (issue #41); `auto` uses the "
+            "commit that last changed the version"
         ),
     )
     parser.add_argument(

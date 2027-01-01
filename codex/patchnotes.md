@@ -1,5 +1,20 @@
 # Codex edition patch notes
 
+## codex-v0.3.13 (2026-12-31): acknowledgements expire, and releases keep their slot
+
+- The profile gate could no longer fail, because all 41 seats were on a
+  permanent exception list. An entry in `.profile-no-bump-ack` now names the
+  charter's SHA-256, so it stops matching when that charter changes again.
+  `validate_codex.py --print-ack SEAT...` prints the line to add. The old
+  entries are removed (#124).
+- `--profile-diff-base auto` compares with the last two Codex releases, so an
+  unrelated push cannot clear a failure, and a release that forgets a changed
+  charter's profile is caught. CI uses it (#129).
+- `dragon-release-executor` and its apply workflow add `--latest=false` for an
+  edition or tool tag in a repo that also has plain `v*` releases, and check
+  the Latest slot afterwards (#125).
+- Release headings may carry a short title, like this one.
+
 ## codex-v0.3.12 (2026-12-29)
 
 ### Propagate the audit-method polish wave and close the v1.11.1 gap

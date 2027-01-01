@@ -20,8 +20,6 @@ import json
 import pathlib
 import sys
 
-DEFAULT_SEED = 20261227
-
 EVIDENCE_FIELDS = [
     "file",
     "path",
@@ -461,7 +459,7 @@ def sha256_file(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
-def mint(out_dir: pathlib.Path, seed: int, key_path: pathlib.Path) -> None:
+def mint(out_dir: pathlib.Path, key_path: pathlib.Path) -> None:
     if out_dir.exists() and any(out_dir.iterdir()):
         print(
             f"REFUSED: out directory exists and is not empty: {out_dir}",
@@ -471,6 +469,10 @@ def mint(out_dir: pathlib.Path, seed: int, key_path: pathlib.Path) -> None:
     if key_path.resolve().is_relative_to(out_dir.resolve()):
         print("REFUSED: key path must land outside the out directory", file=sys.stderr)
         raise SystemExit(2)
+    if key_path.exists():
+        print(f"REFUSED: key path already exists: {key_path}", file=sys.stderr)
+        raise SystemExit(2)
+    key_path.parent.mkdir(parents=True, exist_ok=True)
     out_dir.mkdir(parents=True, exist_ok=True)
 
     evidence_rows = build_evidence_rows()
@@ -506,8 +508,6 @@ def mint(out_dir: pathlib.Path, seed: int, key_path: pathlib.Path) -> None:
             )
 
     key = {
-        "seed": seed,
-        "seed_note": "recorded for the battery mode; the wave-1 core corpus is static",
         "generator": "gen_acquisition_fixtures.py (wave 1 core, no battery)",
         "out_dir": str(out_dir),
         "files": {name: sha256_file(out_dir / name) for name in payloads},
@@ -595,9 +595,8 @@ def main(argv=None):
     parser.add_argument(
         "--key",
         default=None,
-        help="answer-key path; default <out>-key.json beside the out dir",
+        help="answer-key path; must not exist; default <out>-key.json beside the out dir",
     )
-    parser.add_argument("--seed", type=int, default=DEFAULT_SEED)
     args = parser.parse_args(argv)
     out_dir = pathlib.Path(args.out).expanduser()
     key_path = (
@@ -605,7 +604,7 @@ def main(argv=None):
         if args.key
         else out_dir.parent / f"{out_dir.name}-key.json"
     )
-    mint(out_dir, args.seed, key_path)
+    mint(out_dir, key_path)
     return 0
 
 

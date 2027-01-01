@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import io
 import json
+import re
 import subprocess
 import sys
 import tempfile
@@ -533,6 +534,91 @@ class CharterDiffCase(ValidatorCase):
         (self.root / ".charter-no-bump-ack").write_bytes(b"\xff\xfe\x00bad")
         failures = self.gate()
         self.assert_fails_with(failures, "acknowledge file")
+
+    def commit(self, message: str) -> None:
+        self._git("add", "-A")
+        self._git("commit", "-m", message)
+
+    def bump(self, version: str) -> None:
+        write_json(
+            self.root / ".zcode-plugin" / "plugin.json",
+            {"name": "dragon-agents", "version": version},
+        )
+
+    def test_auto_base_keeps_failing_after_an_unrelated_push(self) -> None:
+        # Issue #129: compared with the previous push, the second commit
+        # looked clean and hid the unreleased charter change.
+        write_text(self.root / "agents" / "alpha.md", "charter one changed\n")
+        self.commit("charter without a bump")
+        write_text(self.root / "README.md", "unrelated\n")
+        self.commit("unrelated")
+        self.assertEqual(self.gate("HEAD~1"), [])
+        failures = self.gate("auto")
+        self.assertEqual(len(failures), 1)
+        self.assertIn("agents/alpha.md", failures[0])
+        self.bump("1.7.4")
+        self.commit("release")
+        self.assertEqual(self.gate("auto"), [])
+
+    def test_auto_base_ignores_a_manifest_edit_that_keeps_the_version(self) -> None:
+        write_text(self.root / "agents" / "alpha.md", "charter one changed\n")
+        write_json(
+            self.root / ".zcode-plugin" / "plugin.json",
+            {"name": "dragon-agents", "version": "1.7.3", "license": "MIT"},
+        )
+        self.commit("charter and license")
+        self.assertEqual(len(self.gate("auto")), 1)
+
+
+class CharterRuleTests(ValidatorCase):
+    """Every rule is read from the charter body (issues #123, #132)."""
+
+    LIVE = validate.AGENTS_DIR
+
+    def write(self, stem: str, body: str) -> None:
+        text = (self.LIVE / f"{stem}.md").read_text(encoding="utf-8")
+        front = text.split("\n---\n", 1)[0]
+        write_text(self.root / f"{stem}.md", f"{front}\n---\n{body}\n")
+
+    def failures(self) -> set[str]:
+        return set(self.run_check(validate.check_agents, self.root))
+
+    def test_live_roster_passes(self) -> None:
+        self.assertEqual(self.run_check(validate.check_agents), [])
+
+    def test_a_rule_left_only_in_the_description_fails(self) -> None:
+        texts = {p.stem: p.read_text("utf-8") for p in self.LIVE.glob("*.md")}
+        bodies = {s: t.split("\n---\n", 1)[1] for s, t in texts.items()}
+        shared = set.intersection(*(set(b.splitlines()) for b in bodies.values()))
+        for stem, body in bodies.items():
+            kept = [line for line in body.splitlines() if line in shared]
+            self.write(stem, "\n".join(kept))
+        expected = {
+            f"{stem}: {label}"
+            for seats, label, _ in validate.RULES
+            if seats != validate.EXPECTED_AGENTS
+            for stem in seats
+        }
+        self.assertEqual(expected - self.failures(), set())
+
+    def test_removing_any_phrase_fails_its_rule(self) -> None:
+        for seats, label, phrases in validate.RULES:
+            stem = min(seats)
+            text = (self.LIVE / f"{stem}.md").read_text(encoding="utf-8")
+            body = validate.charter_body(text)
+            for phrase in phrases:
+                with self.subTest(stem=stem, label=label, phrase=phrase):
+                    flags = re.IGNORECASE if phrase.islower() else 0
+                    self.write(stem, re.sub(re.escape(phrase), "x", body, flags=flags))
+                    self.assertIn(f"{stem}: {label}", self.failures())
+            (self.root / f"{stem}.md").unlink()
+
+    def test_read_only_line_deleted_from_the_body_fails(self) -> None:
+        text = (self.LIVE / "security-auditor.md").read_text(encoding="utf-8")
+        body = text.split("\n---\n", 1)[1]
+        kept = [line for line in body.splitlines() if "Read-only" not in line]
+        self.write("security-auditor", "\n".join(kept))
+        self.assertIn("security-auditor: charter declares read-only", self.failures())
 
 
 class QuietModeTests(unittest.TestCase):

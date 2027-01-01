@@ -1,7 +1,7 @@
 """Stdlib tests for scripts/gen_acquisition_fixtures.py (v1.11.0, issues #93, #94).
 
 The generator mints the synthetic acquisition-contract fixture corpus:
-deterministic under a fixed seed, JSON/markdown only, answer key always
+deterministic, JSON/markdown only, answer key always
 outside the out directory, refusals on a non-empty out dir and on a key
 path inside it, and nothing written outside DIR and the key path. Each
 test mints into its own temporary directory and cleans up after itself.
@@ -62,7 +62,7 @@ class AcquisitionFixtureTests(unittest.TestCase):
         first = self.root / "one"
         second = self.root / "two"
         for out in (first, second):
-            result = mint(out, key=out.parent / "k.json")
+            result = mint(out, key=out.parent / f"{out.name}-k.json")
             self.assertEqual(result.returncode, 0, msg=result.stderr)
         names = sorted(p.name for p in first.iterdir())
         self.assertEqual(names, sorted(p.name for p in second.iterdir()))
@@ -160,6 +160,20 @@ class AcquisitionFixtureTests(unittest.TestCase):
         result = mint(self.root / "fresh", key=inside_key)
         self.assertNotEqual(result.returncode, 0)
         self.assertIn("REFUSED", result.stderr)
+
+    def test_existing_key_is_refused_and_kept(self) -> None:
+        self.key.write_text("mine", encoding="utf-8")
+        result = mint(self.out, key=self.key)
+        self.assertEqual(result.returncode, 2)
+        self.assertIn("REFUSED", result.stderr)
+        self.assertEqual(self.key.read_text(encoding="utf-8"), "mine")
+        self.assertFalse(self.out.exists())
+
+    def test_missing_key_folder_is_created(self) -> None:
+        key = self.root / "keys" / "deep" / "k.json"
+        result = mint(self.out, key=key)
+        self.assertEqual(result.returncode, 0, msg=result.stderr)
+        self.assertIn("files", json.loads(key.read_text(encoding="utf-8")))
 
     def test_writes_confined_to_out_and_key(self) -> None:
         before = {p for p in self.root.rglob("*")}

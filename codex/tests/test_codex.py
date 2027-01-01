@@ -8,7 +8,7 @@ from pathlib import Path
 
 from scripts.route_codex import resolve
 from scripts.score_evals import score
-from scripts.validate_codex import check_profile_diff, validate
+from scripts.validate_codex import charter_digest, check_profile_diff, validate
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -86,6 +86,80 @@ class CodexValidationTests(unittest.TestCase):
             (profiles / "dragon-latro.toml").write_text(profile_base)
             errors = check_profile_diff(codex, base, None)
             self.assertTrue(any("profile gate" in error for error in errors), errors)
+
+    def gate_repo(self, temp: str):
+        """A released repo with one seat, and a helper that commits changes."""
+        repo = Path(temp)
+        files = {
+            "codex/.agents/skills/dragon-route/references/routes.toml": (
+                '[routes.latro]\nprofile = "dragon-latro"\n'
+            ),
+            "codex/VERSION": "0.1.0\n",
+            "codex/.codex/agents/dragon-latro.toml": 'name = "dragon-latro"\n',
+            "zcode/agents/latro.md": "base\n",
+        }
+
+        def git(*args: str) -> None:
+            subprocess.run(
+                ["git", "-C", str(repo), "-c", "user.email=t@example"]
+                + ["-c", "user.name=t", "-c", "commit.gpgsign=false"]
+                + ["-c", "core.hooksPath=/dev/null", *args],
+                check=True,
+                capture_output=True,
+            )
+
+        def commit(changes: dict[str, str]) -> None:
+            for name, text in changes.items():
+                path = repo / name
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_text(text)
+            git("add", "-A")
+            git("commit", "-qm", "change")
+
+        git("init", "-q")
+        commit(files)
+        return repo / "codex", commit
+
+    def test_an_acknowledgement_expires_when_the_charter_changes_again(self):
+        with tempfile.TemporaryDirectory() as temp:
+            codex, commit = self.gate_repo(temp)
+            commit({"zcode/agents/latro.md": "reworded\n"})
+            self.assertEqual(len(check_profile_diff(codex, "auto", None)), 1)
+            (codex / ".profile-no-bump-ack").write_text("latro\n")
+            self.assertEqual(len(check_profile_diff(codex, "auto", None)), 1)
+            line = f"latro {charter_digest(codex, 'latro')}\n"
+            (codex / ".profile-no-bump-ack").write_text(f"# reason\n{line}")
+            self.assertEqual(check_profile_diff(codex, "auto", None), [])
+            commit({"zcode/agents/latro.md": "changed for real\n"})
+            self.assertEqual(len(check_profile_diff(codex, "auto", None)), 1)
+
+    def test_a_failed_gate_survives_an_unrelated_push(self):
+        with tempfile.TemporaryDirectory() as temp:
+            codex, commit = self.gate_repo(temp)
+            commit({"zcode/agents/latro.md": "changed\n"})
+            commit({"README.md": "unrelated\n"})
+            self.assertEqual(len(check_profile_diff(codex, "auto", None)), 1)
+            # A release that forgets the profile is caught too.
+            commit({"codex/VERSION": "0.2.0\n"})
+            self.assertEqual(len(check_profile_diff(codex, "auto", None)), 1)
+
+    def test_a_profile_change_needs_a_version_bump(self):
+        with tempfile.TemporaryDirectory() as temp:
+            codex, commit = self.gate_repo(temp)
+            profile = "codex/.codex/agents/dragon-latro.toml"
+            commit({"zcode/agents/latro.md": "new\n", profile: "x = 1\n"})
+            errors = check_profile_diff(codex, "auto", None)
+            self.assertEqual(len(errors), 1)
+            self.assertIn("without a VERSION bump", errors[0])
+            commit({"codex/VERSION": "0.2.0\n"})
+            self.assertEqual(check_profile_diff(codex, "auto", None), [])
+
+    def test_a_removed_charter_needs_no_profile_change(self):
+        with tempfile.TemporaryDirectory() as temp:
+            codex, commit = self.gate_repo(temp)
+            (codex.parent / "zcode/agents/latro.md").unlink()
+            commit({"README.md": "gone\n"})
+            self.assertEqual(check_profile_diff(codex, "auto", None), [])
 
     def test_unknown_role_and_unsafe_capability_are_reported(self):
         with tempfile.TemporaryDirectory() as temp:

@@ -90,7 +90,10 @@ Check the approved repo, version, exact SHA, clean tree, push destination,
 release-auditor result, green required CI, and absence of the new tag and
 release. Extract the dated notes verbatim, create the annotated tag at the
 verified commit, and push only the named ref. Let the repo's workflow
-publish when configured. Verify remote tag, release body, and assets. Stop
+publish when configured. Otherwise, publish an edition or tool tag with
+`--latest=false` when the repo also has plain `v*` releases. Verify the
+remote tag, release body, assets, and that `releases/latest` still names the
+expected release. Stop
 on a conflicting tag or a release state that needs a decision.
 
 ### test-gap-analyst

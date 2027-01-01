@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import re
 import subprocess
@@ -39,7 +40,9 @@ def validate(root: Path) -> list[str]:
     if not VERSION.fullmatch(version):
         errors.append("VERSION: expected major.minor.patch")
     notes = read("patchnotes.md")
-    heading = re.search(r"(?m)^## (codex-v\S+) \(\d{4}-\d{2}-\d{2}\)$", notes)
+    heading = re.search(
+        r"(?m)^## (codex-v\S+) \(\d{4}-\d{2}-\d{2}\)(?:: \S.*)?$", notes
+    )
     if heading is None or heading[1] != f"codex-v{version}":
         errors.append("patchnotes.md: newest release must match VERSION")
 
@@ -159,6 +162,24 @@ def _version_tuple(version: str) -> tuple[int, int, int] | None:
     return tuple(int(part) for part in version.split("."))
 
 
+def charter_digest(root: Path, seat: str) -> str:
+    charter = root.parent / "zcode/agents" / f"{seat}.md"
+    return hashlib.sha256(charter.read_bytes()).hexdigest()
+
+
+def release_bases(root: Path) -> list[str]:
+    """The last two commits that changed VERSION, newest first.
+
+    Later pushes cannot move them, so a failed gate stays failed until it is
+    fixed (issue #129). The newest catches changes made after a release. The
+    one before it catches a release that left a changed charter's profile behind.
+    """
+    commits = _git(root, "log", "-2", "--format=%H", "--", "VERSION").split()
+    if not commits:
+        raise RuntimeError("no commit sets codex/VERSION")
+    return commits
+
+
 def check_profile_diff(root: Path, base: str, ack_path: Path | None) -> list[str]:
     """Charter changes must not outrun their routed profiles.
 
@@ -168,11 +189,22 @@ def check_profile_diff(root: Path, base: str, ack_path: Path | None) -> list[str
     (.codex/agents/<profile>.toml, resolved through routes.toml so
     renamed profiles stay covered) or an entry in the acknowledge file
     (default .profile-no-bump-ack at the codex root, override with
-    --profile-no-bump-ack) for wording-only charter edits. Any profile
+    --profile-no-bump-ack) for wording-only charter edits. An entry is
+    `<seat> <sha256 of the charter>`, so it stops matching when the charter
+    changes again (issue #124); --print-ack prints one. Any profile
     change also requires a codex VERSION bump, because the version line
     is the edition's release signal. An unreadable base fails loudly.
+    The base `auto` checks each of release_bases.
     """
     errors: list[str] = []
+    if base == "auto":
+        try:
+            bases = release_bases(root)
+        except RuntimeError as error:
+            return [f"profile gate: no release to compare with: {error}"]
+        for commit in bases:
+            errors += check_profile_diff(root, commit, ack_path)
+        return list(dict.fromkeys(errors))
     try:
         registry = tomllib.loads(
             (root / f"{SKILL}/references/routes.toml").read_text(encoding="utf-8")
@@ -239,7 +271,7 @@ def check_profile_diff(root: Path, base: str, ack_path: Path | None) -> list[str
             )
     if not charter_seats:
         return errors
-    acked: set[str] = set()
+    acked: set[tuple[str, ...]] = set()
     ack_file = ack_path if ack_path is not None else root / PROFILE_ACK_DEFAULT
     if ack_file.is_file():
         try:
@@ -250,10 +282,12 @@ def check_profile_diff(root: Path, base: str, ack_path: Path | None) -> list[str
             )
             return errors
         for line in ack_lines:
-            name = line.strip()
-            if name and not name.startswith("#"):
-                acked.add(name)
+            entry = line.strip()
+            if entry and not entry.startswith("#"):
+                acked.add(tuple(entry.split()))
     for seat in charter_seats:
+        if not (root.parent / "zcode/agents" / f"{seat}.md").is_file():
+            continue  # a removed seat; validate() compares the rosters
         profile = seat_to_profile.get(seat)
         if profile is None:
             errors.append(f"profile gate: no route maps charter seat {seat!r}")
@@ -261,14 +295,13 @@ def check_profile_diff(root: Path, base: str, ack_path: Path | None) -> list[str
         profile_path = f".codex/agents/{profile}.toml"
         if (
             profile_path in changed_profiles
-            or Path(profile_path).name in acked
-            or seat in acked
+            or (seat, charter_digest(root, seat)) in acked
         ):
             continue
         errors.append(
             f"profile gate: charter {seat}.md changed without its profile "
-            f"{profile_path} (edit the profile or acknowledge the wording-only "
-            f"change in {ack_file})"
+            f"{profile_path} (edit the profile, or acknowledge a wording-only "
+            f"change by adding the line from --print-ack {seat} to {ack_file})"
         )
     return errors
 
@@ -284,8 +317,14 @@ def main(argv: list[str] | None = None) -> int:
         help=(
             "also gate zcode/agents/ diffs against REF: each changed charter "
             "requires its routed profile to change, and any profile change "
-            "requires a VERSION bump"
+            "requires a VERSION bump; `auto` compares with the last two releases"
         ),
+    )
+    parser.add_argument(
+        "--print-ack",
+        metavar="SEAT",
+        nargs="+",
+        help="print acknowledge lines for these charters as they are now, and exit",
     )
     parser.add_argument(
         "--profile-no-bump-ack",
@@ -293,6 +332,10 @@ def main(argv: list[str] | None = None) -> int:
         help="acknowledge file for wording-only charter changes (default .profile-no-bump-ack)",
     )
     args = parser.parse_args(argv)
+    if args.print_ack:
+        for seat in args.print_ack:
+            print(seat, charter_digest(ROOT, seat))
+        return 0
     errors = validate(ROOT)
     if args.profile_diff_base:
         ack = Path(args.profile_no_bump_ack) if args.profile_no_bump_ack else None

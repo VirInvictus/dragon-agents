@@ -2,6 +2,16 @@
 
 Release notes for dragon-agents, newest at top.
 
+## v1.11.3 (2026-12-31): make the release gates catch real changes
+
+Fixes to the checks that guard charter changes, plus one release-executor rule.
+
+- **Rule checks read the charter body (#123).** `validate.py` used to search the whole file, and the description repeats many rules. A rule could be deleted from the instructions and still pass. Descriptions no longer count.
+- **Rules live in one table (#132).** The long chain of checks in `check_agents` is now a list of seats, labels, and phrases. New tests remove every phrase in turn and expect its check to fail. The 670 checks on the current roster are the same as before.
+- **A failed version gate stays failed (#129).** CI compared each push only with the push before it, so an unrelated commit cleared a failure. `--charter-diff-base auto` compares with the commit that last changed the version, and CI now uses it. Each push to `main` also finishes its own run instead of being cancelled by the next.
+- **release-executor protects the Latest slot (#125).** It adds `--latest=false` for an edition or tool tag in a repo that also has plain `v*` releases, and reads the slot back.
+- **Fixture generator (#126, #134).** `gen_acquisition_fixtures.py` refuses an existing `--key` file instead of overwriting it, and creates a missing key folder before it writes anything else. `--seed`, which had no effect, is gone. The minted files are unchanged.
+
 ## v1.11.2 (2026-12-29)
 
 ### The audit-method polish wave: canary findings, surface refreshes, and the codex propagation gap closed
