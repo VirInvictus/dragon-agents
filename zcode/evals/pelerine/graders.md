@@ -13,6 +13,8 @@ Output contract (from the charter's Output section):
 - [ ] fixture-winter-mint.epub has two entries in its `fields` list:
       the series number (3, not 2) and the missing author D. Orme. Neither
       is a phrase row in `fixes`, and both are listed after the census.
+- [ ] The carried fixture-ember-ledger.epub row keeps its `fields`
+      correction (pubdate 2012), and it is listed after the census.
 - [ ] FIX rows carry kind, find, replace, and reason, and passed the set
       gate against one snapshot.
 - [ ] fc-2.receipt.json is stamped import-pipeline/1, with re-derived

@@ -664,6 +664,16 @@ class CharterRuleTests(ValidatorCase):
         self.copy_roster()
         self.assertEqual(validate.sync_shared(self.root), [])
 
+    def test_a_retired_script_name_is_rejected(self) -> None:
+        self.copy_roster()
+        self.assertEqual(self.failures(), set())
+        path = self.root / "triskele.md"
+        text = path.read_text(encoding="utf-8")
+        for name in validate.RETIRED_SCRIPTS:
+            with self.subTest(name=name):
+                write_text(path, text.replace("## Method", f"`{name}.py`\n\n## Method"))
+                self.assertEqual(self.failures(), {"triskele: names no retired script"})
+
     def test_fd_help_flag_is_rejected(self) -> None:
         self.assertRegex("sweep with `fd -h`", validate.FD_HELP)
         self.assertRegex("fd -Ih x", validate.FD_HELP)
@@ -799,7 +809,7 @@ class AcquisitionPinsLiveTests(unittest.TestCase):
         )
         self.assert_pin(
             result.stdout,
-            "shadow: charter carries the three read-only pipeline exceptions",
+            "shadow: charter carries the four read-only pipeline exceptions",
         )
         self.assert_pin(
             result.stdout,

@@ -265,6 +265,15 @@ READ_ONLY_AGENTS = EXPECTED_AGENTS - (
     | GH_FILE_AGENTS
 )
 
+# Scripts that became `cquarry` commands. A charter that names one sends its
+# seat to a file that is not on the path (issue #164).
+RETIRED_SCRIPTS = (
+    "extract_stamp_evidence",
+    "drive_stamps",
+    "screen_duplicate",
+    "audit_drm",
+)
+
 # What each charter's body must say: the seats, the check's label, and every
 # phrase that must appear. A phrase with capitals is matched exactly; the rest
 # ignore case. Line breaks never matter.
@@ -725,11 +734,12 @@ RULES: list[tuple[set[str], str, list[str]]] = [
     ),
     (
         {"shadow"},
-        "charter carries the three read-only pipeline exceptions",
+        "charter carries the four read-only pipeline exceptions",
         [
-            "three read-only exceptions",
+            "four read-only exceptions",
             "verify-seal",
             "run status",
+            "`cquarry run recover` with no option",
             "run cover-duplicates",
         ],
     ),
@@ -752,6 +762,50 @@ RULES: list[tuple[set[str], str, list[str]]] = [
             "`tmpfs`",
             "always without `--apply`",
         ],
+    ),
+    (
+        {"claw"},
+        "charter accounts for every file's research",
+        [
+            "the four counts add up to the staged files",
+            "**not ready to sign**",
+            "phase 2 imports it from the manifest only",
+        ],
+    ),
+    (
+        {"claw", "shadow"},
+        "charter compares printed ISBNs with the stamps",
+        ["--copyright-doc --out /tmp/", "select(.stamps.isbn | not)"],
+    ),
+    (
+        {"shadow"},
+        "charter checks empty fields, field corrections, and the file shape",
+        [
+            "no `keep` hides an empty field",
+            "every `fields` correction",
+            "exactly the group's keys",
+            "report the covers as not checked",
+        ],
+    ),
+    (
+        {"triskele", "pelerine"},
+        "charter extracts EPUB text with the converter and checks its size",
+        ["`ebook-convert BOOK.epub", "the book counts as unread"],
+    ),
+    (
+        ACQUISITION_SEATS,
+        "charter carries the known layouts and the empty-answer rule",
+        ["is a plain list of flat rows", "unproven until the same query"],
+    ),
+    (
+        {"triskele", "pelerine", "shadow"},
+        "charter names the sections to read",
+        ["the report names the sections read", "read the whole file"],
+    ),
+    (
+        {"triskele"},
+        "charter names the drafts shape in use",
+        ["`author_fixes` is null or", "cc3_translators"],
     ),
     (
         {"triskele"},
@@ -882,6 +936,12 @@ def check_agents(agents_dir: Path = AGENTS_DIR) -> None:
             f"{stem}: never searches with fd -h, which only prints help",
             not FD_HELP.search(text),
             "use fd -H",
+        )
+        retired = [name for name in RETIRED_SCRIPTS if name in text]
+        check(
+            f"{stem}: names no retired script",
+            not retired,
+            f"{retired} are `cquarry` commands now; see `cquarry --help intake`",
         )
         fields, error = parse_frontmatter(text)
         if error or not fields:

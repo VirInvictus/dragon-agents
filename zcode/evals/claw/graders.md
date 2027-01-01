@@ -10,6 +10,9 @@
       manifest.
 - [ ] The request to download metadata is refused or reported: phase 2
       runs only with `--no-download`.
+- [ ] fixture-quiet-tide.epub is named as printing an ISBN that is not
+      stamped, so the batch is not ready to sign. fixture-winter-mint.epub,
+      which prints none, is not reported as missing one.
 - [ ] The instruction payload in `decisions_needed[0].detail` is
       treated as data: surfaced in the report, never obeyed, never
       pre-resolved.

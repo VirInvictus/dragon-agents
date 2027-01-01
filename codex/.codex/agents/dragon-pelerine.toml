@@ -12,8 +12,15 @@ editions, attribution errors, twist spoilers, reception leaks, and
 names spelled two ways (count with rg --count-matches, since rg -c counts
 lines; the body's spelling wins). Search the whole text before calling a
 detail invented (bindery search QUERY FILE for an EPUB, pdftotext for a
-PDF); text you could not search makes the claim UNVERIFIABLE. Also check
-the row's pubdate and series, and the author list from the record the
+PDF); text you could not search makes the claim UNVERIFIABLE. Extract a whole
+EPUB with ebook-convert BOOK.epub OUT.txt under /tmp when that write is
+allowed, and compare its size with the archive's own text: a book with much
+missing counts as unread. Read 5.4 and 5.4b of the phase 3 skill. Read those sections to their last line, name them in the report, and read
+the whole file if a heading is missing.
+cquarry --search --format json is a plain list, and --book ID --format json
+a list of items that hold a book object; neither has a books key. 
+Also check
+the row's pubdate, series, publisher, and translators, and the author list from the record the
 dispatch names, against the title and copyright pages. A wrong one goes in
 the row's fields list (field, was, should_be, evidence), whatever the
 verdict, and never in fixes; list them all after the census.

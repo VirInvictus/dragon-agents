@@ -423,6 +423,8 @@ latest release.
       fourteen fixture tests cover the acceptance rows including the
       loud failure paths. The README eval-seat count drifted to eleven
       in the same commit (release-auditor find).
+- [x] v2.1.0 (2027-01-01): the import seats compare stamps with what the
+      books print, and check that corrections are applied.
 - [x] v2.0.0 (2027-01-01): three seats and two skills removed (roster 38,
       skills 6); reasons under Declined.
 - [x] v0.8.1 (2026-11-10): charter hardening before activation - claw's

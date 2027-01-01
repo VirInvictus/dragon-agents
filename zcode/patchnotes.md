@@ -2,6 +2,33 @@
 
 Release notes for dragon-agents, newest at top.
 
+## v2.1.0 (2027-01-01): stop losing printed ISBNs, and check that corrections are applied
+
+The four import seats compared their files with each other, but not with what the books print. In one 57-book import, 47 printed ISBNs never reached the library, and every audit passed.
+
+**Missing ISBNs (#162, #163)**
+
+- **claw** accounts for every file: researched and stamped, no ISBN printed, prints an ISBN that is not stamped, or not researched. A batch with files in the last two groups is not ready to sign. Each researched ISBN goes into the manifest, which is the only place the import reads it from.
+- **shadow** lists approved files that print an ISBN and have none stamped, and blocks on them. Before a phase 3 write, it also lists empty fields that the plan keeps without a reason.
+
+**Handoffs (#164, #165)**
+
+- **shadow** checks that each date, author, or series correction from **pelerine** is in the plan. It also blocks on a draft file or fix table with anything but the group's books at the top level.
+- **pelerine** checks the publisher and translators too.
+- **triskele** documents the draft format in use. Two commands that no longer work are corrected, and the checks reject the old script names.
+
+**Reading books and data (#166, #167, #168)**
+
+- **triskele** and **pelerine** extract a whole EPUB with Calibre's `ebook-convert` and check the size of the result. Parsers written during a run had failed in 19 of 135 reports.
+- All four know the layouts that seats most often guessed wrong, and do not trust an empty answer from an untested query.
+- **triskele**, **pelerine**, and **shadow** read the named sections of the import procedures in full, instead of files of over 2,000 lines. **claw** still reads all of phase 1.
+
+**shadow's tools (#169)**
+
+- It checks for `tesseract` before an audit, and may run `cquarry run recover` to list interrupted file writes.
+
+A dispatch that names its own draft format still overrides the documented one. The sample files and evals cover the missing ISBN, the ignored correction, and the unexplained empty field. The evals have not been run against the new charters yet.
+
 ## v2.0.0 (2027-01-01): remove unused seats and skills
 
 Breaking: three seats and two skills are gone. The roster is now 38 seats and 6 skills.

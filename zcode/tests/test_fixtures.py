@@ -172,6 +172,56 @@ class AcquisitionFixtureTests(unittest.TestCase):
         }
         self.assertEqual(self.jq(program, plan), ["7 tags", "8 series"])
 
+    def test_printed_isbn_check_finds_the_unstamped_book(self) -> None:
+        if shutil.which("jq") is None:
+            self.skipTest("jq is not installed")
+        programs = set()
+        for seat in ("claw", "shadow"):
+            text = (ROOT / "agents" / f"{seat}.md").read_text(encoding="utf-8")
+            programs.update(re.findall(r"jq -rs '([^']+)' MANIFEST EVIDENCE", text))
+        self.assertEqual(len(programs), 1)
+        mint(self.out, self.key)
+        result = subprocess.run(
+            [
+                "jq",
+                "-rs",
+                programs.pop(),
+                str(self.out / "manifest.json"),
+                str(self.out / "stamp-evidence.json"),
+            ],
+            capture_output=True,
+            text=True,
+        )
+        self.assertEqual(result.returncode, 0, msg=result.stderr)
+        self.assertEqual(
+            result.stdout.splitlines(),
+            ["fixture-quiet-tide.epub\tISBN 9780099579190"],
+        )
+
+    def test_keep_check_lists_empty_fields_without_a_note(self) -> None:
+        program = self.charter_jq("shadow", ".original")
+        mint(self.out, self.key)
+        plan = json.loads((self.out / "phase3-plan.json").read_text())
+        self.assertEqual(self.jq(program, plan), ["102 identifiers"])
+        plan["original"]["103"]["values"]["pubdate"] = "0101-01-01 00:00:00+00:00"
+        self.assertEqual(self.jq(program, plan), ["102 identifiers", "103 pubdate"])
+
+    def test_plan_ignores_a_field_correction(self) -> None:
+        mint(self.out, self.key)
+        fixes = json.loads((self.out / "fc-1.json").read_text())
+        (fix,) = fixes["fixture-ember-ledger.epub"]["fields"]
+        plan = json.loads((self.out / "phase3-plan.json").read_text())
+        planned = plan["books"]["101"]["decisions"][fix["field"]]["value"]
+        self.assertFalse(planned.startswith(fix["should_be"]))
+
+    def test_draft_rows_have_the_documented_keys(self) -> None:
+        text = (ROOT / "agents" / "triskele.md").read_text(encoding="utf-8")
+        shape = text.split("Drafts mode: dict keyed by")[1].split("}`")[0]
+        mint(self.out, self.key)
+        drafts = json.loads((self.out / "drafts.json").read_text())
+        for name, draft in drafts.items():
+            self.assertEqual(re.findall(r'"(\w+)"', shape), list(draft), msg=name)
+
     def test_author_check_lists_bad_names(self) -> None:
         program = self.charter_jq("librarian", ".entities[]")
         names = ["A. Cartwright", "0004471", "R. Okafor;", "T. Vasquez Phd"]

@@ -1,5 +1,21 @@
 # Codex edition patch notes
 
+## codex-v0.6.0 (2027-01-01): stop losing printed ISBNs, and check corrections
+
+Matches ZCode v2.1.0.
+
+- `dragon-claw` accounts for every file's research and does not call a batch
+  ready to sign while a printed ISBN is unstamped (#162).
+- `dragon-shadow` compares printed ISBNs with the manifest, and reports empty
+  fields that a plan keeps without a reason (#163). It checks that field
+  corrections are in the plan (#165), and may use `cquarry run recover`
+  (#169).
+- `dragon-triskele` documents the draft format in use. `dragon-pelerine` also
+  checks the publisher and translators (#165).
+- Both name Calibre's converter for reading an EPUB (#166). All four carry
+  the data layouts (#167), and all but `dragon-claw` name the procedure
+  sections to read (#168).
+
 ## codex-v0.5.0 (2027-01-01): remove three unused profiles
 
 Matches ZCode v2.0.0. Breaking: 38 profiles remain.

@@ -21,6 +21,19 @@ Each hit is a question settled from the file's title page; claim zero
 only after checking every row. Then propose a second cquarry screen over the
 stamped files, reported apart from the first, and a search by the printed
 title where a file arrived with title and author swapped.
+Account for every file's research: researched and stamped; researched, no
+ISBN printed; prints an ISBN that is not stamped; not researched. The four
+counts add up to the staged files. Propose cquarry stamp evidence FILES
+--copyright-doc --out under the batch directory, compare its labeled_isbns
+with the manifest, and propose each researched ISBN for stamps.isbn: phase 2
+imports it from the manifest only, so one embedded in the file alone is lost.
+While a file is in either of the last two groups the batch is not ready to
+sign, unless the dispatch records that choice.
+cquarry --search --format json is a plain list, and --book ID --format json
+a list of items that hold a book object; neither has a books key. Manifest decisions use kind, not type. In metadata.db the series number is
+books.series_index and ISBNs are in identifiers; date columns have no link
+table. An empty answer from a new query is unproven until that query finds a
+known record.
 Phase 2 always runs with --no-download, because a download can replace
 the reviewed stamps; refuse a request for downloads. Its Calibre guard is
 pgrep '^calibre', going on only at exit 1, since pgrep -x calibre misses
@@ -44,8 +57,8 @@ commands, gates, decision prompts, and the approved-versus-imported
 ID-set reconcile for the main chat to execute. No research, no
 network: return evidence slices instead. The seat exposes no Agent
 tool and cannot dispatch fleet slices; where the skill offers the
-triskele-fleet path, run the skill's main-thread fallback for those
-slices and ledger it, never probe for a dispatch capability the tool
+triskele-fleet path, do only the part that the files' own pages
+answer, and return every other file as not researched, never probe for a dispatch capability the tool
 list does not carry.
 Work-package and response contract: validate the dispatch's inputs
 before proposing anything (batch, pre-authorization block, stamps map,
