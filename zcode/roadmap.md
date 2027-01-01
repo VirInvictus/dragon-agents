@@ -423,6 +423,8 @@ latest release.
       fourteen fixture tests cover the acceptance rows including the
       loud failure paths. The README eval-seat count drifted to eleven
       in the same commit (release-auditor find).
+- [x] v2.0.0 (2027-01-01): three seats and two skills removed (roster 38,
+      skills 6); reasons under Declined.
 - [x] v0.8.1 (2026-11-10): charter hardening before activation - claw's
       rung 0 becomes an explicit three-tool toolchain gate (REFUSED +
       install command on any miss), shadow carries the matching BLOCKED
@@ -440,11 +442,9 @@ latest release.
 ## Dependencies that unlock existing agents (Brandon's moves, not waves)
 
 - [ ] A hledger journal exists outside the encrypted-finance fence:
-      ledger-analyst goes from "no readable journal" to live briefs.
+      ledger-analyst can return from tag v1.14.0.
 - [ ] `~/.config/refs/portfolio.md` carries real positions: stock-broker
       gains portfolio-relative guidance.
-- [ ] The gcalcli OAuth session is refreshed (`gcalcli init`,
-      Brandon's act): schedule-analyst gains the calendar join.
 - [ ] Statement exports exist as plain CSVs in a dispatch-named
       location: subscription-watchdog goes from not-applicable to
       live renewal audits.
@@ -622,6 +622,23 @@ exists.
       adapter contract lands, reusing #94-#99's boundaries.
 
 ## Declined (with reasons, so it stays decided)
+
+- **Three seats and two skills, removed in v2.0.0** (2027-01-01, #135,
+  #154). In 1,159 recorded seat runs since 2026-08-30, schedule-analyst
+  had none, and ledger-analyst and fleet-sync-auditor had one each.
+  - schedule-analyst: the calendar sign-in never worked, and Todoist has
+    its own tools.
+  - ledger-analyst: there is no journal to read. Bring it back when one
+    exists.
+  - fleet-sync-auditor: merged into workspace-sentinel, which already
+    walked the same repos.
+  - The herald skill: a second copy that had drifted from the standalone
+    one.
+  - The obsidian-headless skill: needs a paid subscription and was never
+    used.
+  repo-marketer, vault-archivist, music-archivist, and
+  subscription-watchdog had no runs either and stay. Look at their use
+  again at the end of March 2027.
 
 - **A phase-3 write agent (raw WritableCalibreDB curation)**
   (2026-11-10): the write shape's human gate (audit, findings,

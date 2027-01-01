@@ -11,10 +11,11 @@ does not modify upstream skill bodies except where noted below.
 - Vendored on: 2026-11-18
 - License: MIT (upstream LICENSE carried verbatim as
   `LICENSE.upstream` at this level)
-- What was taken: the seven skill folders under
+- What was taken: six skill folders under
   `plugins/obsidian/skills/` (obsidian-bases, obsidian-cli,
-  obsidian-headless, obsidian-markdown, json-canvas, defuddle, knap),
-  each with its references/, byte-for-byte.
+  obsidian-markdown, json-canvas, defuddle, knap), each with its
+  references/, byte-for-byte. `obsidian-headless` was vendored too and
+  removed in v2.0.0; it is in the source repository.
 - The one local modification in this vendored copy: a single
   see-also line appended to the References section of
   `obsidian-cli/SKILL.md`, pointing at `references/CLI_AGENT_NOTES.md`

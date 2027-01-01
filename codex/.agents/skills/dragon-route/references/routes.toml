@@ -131,15 +131,6 @@ requires = ["repo"]
 evaluation_group = "scan"
 use_for = "Find duplicated code and distinguish intentional divergence."
 
-[routes.fleet-sync-auditor]
-profile = "dragon-fleet-sync-auditor"
-method = ".codex/agents/dragon-fleet-sync-auditor.toml"
-source = "zcode/agents/fleet-sync-auditor.md"
-preferred_models = ["gpt-6.2-sol", "gpt-6.2-astra"]
-requires = ["repo"]
-evaluation_group = "judgment"
-use_for = "Audit propagation of changed project identity or version across reference surfaces."
-
 [routes.git-archaeologist]
 profile = "dragon-git-archaeologist"
 method = ".codex/agents/dragon-git-archaeologist.toml"
@@ -177,15 +168,6 @@ requires = ["public-web"]
 evaluation_group = "judgment"
 use_for = "Answer a research question using primary public evidence and exact citations."
 apply = "latro"
-
-[routes.ledger-analyst]
-profile = "dragon-ledger-analyst"
-method = ".codex/agents/dragon-ledger-analyst.toml"
-source = "zcode/agents/ledger-analyst.md"
-preferred_models = ["gpt-6.2-sol", "gpt-6.2-astra"]
-requires = ["ledger"]
-evaluation_group = "judgment"
-use_for = "Analyze a named readable local ledger and state data limitations."
 
 [routes.librarian]
 profile = "dragon-librarian"
@@ -260,15 +242,6 @@ preferred_models = ["gpt-6.2-sol", "gpt-6.2-astra"]
 requires = ["repo", "public-web"]
 evaluation_group = "judgment"
 use_for = "Assess launch readiness and prepare compliant channel-specific drafts."
-
-[routes.schedule-analyst]
-profile = "dragon-schedule-analyst"
-method = ".codex/agents/dragon-schedule-analyst.toml"
-source = "zcode/agents/schedule-analyst.md"
-preferred_models = ["gpt-6.2-sol", "gpt-6.2-astra"]
-requires = ["tasks", "calendar"]
-evaluation_group = "judgment"
-use_for = "Build a read-only weekly digest across tasks and calendar events."
 
 [routes.security-auditor]
 profile = "dragon-security-auditor"
@@ -378,7 +351,7 @@ source = "zcode/agents/workspace-sentinel.md"
 preferred_models = ["gpt-6-luna", "gpt-6.2-sol"]
 requires = ["github-read", "repo"]
 evaluation_group = "scan"
-use_for = "Inventory release and worktree state across scoped owned repositories."
+use_for = "Sweep owned repos for unfinished work, or check that a release or rename reached every reference document."
 
 [aliases]
 repo-cartography = "repo-cartographer"

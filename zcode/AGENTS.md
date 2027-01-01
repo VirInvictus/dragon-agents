@@ -13,7 +13,7 @@ Guidance for anyone, agent or human, working in this edition. It is the source o
 - `scripts/validate.py`: structural checks, with the stdlib test suite for them under `tests/`; CI runs both on every push.
 - `evals/<seat>/`: a dispatch prompt, the graders for its report, and a script that builds its input. Not every seat has one. See [evals/README.md](evals/README.md).
 - `docs/guide/`: the published optimization-guide arsenal (model routing, platform settings, subagent design, fleet operations, merged references, and the two verbatim research reports under `research/`). Docs-only commits to it follow the no-bump precedent; it is prose the roster ships, not charter surface, so validate.py does not check it, and the slop-reader gate applies to changes the way it does to any commissioned text.
-- `skills/`: seven Obsidian skills vendored verbatim from the official obsidianmd/obsidian-skills repository (commit 1c3f6df5, MIT) plus the in-repo `herald` skill (the Reddit presence buffer), plus the merged community CLI-audit reference; `skills/ATTRIBUTION.md` carries the provenance, commit pins, license chain, and vet record, and `skills/README.md` the local orientation. Vendored bodies are never edited in place; improvements go upstream or ride a re-vendor.
+- `skills/`: six Obsidian skills vendored verbatim from the official obsidianmd/obsidian-skills repository (commit 1c3f6df5, MIT), plus the merged community CLI-audit reference; `skills/ATTRIBUTION.md` carries the provenance, commit pins, license chain, and vet record, and `skills/README.md` the local orientation. Vendored bodies are never edited in place; improvements go upstream or ride a re-vendor.
 
 ## Non-negotiables
 

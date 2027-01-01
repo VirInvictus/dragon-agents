@@ -45,12 +45,10 @@ GH_FILE_AGENTS = {"deep-auditor"}
 SKILLS_DIR = ROOT / "skills"
 EXPECTED_SKILLS = {
     "defuddle",
-    "herald",
     "json-canvas",
     "knap",
     "obsidian-bases",
     "obsidian-cli",
-    "obsidian-headless",
     "obsidian-markdown",
 }
 EXPECTED_AGENTS = {
@@ -67,14 +65,12 @@ EXPECTED_AGENTS = {
     "dependency-auditor",
     "doc-drift-auditor",
     "duplication-scout",
-    "fleet-sync-auditor",
     "git-archaeologist",
     "imprint",
     "issue-census",
     "claw",
     "latro",
     "shadow",
-    "ledger-analyst",
     "librarian",
     "music-archivist",
     "pelerine",
@@ -83,7 +79,6 @@ EXPECTED_AGENTS = {
     "release-executor",
     "repo-cartographer",
     "repo-marketer",
-    "schedule-analyst",
     "security-auditor",
     "slop-reader",
     "spec-compliance-reviewer",
@@ -574,9 +569,9 @@ RULES: list[tuple[set[str], str, list[str]]] = [
         "charter verifies fix-landed candidates on the release line",
         ["release line", "revert", "unsure"],
     ),
-    ({"fleet-sync-auditor"}, "charter declares propose-only", ["propose-only"]),
+    ({"workspace-sentinel"}, "charter declares propose-only", ["propose-only"]),
     (
-        {"fleet-sync-auditor"},
+        {"workspace-sentinel"},
         "charter carries the vault no-versions rule",
         ["never puts a version or phase number in the vault"],
     ),

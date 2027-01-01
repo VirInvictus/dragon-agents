@@ -1,5 +1,15 @@
 # Codex edition patch notes
 
+## codex-v0.5.0 (2027-01-01): remove three unused profiles
+
+Matches ZCode v2.0.0. Breaking: 38 profiles remain.
+
+- `dragon-schedule-analyst` and `dragon-ledger-analyst` are removed, with
+  their routes and eval cases (#154).
+- `dragon-fleet-sync-auditor` is merged into `dragon-workspace-sentinel`. Ask
+  for propagation mode and name the repos that changed (#154).
+- After an update, delete any installed copy of the three profiles.
+
 ## codex-v0.4.2 (2027-01-01): carry the library checks into the profiles
 
 Matches ZCode v1.14.0.

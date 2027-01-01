@@ -2,6 +2,24 @@
 
 Release notes for dragon-agents, newest at top.
 
+## v2.0.0 (2027-01-01): remove unused seats and skills
+
+Breaking: three seats and two skills are gone. The roster is now 38 seats and 6 skills.
+
+| Removed | Use instead |
+| --- | --- |
+| `schedule-analyst` | Todoist's own tools. Its calendar sign-in had been broken since it shipped (#154) |
+| `ledger-analyst` | Nothing yet. It needed an hledger journal, and none exists (#154) |
+| `fleet-sync-auditor` | `workspace-sentinel` with `Mode: propagation` and the repos that changed (#154) |
+| `herald` skill | The standalone `herald` skill, which was already the authoritative copy (#135) |
+| `obsidian-headless` skill | The same skill in [obsidianmd/obsidian-skills](https://github.com/obsidianmd/obsidian-skills) (#135) |
+
+- **workspace-sentinel** now has two modes. `sweep` is the default and works as before. `propagation` checks that a release, rename, or stack change reached the repo's own docs, the workspace catalog, the public pages, and the vault stub. It proposes fixes and applies none.
+- **repo-marketer** no longer points to the `herald` skill.
+- `repo-marketer`, `vault-archivist`, `music-archivist`, and `subscription-watchdog` also had no recorded runs. They stay, and their use will be looked at again in three months.
+
+A dispatch that names a removed seat or skill will fail. The old files can be restored from tag `v1.14.0`.
+
 ## v1.14.0 (2027-01-01): catch wrong covers, bad names, and unsafe imports
 
 The five Calibre seats now catch mistakes that got through a real import. Every new command was run on sample files and, read-only, on a real library.

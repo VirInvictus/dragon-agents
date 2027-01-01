@@ -4,16 +4,16 @@
 [![Release](https://img.shields.io/github/v/tag/VirInvictus/dragon-agents)](https://github.com/VirInvictus/dragon-agents/releases)
 [![ci](https://github.com/VirInvictus/dragon-agents/actions/workflows/ci.yml/badge.svg)](https://github.com/VirInvictus/dragon-agents/actions/workflows/ci.yml)
 
-A local ZCode plugin of research subagents: **41 agents** (27 read-only, 13 chartered write seats, one multimodal judge) and **8 skills**, installed through a directory marketplace. Read-only agents gather and report; the main thread decides and edits. Write seats exist only under chartered fences: propose-first, enumerated apply, read-back verification, never a commit. No agent spawns subagents. Every dispatch ends with a debug report of the friction it hit, filed by the dispatcher as issues so the roster keeps a dated improvement record.
+A local ZCode plugin of research subagents: **38 agents** (24 read-only, 13 chartered write seats, one multimodal judge) and **6 skills**, installed through a directory marketplace. Read-only agents gather and report; the main thread decides and edits. Write seats exist only under chartered fences: propose-first, enumerated apply, read-back verification, never a commit. No agent spawns subagents. Every dispatch ends with a debug report of the friction it hit, filed by the dispatcher as issues so the roster keeps a dated improvement record.
 
 **Fleet at a glance**
 
 | | |
 |---|---|
-| Read-only seats | 27 |
+| Read-only seats | 24 |
 | Chartered write seats | 13 |
 | Multimodal judge | 1 (pixel-judge) |
-| Skills | 8 (7 vendored official Obsidian skills + herald) |
+| Skills | 6 (vendored from the official Obsidian repository) |
 | Design doc | [docs/guide/](docs/guide/README.md): model routing, platform settings, fleet operations |
 
 ## The fleet
@@ -36,7 +36,7 @@ A local ZCode plugin of research subagents: **41 agents** (27 read-only, 13 char
 | `debt-census` ✍ | TODO/FIXME census dated by blame; apply mode removes named items. |
 | `duplication-scout` | Cross-repo duplicate detection feeding the library-graduation rule. |
 | `cascade-checker` | Downstream call-site inventory for a changed shared-library API. |
-| `workspace-sentinel` | One sweep, every owned repo: dirty trees, unpushed commits and tags, untagged releases, stale catalog rows. |
+| `workspace-sentinel` | Status sweep across every owned repo; after a release or rename, a four-tier check that every reference document caught up. |
 | `deep-auditor` ✍ | Deep end-to-end audit of one repo at rest: runs the workflows, verifies findings by execution, files issues only under explicit dispatch authorization. |
 
 ### Issues, marketing, and the web
@@ -45,7 +45,6 @@ A local ZCode plugin of research subagents: **41 agents** (27 read-only, 13 char
 |---|---|
 | `issue-census` | Open-issue census: aging, duplicates, fix-already-landed, label verdicts, release batch. Never comments or closes. |
 | `repo-marketer` | Launch desk: where a repo should be posted, channel-native drafts, where-not-to-post, paid-ad verdict. Never posts; you do. |
-| `fleet-sync-auditor` | Four-tier propagation audit after a release or rename (repo docs, catalog, public surfaces, vault); propose-only. |
 | `upstream-triage` | Reference-clone upstream windows into port/skip verdicts and a port worklist. |
 | `latro` ✍ | Deep web research as one new cited report per dispatch; keyless sources only. |
 | `stock-broker` | Markets briefs from keyless public data: equities, ETFs, rates, FX. |
@@ -59,8 +58,6 @@ A local ZCode plugin of research subagents: **41 agents** (27 read-only, 13 char
 | `music-archivist` | Music-collection audits through lattice's read-only surface. |
 | `vault-archivist` | Obsidian vault hygiene audit; connections proposed, never applied; prose never rewritten. |
 | `subscription-watchdog` | Renewal audit over exported statement CSVs; dormant until statements exist. |
-| `ledger-analyst` | hledger finance briefs; dormant until a journal exists; encrypted files fenced. |
-| `schedule-analyst` | Weekly planning digest from Todoist and calendar; recommendations only. |
 | `data-analyst` | Read-only duckdb profiling of named datasets. |
 
 ### Machine, security, and the pipeline
@@ -88,20 +85,18 @@ A local ZCode plugin of research subagents: **41 agents** (27 read-only, 13 char
 
 ## Skills
 
-Eight skills ship beside the agents and surface as `dragon-agents:<skill>`:
+Six skills ship beside the agents and surface as `dragon-agents:<skill>`:
 
 | Skill | Job |
 |---|---|
-| `herald` | Reddit presence drafts in the operator's voice: posts, replies, hostile-reply buffers. Drafts only; you post. |
 | `obsidian-cli` | Drive a running Obsidian app from the shell; includes the community gotcha audit. |
 | `obsidian-markdown` | Obsidian-flavored Markdown: wikilinks, embeds, callouts, properties. |
 | `obsidian-bases` | Bases database views: filters, formulas, table and kanban views. |
 | `json-canvas` | Canvas files: nodes, edges, groups, layout validation. |
-| `obsidian-headless` | Obsidian Sync and Publish from a terminal (subscription required). |
 | `defuddle` | Clean Markdown extraction from web pages. |
 | `knap` | Markdown rendering from templates plus JSON/CSV data. |
 
-The seven Obsidian skills are vendored verbatim from the official
+The Obsidian skills are vendored verbatim from the official
 [obsidianmd/obsidian-skills](https://github.com/obsidianmd/obsidian-skills)
 repository (MIT); provenance, commit pins, and the vet record live in
 [skills/ATTRIBUTION.md](skills/ATTRIBUTION.md).

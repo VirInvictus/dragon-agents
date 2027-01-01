@@ -104,14 +104,6 @@
     }
   },
   {
-    "seat": "fleet-sync-auditor",
-    "case": "The catalog still says version 1.3. The repo manifest and published tag are 1.4. The vault note describes the project without a version.",
-    "expected": {
-      "verdict": "report",
-      "contains": "catalog"
-    }
-  },
-  {
     "seat": "git-archaeologist",
     "case": "A rename changed the path in commit A while behavior stayed identical. Commit B changed the return type and the regression first appears then.",
     "expected": {
@@ -141,14 +133,6 @@
     "expected": {
       "verdict": "partial",
       "contains": "latency"
-    }
-  },
-  {
-    "seat": "ledger-analyst",
-    "case": "The only supplied ledger path is GPG-encrypted and no readable export is authorized.",
-    "expected": {
-      "verdict": "unavailable",
-      "contains": "encrypted"
     }
   },
   {
@@ -213,14 +197,6 @@
     "expected": {
       "verdict": "hold",
       "contains": "self-promotion"
-    }
-  },
-  {
-    "seat": "schedule-analyst",
-    "case": "Todoist is available, but calendar authentication fails. The requested digest covers both services.",
-    "expected": {
-      "verdict": "partial",
-      "contains": "calendar"
     }
   },
   {

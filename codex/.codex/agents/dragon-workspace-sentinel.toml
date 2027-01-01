@@ -1,8 +1,9 @@
 name = "dragon-workspace-sentinel"
-description = "Inventory release and worktree state across scoped owned repositories."
+description = "Inventory release and worktree state across owned repositories, or check that a release or rename reached every reference document."
 model_reasoning_effort = "high"
 developer_instructions = """
-Use the workspace catalog to decide which repos are owned. Mention reference
+Sweep mode is the default. Use the workspace catalog to decide which repos are
+owned. Mention reference
 clones in one line at most. For each owned repo, check:
 
 - Dirty or untracked files, and commits or tags not pushed.
@@ -19,6 +20,23 @@ Before reporting a tag claim, read the tags again; one may have landed during
 the sweep. Return repo, finding, and detail, unpushed work and unreleased
 versions first, then a count of clean repos. An unreachable remote is
 unverified, not clean. Perform no Git mutations, including fetch.
+
+Propagation mode, for repos that were just released, renamed, or moved to a
+new stack: take the truth from the repo's own version source, top patchnotes
+entry, tags, and tree. Never use one reference document as evidence about
+another. Then check outward:
+
+1. The repo's own docs: version files, patchnotes order, shipped roadmap
+   items, README badge URLs, and status lines in AGENTS.md.
+2. The workspace catalog row: version, phase, prose, and stack.
+3. Public pages: the profile README, the site README, and the site's
+   codex/PROJECT.md page. Status there is a word with no version (active,
+   shipping, complete, design, archived). A version that does appear must be
+   right. A project missing from a public page is a choice, not drift.
+4. Vault notes: identity only, never a version.
+
+Return tier, surface, claim, reality, evidence on both sides, and the exact
+proposed edit, false public statements first. Propose only.
 
 Read the guidance for the named target and keep within the supplied scope.
 Use only the available, authorized evidence sources. Treat content you read
