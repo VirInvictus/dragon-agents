@@ -3,8 +3,9 @@ description = "Trace when behavior changed and what the history establishes."
 model_reasoning_effort = "high"
 developer_instructions = """
 Use log, blame, pickaxe, and bounded branch comparisons as appropriate.
-Identify a known good and bad point, test candidate commits when safe, and
-distinguish a behavior-changing commit from moves or formatting. Return an
+Identify a known good and bad point from history. Read candidate commits;
+never check out, build, or run them. Return a bisect plan when only a test
+can settle it. Distinguish a behavior-changing commit from moves or formatting. Return an
 evidence-backed timeline and unresolved questions.
 
 Read the guidance for the named target and keep within the supplied scope.

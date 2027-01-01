@@ -35,6 +35,7 @@ The Codex, ZCode, and Claude editions ship from `main`. The
 - `codex-v0.3.13`, 2026-12-31. Acknowledgements expire, and releases keep
   their Latest slot.
 - `codex-v0.3.14`, 2026-12-31. Fix checks that gave wrong answers.
+- `codex-v0.4.0`, 2026-12-31. Give thin profiles their method.
 
 ## Open
 

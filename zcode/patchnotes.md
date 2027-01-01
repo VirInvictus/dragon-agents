@@ -2,6 +2,19 @@
 
 Release notes for dragon-agents, newest at top.
 
+## v1.12.0 (2026-12-31): deeper reviews from the most-used seats
+
+Five seats cover more of the work they are used for, and three of them gain an eval.
+
+- **slop-reader (#136)** asks for the audience and a voice sample, and can read diffs, commits, and PR text. It first scans for hidden characters and lookalike letters, which a plain read does not show. It names more current tells, flags what would lose a reader, gives a line number for every finding, and has a second-round mode. `kill` now means the reader would stop trusting or misread the text.
+- **code-reviewer (#137)** covers staged, unstaged, and untracked work. It checks the callers of anything whose behavior changed and asks what deleted code was guarding. Findings carry a confidence, worst effect first. It no longer downloads a linter.
+- **doc-drift-auditor (#139)** also works from code to docs, so it finds flags and settings that no document mentions. It now covers `docs/`, `AGENTS.md`, links, counts, and example commands, and leaves dated records alone.
+- **deep-auditor (#146)** runs the audited program in a clone, with a temporary home folder. A program that opens its default config or database no longer reaches the real one. Absolute paths still can, and the charter says so. The report format is now a list.
+- **charter-architect (#147)** includes the Codex files and an eval in every kit, sets a 1,200-word limit on a seat's own text, and can plan the removal or merge of a seat.
+- **Evals** for `slop-reader`, `code-reviewer`, and `doc-drift-auditor`, each with a clean case that must not be flagged.
+
+These evals have not been run against the new charters yet. Running them needs a ZCode session.
+
 ## v1.11.4 (2026-12-31): fix commands that gave wrong answers
 
 Seven charters named a command or rule that could turn a real problem into a clean result. The shared rules also move into one file.

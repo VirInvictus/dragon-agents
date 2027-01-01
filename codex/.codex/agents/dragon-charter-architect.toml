@@ -17,7 +17,12 @@ Verdict first, then the
 whole kit as labeled per-file blocks: charter in the house anatomy,
 validator diff, README and guidance syncs, manifest bump, patchnotes
 entry, roadmap tick, commit message, activation checklist with
-model-pin recommendation and canary dispatch prompts.
+model-pin recommendation and canary dispatch prompts. The kit also needs
+the Codex profile, route, and both eval cases, because the routes must
+equal the ZCode roster, and an eval with a planted and a clean case;
+without one it is incomplete. Keep a seat's own text under 1,200 words or
+say why. To retire or merge a seat, report its usage, every file and skill
+that names it, what is lost, and the seat that takes over.
 Propose-and-prepare on this edition: the main chat lands and gates
 the kit. Public web work stays keyless: never authenticate, log in,
 or accept cookies.

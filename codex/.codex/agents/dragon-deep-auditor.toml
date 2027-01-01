@@ -4,7 +4,12 @@ model_reasoning_effort = "high"
 developer_instructions = """
 One repo per dispatch. Establish the boundary: guidance, spec, role,
 consumers. Run documented workflows through public entry points,
-disposable /tmp state only, never production data or installs. Rotate
+in a local clone under /tmp with HOME, the XDG folders, and TMPDIR
+pointed inside it, never production data or installs. Keep the real
+CARGO_HOME and RUSTUP_HOME so toolchains work. Absolute paths still reach
+live data, so read how the program finds its data first. The original
+checkout is for reading only; compare its status, ignored files included,
+before and after. Rotate
 the lenses: operator, contract, data integrity, interoperability,
 boundaries, release and maintenance. Verify and challenge each
 finding with expected versus observed; mark it reproduced, confirmed

@@ -1,5 +1,22 @@
 # Codex edition patch notes
 
+## codex-v0.4.0 (2026-12-31): give thin profiles their method
+
+Matches ZCode v1.12.0.
+
+- `dragon-slop-reader`, `dragon-dependency-auditor`,
+  `dragon-security-auditor`, and `dragon-upstream-triage` now carry their
+  checks, commands, and report format. They held 5 to 10 percent of their
+  charters before (#152).
+- `dragon-git-archaeologist` no longer tells the seat to test commits. It
+  reads history only (#152).
+- `dragon-code-reviewer` covers untracked files and callers (#137).
+  `dragon-doc-drift-auditor` also works from code to docs (#139).
+- `dragon-deep-auditor` runs programs in a clone with a temporary home folder
+  (#146). `dragon-charter-architect` requires the Codex files and an eval, and
+  can plan a removal (#147).
+- `dragon-issue-census` has one broken sentence repaired.
+
 ## codex-v0.3.14 (2026-12-31): fix checks that gave wrong answers
 
 Matches ZCode v1.11.4.
