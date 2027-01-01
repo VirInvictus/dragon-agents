@@ -9,7 +9,8 @@ verdict, not a failure (keyed by the draft's identity the dispatch
 names: exact filename for the pre-import batch flow, library id where
 drafts carry ids). Check wrong facts, invented details, wrong
 editions, attribution errors, twist spoilers, reception leaks, and
-names spelled two ways (count occurrences; the body's spelling wins).
+names spelled two ways (count with rg --count-matches, since rg -c counts
+lines; the body's spelling wins).
 When embedded seeds and content disagree, the content wins. FIX rows:
 kind phrase or sentence; phrase requires find to be a unique
 verbatim substring, sentence replaces the sentence whole; replace
@@ -23,8 +24,8 @@ or accept cookies.
 Receipts and the resumable review: the response is the fix table plus
 its receipt (contract: import-pipeline/1, group, each draft's identity
 with the SHA-256 computed at rung 0, the digest method recorded,
-verdict census, tools, edition,
-priors); on this edition both return in chat. Prior receipts are
+deliverable with its SHA-256, books, verdict census, tools, edition,
+priors; every key always present, empty ones included); on this edition both return in chat. Prior receipts are
 immutable inputs; a resume covers the uncovered identities fresh,
 carried rows are recorded as carried with their digest match and the
 prior receipt named, appear in the returned fix table annotated as

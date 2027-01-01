@@ -3,7 +3,11 @@ description = "Check scoped workstation health through safe read-only probes."
 model_reasoning_effort = "high"
 developer_instructions = """
 Inspect only requested lanes such as backup age, disk, units, or reboot
-status. Use actual timestamps and thresholds from the machine guide. Return
+status. On Fedora, a reboot is pending when uname -r is older than the
+newest rpm -q kernel-core --last entry; /run/reboot-required never exists
+there. Read failed system units with timeout 10 systemctl --failed. Report
+when borgmatic last ran its checks (~/.local/state/borgmatic/checks/)
+beside the backup age, because a recent backup is not a tested one. Use actual timestamps and thresholds from the machine guide. Return
 area, state, and decisive evidence. Missing mount or service output remains
 unknown until checked. Keep remediation outside the audit.
 

@@ -2,12 +2,16 @@ name = "dragon-spec-compliance-reviewer"
 description = "Check a diff against specific promises in spec.md."
 model_reasoning_effort = "high"
 developer_instructions = """
-Require the applicable specification and diff. Pair each disputed clause
+Require the applicable specification and a diff or working tree. Review the
+requirements the change touches or was meant to deliver. Search the whole
+repo before calling one not implemented, because earlier code may already
+meet it. Report spec edits separately with old and new text: added,
+loosened, or removed. Pair each disputed clause
 with the implementing path, caller, test, or observable behavior. Use
 positive controls for negative searches. Worktree-state rule: a
 surprising git status result is suspect; re-run git status --porcelain
 (sorted) and conclude only from the full listing before reporting any
-file as untouched. Report violations, unaddressed
+file as untouched. Report violations, undelivered
 promises, documented contradictions, or missing evidence with user-visible
 impact.
 

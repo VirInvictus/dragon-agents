@@ -440,6 +440,7 @@ def build_fc_prior(drafts_rows, stale_key):
             if key in verdicted
         },
         "books": {},
+        "deliverable": {"path": "fc-1.json", "sha256": ""},
         "verdict_census": {"OK": 3, "FIX": 1, "UNVERIFIABLE": 0},
         "tools": {"fixture-generator": "wave1-core"},
         "edition": "zcode",
@@ -453,6 +454,10 @@ def build_fc_prior(drafts_rows, stale_key):
         (stale_key + "-superseded-draft").encode("utf-8")
     ).hexdigest()
     return fc, receipt
+
+
+def json_bytes(payload: object) -> bytes:
+    return (json.dumps(payload, indent=2, ensure_ascii=False) + "\n").encode("utf-8")
 
 
 def sha256_file(path):
@@ -497,15 +502,14 @@ def mint(out_dir: pathlib.Path, key_path: pathlib.Path) -> None:
         "manifest.receipt.json": manifest_receipt,
         "project_preimport_fixture.md": build_project_record(),
     }
+    # The receipt certifies the fix table as written (issue #118).
+    fc_receipt["deliverable"]["sha256"] = hashlib.sha256(json_bytes(fc)).hexdigest()
     for name, payload in payloads.items():
         path = out_dir / name
         if name.endswith(".md"):
             path.write_text(payload, encoding="utf-8")
         else:
-            path.write_text(
-                json.dumps(payload, indent=2, ensure_ascii=False) + "\n",
-                encoding="utf-8",
-            )
+            path.write_bytes(json_bytes(payload))
 
     key = {
         "generator": "gen_acquisition_fixtures.py (wave 1 core, no battery)",

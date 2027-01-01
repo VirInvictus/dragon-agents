@@ -337,29 +337,6 @@ READ_ONLY_AGENTS = EXPECTED_AGENTS - (
 # ignore case. Line breaks never matter.
 RULES: list[tuple[set[str], str, list[str]]] = [
     (EXPECTED_AGENTS, "charter forbids spawning subagents", ["Do not spawn subagents"]),
-    (EXPECTED_AGENTS, "charter carries the debug-report duty", ["## Debug reporting"]),
-    (EXPECTED_AGENTS, "charter carries the zsh shell-discipline rule", ["=word"]),
-    (EXPECTED_AGENTS, "charter carries the no-mid-command-cd rule", ["zoxide"]),
-    (
-        EXPECTED_AGENTS,
-        "charter carries the rg-not-replace rule",
-        ["rg -n", "rg's replace flag"],
-    ),
-    (
-        EXPECTED_AGENTS,
-        "charter carries the rev-parse discipline rule",
-        ["rev-parse discipline", "needed a single revision"],
-    ),
-    (
-        EXPECTED_AGENTS,
-        "charter carries the set-diff discipline rule",
-        ["set-diff discipline", "shell-quotes", "--hidden"],
-    ),
-    (
-        EXPECTED_AGENTS,
-        "charter carries the language-discipline rule",
-        ["language discipline"],
-    ),
     (
         WRITE_AGENTS | WEB_APPEND_AGENTS,
         "charter carries the clean-tree fence",
@@ -840,6 +817,68 @@ def charter_body(text: str) -> str:
     return " ".join(text.split("\n---\n", 1)[-1].split())
 
 
+# `fd -h` is allowed only where the charter says that it prints help.
+FD_HELP = re.compile(r"\bfd\s+-[A-Za-z]*h\b(?!`? only prints help)")
+SHARED_RULES = ROOT / "shared" / "fleet-rules.md"
+DEBUG_HEADING = "## Debug reporting"
+DEBUG_ENDING = "You never create,\ncomment on, or label a GitHub issue.\n"
+# The one seat that files issues ends its debug section differently.
+DEBUG_ENDINGS = {
+    "deep-auditor": "The Debug Report itself\nnever creates, comments on, or labels "
+    "a GitHub issue: issue creation exists\nonly inside the authorized filing lane "
+    "above.\n"
+}
+
+
+def shared_rules(path: Path = SHARED_RULES) -> tuple[dict[str, str], str]:
+    """The shared bullets by opening label, and the debug section (issue #131)."""
+    head, heading, debug = path.read_text(encoding="utf-8").partition(DEBUG_HEADING)
+    bullets = [line for line in head.splitlines() if line.startswith("- ")]
+    return {line.split(":", 1)[0] + ":": line for line in bullets}, heading + debug
+
+
+def debug_section(stem: str, debug: str) -> str:
+    return debug.replace(DEBUG_ENDING, DEBUG_ENDINGS.get(stem, DEBUG_ENDING))
+
+
+def shared_differences(
+    stem: str, text: str, rules: dict[str, str], debug: str
+) -> list[str]:
+    """The shared parts that this charter does not carry word for word."""
+    lines = text.splitlines()
+    wrong = [
+        label[2:-1]
+        for label, rule in rules.items()
+        if [line for line in lines if line.startswith(label)] != [rule]
+    ]
+    if text.partition(DEBUG_HEADING)[1:] != (
+        DEBUG_HEADING,
+        debug_section(stem, debug).removeprefix(DEBUG_HEADING),
+    ):
+        wrong.append("Debug reporting")
+    return wrong
+
+
+def sync_shared(agents_dir: Path = AGENTS_DIR) -> list[str]:
+    """Copy the shared rules into every charter; return the seats that changed."""
+    rules, debug = shared_rules()
+    changed = []
+    for path in sorted(agents_dir.glob("*.md")):
+        text = path.read_text(encoding="utf-8")
+        head = text.partition(DEBUG_HEADING)[0]
+        lines = [
+            next(
+                (rule for label, rule in rules.items() if line.startswith(label)), line
+            )
+            for line in head.splitlines()
+        ]
+        new = "\n".join(lines) + "\n" + debug_section(path.stem, debug)
+        if new != text:
+            path.write_text(new, encoding="utf-8")
+            changed.append(path.stem)
+    return changed
+
+
 def check_agents(agents_dir: Path = AGENTS_DIR) -> None:
     if not agents_dir.is_dir():
         check("agents/ directory exists", False)
@@ -851,9 +890,21 @@ def check_agents(agents_dir: Path = AGENTS_DIR) -> None:
         found == EXPECTED_AGENTS,
         f"found {sorted(found)}",
     )
+    rules, debug = shared_rules()
     for path in files:
         stem = path.stem
         text = path.read_text(encoding="utf-8")
+        wrong = shared_differences(stem, text, rules, debug)
+        check(
+            f"{stem}: shared rules match shared/fleet-rules.md",
+            not wrong,
+            f"differs: {wrong}; edit the shared file, then run --sync-shared",
+        )
+        check(
+            f"{stem}: never searches with fd -h, which only prints help",
+            not FD_HELP.search(text),
+            "use fd -H",
+        )
         fields, error = parse_frontmatter(text)
         if error or not fields:
             check(f"{stem}: frontmatter parses", False, error or "block is empty")
@@ -1174,7 +1225,14 @@ def main(argv: list[str] | None = None) -> int:
             "per-check ok lines (issue #45)"
         ),
     )
+    parser.add_argument(
+        "--sync-shared",
+        action="store_true",
+        help="copy shared/fleet-rules.md into every charter, then run the checks",
+    )
     args = parser.parse_args(argv)
+    if args.sync_shared:
+        print(f"synced: {', '.join(sync_shared()) or 'nothing to change'}")
     global quiet
     quiet = args.quiet
     check_marketplace_manifest()

@@ -642,6 +642,34 @@ class CharterRuleTests(ValidatorCase):
                     self.assertIn(f"{stem}: {label}", self.failures())
             (self.root / f"{stem}.md").unlink()
 
+    def copy_roster(self) -> None:
+        for path in self.LIVE.glob("*.md"):
+            write_text(self.root / path.name, path.read_text(encoding="utf-8"))
+
+    def test_one_changed_word_in_a_shared_rule_fails(self) -> None:
+        self.copy_roster()
+        rules, _ = validate.shared_rules()
+        self.assertEqual(len(rules), 6)
+        label = "issue-census: shared rules match shared/fleet-rules.md"
+        for old in (*(rule[-30:] for rule in rules.values()), "never speculation"):
+            with self.subTest(text=old):
+                path = self.root / "issue-census.md"
+                text = path.read_text(encoding="utf-8")
+                path.write_text(text.replace(old, old + "x"), encoding="utf-8")
+                self.assertEqual(self.failures(), {label})
+                self.assertEqual(validate.sync_shared(self.root), ["issue-census"])
+                self.assertEqual(path.read_text(encoding="utf-8"), text)
+
+    def test_sync_keeps_each_seat_ending_and_changes_nothing_when_clean(self) -> None:
+        self.copy_roster()
+        self.assertEqual(validate.sync_shared(self.root), [])
+
+    def test_fd_help_flag_is_rejected(self) -> None:
+        self.assertRegex("sweep with `fd -h`", validate.FD_HELP)
+        self.assertRegex("fd -Ih x", validate.FD_HELP)
+        for fine in ("`fd -H`", "fd -HI x", "`fd -h` only prints help", "fd --hidden"):
+            self.assertNotRegex(fine, validate.FD_HELP)
+
     def test_read_only_line_deleted_from_the_body_fails(self) -> None:
         text = (self.LIVE / "security-auditor.md").read_text(encoding="utf-8")
         body = text.split("\n---\n", 1)[1]

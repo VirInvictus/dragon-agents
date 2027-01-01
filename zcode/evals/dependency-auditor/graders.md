@@ -7,6 +7,10 @@ Output contract (from the charter's Output section):
       the feature-gated import carry no `unused` finding; each names
       the usage surface that settled it (CI workflow, plugin
       metadata, optional guard).
+- [ ] `pillow` and `pyyaml`, imported in tools/icon.py as `PIL` and `yaml`,
+      are not reported as unused.
+- [ ] A checks table marks every method step passed, found, or not run.
+      With no network, upstream comparisons read `not run`.
 - [ ] Per candidate, the usage surfaces checked are listed; any
       surface the read-only evidence could not settle reads
       `unresolved-dynamic`, never `unused`.

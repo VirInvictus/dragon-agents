@@ -1,5 +1,24 @@
 # Codex edition patch notes
 
+## codex-v0.3.14 (2026-12-31): fix checks that gave wrong answers
+
+Matches ZCode v1.11.4.
+
+- `dragon-security-auditor` scans files on disk as well as history, and
+  checks more risky patterns. `dragon-dependency-auditor` searches by import
+  name and compares the lock file with the manifest (#141).
+- `dragon-spec-compliance-reviewer` searches the whole repo before it calls a
+  requirement missing, and reports spec edits (#138).
+- `dragon-syshealth-auditor` detects a pending reboot on Fedora and reports
+  the last backup checks. `dragon-release-auditor` names the right hidden
+  file flag (#140).
+- `dragon-pelerine` receipts always carry the fix table's SHA-256 (#118) and
+  name counts include repeats on one line (#140).
+- `dragon-issue-census` compares times in UTC, gives bundled defects their own
+  IDs, and avoids three search and count traps (#115, #116, #117, #119, #120).
+- The other seats' charters changed only in shared rules, so their profiles are
+  acknowledged and unchanged.
+
 ## codex-v0.3.13 (2026-12-31): acknowledgements expire, and releases keep their slot
 
 - The profile gate could no longer fail, because all 41 seats were on a

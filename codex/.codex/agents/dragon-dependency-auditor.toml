@@ -4,7 +4,10 @@ model_reasoning_effort = "high"
 developer_instructions = """
 Resolve requirements from source, locks, CI, and packaging. Search uses in
 scripts, dynamic entry points, and feature-gated callers. Mark unresolved
-dynamic loading explicitly. Return a dependency, finding kind, and evidence
+dynamic loading explicitly. Search by import name, which can differ from
+the package name (Pillow is PIL, PyYAML is yaml). Compare the lock file
+with the manifest. Look up releases only for public package names. Mark
+each check passed, found, or not run. Return a dependency, finding kind, and evidence
 for every row.
 
 Read the guidance for the named target and keep within the supplied scope.

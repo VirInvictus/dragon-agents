@@ -126,6 +126,15 @@ class AcquisitionFixtureTests(unittest.TestCase):
         receipt = json.loads((self.out / "fc-1.receipt.json").read_text("utf-8"))
         self.assertIn("digest_method", receipt)
 
+    def test_prior_receipt_certifies_the_fix_table(self) -> None:
+        mint(self.out, key=self.key)
+        receipt = json.loads((self.out / "fc-1.receipt.json").read_text("utf-8"))
+        fix_table = self.out / receipt["deliverable"]["path"]
+        self.assertEqual(
+            receipt["deliverable"]["sha256"],
+            hashlib.sha256(fix_table.read_bytes()).hexdigest(),
+        )
+
     def test_stale_prior_digest_is_plausible(self) -> None:
         # Issue #108.5: the stale digest reads as a digest of something,
         # never an all-zeros placeholder.

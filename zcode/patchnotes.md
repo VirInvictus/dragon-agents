@@ -2,6 +2,21 @@
 
 Release notes for dragon-agents, newest at top.
 
+## v1.11.4 (2026-12-31): fix commands that gave wrong answers
+
+Seven charters named a command or rule that could turn a real problem into a clean result. The shared rules also move into one file.
+
+- **security-auditor finds uncommitted secrets (#141).** It scanned only commits. It now runs `gitleaks git` and `gitleaks dir`, both redacted, and checks five more risky patterns.
+- **dependency-auditor (#141)** searches by import name (Pillow is `PIL`), compares the lock file with the manifest, and may look up public packages on PyPI and crates.io. Both seats now mark each check passed, found, or not run.
+- **spec-compliance-reviewer (#138)** no longer reports features built before the change as missing. It searches the whole repo first, reports loosened requirements, and accepts uncommitted work. `[UNADDRESSED]` is now `[NOT IMPLEMENTED]`, and `[SPEC CHANGED]` is new.
+- **syshealth-auditor (#140)** compares the running kernel with the newest installed one. The old reboot check read a file that Fedora never creates. It also reads failed system units directly and reports when the backups were last checked.
+- **release-auditor (#140)** sweeps hidden folders with `fd -H`; `fd -h` only prints help. The validator now rejects `fd -h`.
+- **pelerine (#118, #140)** receipts always include the fix table's SHA-256 and always have the same keys. Name counts use `rg --count-matches`.
+- **issue-census (#116, #120)** compares times in UTC, has an anchor-drift column, gives each defect in a bundled issue its own ID, and treats a dependency update that adopts something new as minor.
+- **Three search traps in every charter (#115, #117, #119):** `fd` exits 0 on no match, `rg` stops on an unescaped `{name}`, and `gh api --paginate` runs `--jq` once per page.
+- **Shared rules have one source (#131).** `shared/fleet-rules.md` holds the six rules and the debug section, `validate.py` requires them word for word, and `--sync-shared` copies them into every charter.
+- **Evals:** `spec-compliance-reviewer` has one, and every eval that does not read a live repo now builds its own input (#127).
+
 ## v1.11.3 (2026-12-31): make the release gates catch real changes
 
 Fixes to the checks that guard charter changes, plus one release-executor rule.
