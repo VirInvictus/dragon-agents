@@ -63,3 +63,9 @@ jobs:
       - name: Run Claude hook and validator tests
         working-directory: claude
         run: python -m unittest discover -s tests -v
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.10"
+      - name: Run Claude hook tests on the oldest supported Python
+        working-directory: claude
+        run: python -m unittest tests/test_guard.py -v

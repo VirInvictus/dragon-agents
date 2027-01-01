@@ -18,7 +18,7 @@ diff use `/code-review`.
 
 ## Use it
 
-Needs Python 3 on the path. Try it for one session:
+Needs Python 3.10 or newer on the path, as `python3`. Try it for one session:
 
 ```sh
 claude --plugin-dir ~/.gitrepos/dragon-agents/claude

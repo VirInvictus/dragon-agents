@@ -1,6 +1,7 @@
 """What the read-only hook lets a seat run, and what it stops."""
 
 import json
+import re
 import subprocess
 import sys
 import unittest
@@ -20,6 +21,13 @@ git -C /repo tag
 git branch -a
 git branch --list 'feature/*'
 git branch --show-current
+git branch --list -vv --sort=-committerdate
+git branch --list --merged main --format='%(refname)'
+git branch -l -r --no-contains v1.0.0
+git tag -l -n3 --points-at HEAD 'v*'
+git stash list
+git stash list --format=%gd -3
+git worktree list --porcelain
 git remote -v
 git remote get-url origin
 git worktree list
@@ -127,10 +135,21 @@ git branch new
 git branch -v new
 git branch --list -D x
 git branch -d x
+git branch --list --no-list x
+git branch --list --no-list --delete-merged origin/main
+git branch --list --delete-merged x
+git branch --list --no-lis x
+git branch -l --set-upstream-to=x
+git tag --list --no-list v9
+git tag -l -n3x
 git remote add x y
 git worktree add x
 git stash
 git stash pop
+git stash list --output=x -p
+git stash list --outp x
+git stash list --ext-diff
+git stash list --textconv
 git diff --output=x
 git diff --outp=x
 git log --output x
@@ -252,6 +271,11 @@ class HookTests(unittest.TestCase):
         for extra in ({}, {"agent_type": None}, {"agent_type": "Explore"}):
             with self.subTest(extra=extra):
                 self.assertEqual(self.call("touch x", **extra).returncode, 0)
+
+    def test_ci_runs_the_oldest_python_the_readme_names(self):
+        oldest = re.search(r"Needs Python (3\.\d+)", (ROOT / "README.md").read_text())
+        workflow = (ROOT.parent / ".github/workflows/ci.yml").read_text()
+        self.assertIn(f'python-version: "{oldest[1]}"', workflow)
 
     def test_a_malformed_seat_call_does_not_pass(self):
         payload = json.dumps({"agent_type": "dragon-agents:x", "tool_input": {}})

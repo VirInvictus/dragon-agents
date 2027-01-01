@@ -2,6 +2,19 @@
 
 Notes for the Claude Code edition, newest at top.
 
+## claude-v0.1.2 (2026-12-31): close write paths in the read-only hook
+
+- The hook allowed a few git commands that write. `git stash list --output=FILE`
+  could overwrite a file, and `git branch --list --no-list NAME` could create a
+  branch, or delete merged ones with `--delete-merged`. All are now blocked
+  (#121).
+- `git branch` and `git tag` listings now accept a fixed set of listing options,
+  so an option added by a later git version is blocked until it is reviewed.
+- The hook no longer fails to start on Python 3.10. There, the failure would have
+  blocked every Bash call in the session, not only those from a seat (#122).
+- The README names Python 3.10 as the oldest supported version, and CI runs the
+  hook tests on it.
+
 ## claude-v0.1.1 (2026-12-29): two candidate seats not added
 
 `code-reviewer` and `repo-cartographer` were built and tested against

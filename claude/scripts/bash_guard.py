@@ -15,7 +15,6 @@ from __future__ import annotations
 import json
 import re
 import sys
-from typing import Self
 
 SEAT_PREFIX = "dragon-agents:"
 MAX_LENGTH = 10_000
@@ -30,7 +29,7 @@ class Word(str):
 
     plain: bool
 
-    def __new__(cls, text: str, plain: bool) -> Self:
+    def __new__(cls, text: str, plain: bool) -> Word:  # noqa: PYI034 (Self needs Python 3.11)
         word = super().__new__(cls, text)
         word.plain = plain
         return word
@@ -279,12 +278,52 @@ def check_git(args: list[Word]) -> None:
     elif command in ("worktree", "stash"):
         if rest[:1] != ["list"]:
             raise Blocked(f"git {command} may only be used with list")
+        # `git stash list` hands its options to `git log`, which can write files.
+        refuse_options(rest[1:], _GIT_REFUSED)
     elif command in _GIT_READS:
         refuse_options(rest, _GIT_REFUSED, "O" if command == "grep" else "")
         if command == "ls-remote" and any("::" in a for a in rest):
             raise Blocked("git ls-remote may not use a helper transport")
     else:
         raise Blocked(f"git {command} is not a listed read command")
+
+
+# Accepted, not refused: a later option can cancel the list form and create or
+# delete refs, and git adds new ones (2.98.0 added --delete-merged).
+_GIT_LISTING_OPTIONS = frozenset(
+    [
+        "-l",
+        "--list",
+        "-i",
+        "--ignore-case",
+        "--sort",
+        "--format",
+        "--color",
+        "--no-color",
+        "--column",
+        "--no-column",
+        "--omit-empty",
+        "--contains",
+        "--no-contains",
+        "--merged",
+        "--no-merged",
+        "--points-at",
+    ]
+)
+_GIT_BRANCH_OPTIONS = frozenset(
+    [
+        "-a",
+        "--all",
+        "-r",
+        "--remotes",
+        "-v",
+        "-vv",
+        "--verbose",
+        "--abbrev",
+        "--no-abbrev",
+        "--show-current",
+    ]
+)
 
 
 def _check_git_listing(command: str, args: list[Word]) -> None:
@@ -295,13 +334,15 @@ def _check_git_listing(command: str, args: list[Word]) -> None:
         return
     if args and args[0] not in ("-l", "--list"):
         raise Blocked(f"start with the list flag, as in: git {command} --list ...")
-    refuse_options(
-        args[1:],
-        "annotate sign local-user message file force delete verify edit cleanup "
-        "trailer create-reflog move copy set-upstream-to unset-upstream "
-        "edit-description track",
-        "asumFfdDMCevt",
-    )
+    allowed = _GIT_LISTING_OPTIONS
+    if command == "branch":
+        allowed |= _GIT_BRANCH_OPTIONS
+    for arg in args[1:]:
+        if not arg.startswith("-") or arg.split("=", 1)[0] in allowed:
+            continue
+        if command == "tag" and re.fullmatch(r"-n\d*", arg):
+            continue
+        raise Blocked(f"git {command} {arg} is not a listing option")
 
 
 _GH_READS = {
