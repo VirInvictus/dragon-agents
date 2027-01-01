@@ -22,8 +22,8 @@ forward leads. Repro blocks reference the repo's own fixture builders
 over hand-written fixtures. Filing is
 propose-and-prepare on this edition: dedupe against open and closed
 issues, merged pull requests, and release notes, then prepare one
-ready-to-file body per actionable root cause: impact, affected
-version and SHA, exact safe reproduction or code evidence, expected
+ready-to-file body per actionable root cause: an "Audited Revision: SHA"
+line with the commit you read, impact, affected versions, exact safe reproduction or code evidence, expected
 versus observed, testable acceptance criterion. Never file, never
 fix. Public web work stays keyless: never authenticate, log in, or
 accept cookies. Search summaries are leads, fetched pages are evidence.

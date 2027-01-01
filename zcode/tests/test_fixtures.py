@@ -11,15 +11,16 @@ from __future__ import annotations
 
 import hashlib
 import json
+import re
+import shutil
 import subprocess
 import sys
 import tempfile
 import unittest
 from pathlib import Path
 
-GENERATOR = (
-    Path(__file__).resolve().parent.parent / "scripts" / "gen_acquisition_fixtures.py"
-)
+ROOT = Path(__file__).resolve().parent.parent
+GENERATOR = ROOT / "scripts" / "gen_acquisition_fixtures.py"
 
 EVIDENCE_FIELDS = [
     "file",
@@ -105,6 +106,80 @@ class AcquisitionFixtureTests(unittest.TestCase):
         receipt = json.loads((self.out / "manifest.receipt.json").read_text("utf-8"))
         uuids = [b["book_uuid"] for b in receipt["books"]]
         self.assertNotEqual(len(uuids), len(set(uuids)))
+
+    def charter_jq(self, seat: str, marker: str) -> str:
+        """The jq program that a charter tells its seat to run."""
+        text = (ROOT / "agents" / f"{seat}.md").read_text(encoding="utf-8")
+        found = [
+            program
+            for program in re.findall(r"jq -r\s+'([^']+)'", text)
+            if marker in program
+        ]
+        self.assertEqual(len(found), 1, msg=f"{seat}: {marker}")
+        return found[0]
+
+    def jq(self, program: str, payload: object) -> list[str]:
+        if shutil.which("jq") is None:
+            self.skipTest("jq is not installed")
+        result = subprocess.run(
+            ["jq", "-r", program],
+            input=json.dumps(payload),
+            capture_output=True,
+            text=True,
+        )
+        self.assertEqual(result.returncode, 0, msg=result.stderr)
+        return result.stdout.splitlines()
+
+    def test_junk_check_finds_each_bad_stamp(self) -> None:
+        program = self.charter_jq("claw", ".stamps.authors")
+        self.assertEqual(program, self.charter_jq("shadow", ".stamps.authors"))
+        mint(self.out, self.key)
+        manifest = json.loads((self.out / "manifest.json").read_text())
+        hits = {line.split("\t")[0] for line in self.jq(program, manifest)}
+        self.assertEqual(
+            hits,
+            {
+                "fixture-drift-anchor.epub",
+                "fixture-ember-ledger.epub",
+                "fixture-glass-meridian.pdf",
+                "fixture-salt-road.epub",
+                "fixture-thorn-court.epub",
+                "../elsewhere/fixture-outside-batch.epub",
+            },
+        )
+
+    def test_junk_check_accepts_ordinary_names(self) -> None:
+        program = self.charter_jq("claw", ".stamps.authors")
+        rows = [
+            ("2312", ["Kim Stanley Robinson"]),
+            ("1984", ["George Orwell"]),
+            ("The Author's Editor", ["Ann Smith", "村上春樹"]),
+            ("Norwegian Wood", ["Amde Mariam"]),
+        ]
+        files = [
+            {"path": title, "stamps": {"title": title, "authors": authors}}
+            for title, authors in rows
+        ]
+        self.assertEqual(self.jq(program, {"files": files}), [])
+
+    def test_plan_check_lists_undecided_fields(self) -> None:
+        program = self.charter_jq("shadow", ".value.decisions")
+        plan = {
+            "books": {
+                "7": {"decisions": {"title": {"action": "keep"}, "tags": None}},
+                "8": {"decisions": {"series": {}, "cover": {"action": "set"}}},
+            }
+        }
+        self.assertEqual(self.jq(program, plan), ["7 tags", "8 series"])
+
+    def test_author_check_lists_bad_names(self) -> None:
+        program = self.charter_jq("librarian", ".entities[]")
+        names = ["A. Cartwright", "0004471", "R. Okafor;", "T. Vasquez Phd"]
+        entities = [{"id": i, "name": name} for i, name in enumerate(names)]
+        self.assertEqual(
+            self.jq(program, {"kind": "authors", "entities": entities}),
+            ["1 0004471", "2 R. Okafor;", "3 T. Vasquez Phd"],
+        )
 
     def test_manifest_is_typed(self) -> None:
         # Issue #108.3: the manifest must carry the acquisition-manifest/2

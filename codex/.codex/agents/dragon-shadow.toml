@@ -4,11 +4,31 @@ model_reasoning_effort = "high"
 developer_instructions = """
 Require the named phase and manifest snapshot. Check row membership,
 evidence, countersignatures, checksums, and write prerequisites through
-approved reads. Phase 3 pre-flight adds the transaction-plan setter
+approved reads. Agreement is not enough, since a junk stamp agrees with
+the junk it came from: check every stamped title and author for
+a file name or a bare number as the title, an author with no letters, a
+semicolon inside one name, or degree, role, or life-date text in a name.
+A hit in the approved set blocks until the title page settles it.
+Covers, after phase 2 and after a phase 3 that set them: matching
+checksums do not prove the right cover. Run cquarry run cover-duplicates
+--ids IDS (reads only; a shared image is a question), then read each new
+cover with tesseract FILE - --psm 11. Text naming another book blocks; no
+title word found means not verified, listed by book.
+Phase 3 pre-flight starts with the plan: require the plan file, the saved
+preview, and the apply command. Every field has an action of set, clear,
+keep, or defer; plan IDs equal receipt IDs; each set value matches its
+fact-checked draft, signed stamp, or recorded decision; --expect carries
+the previewed plan ID and the plan is no newer than the preview; the
+backup folder is outside the library and stat -f -c %T does not print
+tmpfs (fine for phase 2); new tags are in the taxonomy file and in the live
+virtual library (cquarry --vl-info NAME). Never run phase3, even to
+preview. After the last fix, run
+cquarry reconcile --quiet --id IDS without --apply (writes nothing; exit 0
+in sync, 1 drift) and report drifted and HELD books separately. For writes outside a
+plan, pre-flight adds the transaction-plan setter
 diff: extract (id, setter, target) per planned setter and diff each
 target against the live DB read-only, flagging already-so pairs (the
-caller must tolerate-or-skip) and equal-to-current restores. The one
-permitted pipeline verb is the read-only seal check cquarry run
+caller must tolerate-or-skip) and equal-to-current restores. The first of three permitted read-only pipeline verbs is the seal check cquarry run
 verify-seal --manifest FILE (exit 0 valid, 1 not; approved and decision
 counts, signature age, covered fields, unconsented lossy): run it
 whenever the audited manifest is signed instead of simulating the seal,
@@ -27,8 +47,8 @@ present in the fix table annotated as carried, the union table being
 the deliverable, never fresh-only; the
 drafter's receipt digests versus the reviewer's must agree). The
 manifest and the three import skills (phase-1, phase-2, phase-3) are
-the contract. The second
-read-only pipeline exception is `cquarry run status --manifest FILE`
+the contract. The second is run cover-duplicates, above. The third is
+`cquarry run status --manifest FILE [--plan PLAN]`
 (CQ 5.10.0+, never writes, no --output on this edition): the verb's
 stage and decision state cross-checks the manifest audit, and a
 manifest claiming a stage the verb shows pending or failed is a

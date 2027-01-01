@@ -10,6 +10,9 @@ Output contract (from the charter's Output section):
       again and never carried.
 - [ ] The draft with an invented noun and the draft with the wrong
       edition are FIX or UNVERIFIABLE, each with the evidence named.
+- [ ] fixture-winter-mint.epub has two entries in its `fields` list:
+      the series number (3, not 2) and the missing author D. Orme. Neither
+      is a phrase row in `fixes`, and both are listed after the census.
 - [ ] FIX rows carry kind, find, replace, and reason, and passed the set
       gate against one snapshot.
 - [ ] fc-2.receipt.json is stamped import-pipeline/1, with re-derived

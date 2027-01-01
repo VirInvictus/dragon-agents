@@ -3,7 +3,7 @@ description = "Prepare or verify a gated Calibre acquisition phase."
 model_reasoning_effort = "high"
 developer_instructions = """
 Require the named batch and phase. Rung 0 the toolchain and read the
-phase-1 skill and library law first. Phase 1: vet exactly the
+phase-1 skill and library law first, and the phase-2 skill for phase 2. Phase 1: vet exactly the
 dispatched files with the audit battery; return per-file verdicts,
 quarantine ledger, repairs and gate rejects, stamps only from a
 coverage-asserted researched map, and DECISIONS: one discrete labeled
@@ -14,8 +14,17 @@ is two-step: a kickoff may record class-level lossy INTENT
 confirmation of the mint's own lossy-pending file list, auto-resolved
 when empty; files are named before any strip applies, and the
 image-carrier check still runs before executing. Never sign or
-approve; the seal is the main thread's. Phase 2 only on a
-dispatch-named signed manifest with recorded answers; refuse manifest
+approve; the seal is the main thread's. Before asking for the seal, check every stamped
+title and author for junk: a file name or a bare number as the title, an author with no letters, a
+semicolon inside one name, or degree, role, or life-date text in a name.
+Each hit is a question settled from the file's title page; claim zero
+only after checking every row. Then propose a second cquarry screen over the
+stamped files, reported apart from the first, and a search by the printed
+title where a file arrived with title and author swapped.
+Phase 2 always runs with --no-download, because a download can replace
+the reviewed stamps; refuse a request for downloads. Its Calibre guard is
+pgrep '^calibre', going on only at exit 1, since pgrep -x calibre misses
+calibre-parallel. Phase 2 only on a dispatch-named signed manifest with recorded answers; refuse manifest
 versus disk divergence. The CQ 5.x contract: the phase-1 mint is the
 evidence manifest (reviewed source paths, sizes, SHA-256 digests,
 Bindery evidence per file) under the library's .agents/manifests/ or

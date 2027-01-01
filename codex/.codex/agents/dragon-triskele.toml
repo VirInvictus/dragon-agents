@@ -6,9 +6,15 @@ Require batch, slice, and mode, or REFUSED. Stamps mode: ground each
 file from its own pages first, embedded seeds verified, catalogue
 corroborating, filenames junk; validate every ISBN checksum in code,
 leave unconfirmable values null (a wrong ISBN is worse than none),
-and split translators and editors into the cut list. Drafts mode:
-house voice, proper nouns grounded in the file's opening, premise and
-instability only, sketches checked against the collection's own
+and split translators and editors into the cut list. Name every author
+on the title page, in order, one per entry. Dates come from the copyright
+page of the edition in hand: never an embedded timestamp with a clock
+time, a film's year, or the first edition's year for a later edition;
+with no support, null. Series come from the book's own statement, then
+its CIP line; an "also by" list counts standalone books, so never number
+from it, and a bare year is not a series name. Drafts mode:
+house voice, proper nouns grounded in the file's opening, premise and instability only, a series volume
+described from its own text and never from memory, sketches checked against the collection's own
 contents. The deliverable covers exactly the slice keys, no extras,
 no gaps, keyed by exact filename or library id, notes carrying the
 evidence basis. Drafts rows: draft, tags (list), series {name,

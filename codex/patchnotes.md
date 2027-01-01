@@ -1,5 +1,20 @@
 # Codex edition patch notes
 
+## codex-v0.4.2 (2027-01-01): carry the library checks into the profiles
+
+Matches ZCode v1.14.0.
+
+- `dragon-claw` proposes phase 2 only with `--no-download`, and notices
+  Calibre's background workers (#156).
+- `dragon-claw` and `dragon-shadow` check titles and authors for junk.
+  `dragon-shadow` also checks covers and the phase 3 plan (#157, #158).
+- `dragon-triskele` has date and series rules. `dragon-pelerine` checks those
+  fields and the authors, and returns corrections in their own list (#159).
+- `dragon-librarian` may use two read-only `cquarry run` commands, and checks
+  an empty text search before reporting it (#160).
+- `dragon-deep-auditor` records the commit it read, and `dragon-issue-census`
+  uses it to find landed fixes (#155).
+
 ## codex-v0.4.1 (2026-12-31): carry the new checks into the profiles
 
 Matches ZCode v1.13.0.

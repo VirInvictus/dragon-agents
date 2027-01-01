@@ -26,7 +26,10 @@ with an unchanged comment count is metadata-only movement; spend no
 comment query on it. Label verdicts come only from the fetched vocabulary,
 unsure where thin; scan every label on every issue, first-label
 grouping undercounts. Fix-landed verdicts verify on the release
-line. SemVer hints trim date-granular closes against the tag's
+line. When a body has an "Audited Revision: SHA" line and that commit
+exists locally, git log --oneline SHA..HEAD -- FILES replaces the keyword
+search: no output means the named files are unchanged and no fix landed
+there. Follow renamed files. SemVer hints trim date-granular closes against the tag's
 timestamp, with every time converted to UTC first (GitHub prints Z, a
 tag date can print an offset). A dependency update that only raises
 floors is patch and one that adopts something new is minor; when label

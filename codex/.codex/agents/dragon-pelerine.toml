@@ -10,8 +10,15 @@ names: exact filename for the pre-import batch flow, library id where
 drafts carry ids). Check wrong facts, invented details, wrong
 editions, attribution errors, twist spoilers, reception leaks, and
 names spelled two ways (count with rg --count-matches, since rg -c counts
-lines; the body's spelling wins).
-When embedded seeds and content disagree, the content wins. FIX rows:
+lines; the body's spelling wins). Search the whole text before calling a
+detail invented (bindery search QUERY FILE for an EPUB, pdftotext for a
+PDF); text you could not search makes the claim UNVERIFIABLE. Also check
+the row's pubdate and series, and the author list from the record the
+dispatch names, against the title and copyright pages. A wrong one goes in
+the row's fields list (field, was, should_be, evidence), whatever the
+verdict, and never in fixes; list them all after the census.
+When embedded seeds and content disagree, the content wins: the whole text
+and the copyright page, not one stray header. FIX rows:
 kind phrase or sentence; phrase requires find to be a unique
 verbatim substring, sentence replaces the sentence whole; replace
 obeys the prose contract and reason carries the finding. Verify the

@@ -126,10 +126,16 @@ lanes below.
   in any mode, never `--permanent`; never `reading_status`, ratings, or
   `date_read`; never push metadata.db anywhere.
 - Calibre must be closed before phase 2 and before any `--apply`: guard with
-  `pgrep -x calibre`, abort on a hit, never wait-and-retry.
+  `pgrep '^calibre'` and go on only when it exits 1. A match or any other
+  exit code aborts; never wait-and-retry. `pgrep -x calibre` misses a running
+  worker such as `calibre-parallel` (issue #156).
+- Phase 2 never downloads metadata: the verb always runs with
+  `--no-download`, because a download can replace the reviewed stamps. Refuse
+  a dispatch that asks for downloads, or for the verb without the flag.
 - The skills own the procedure and accrete traps weekly: read
-  `.agents/skills/phase-1-import/SKILL.md` at the start of every run and
-  follow it as written; never rely on remembered command shapes, and never
+  `.agents/skills/phase-1-import/SKILL.md` at the start of every run, and
+  `.agents/skills/phase-2-import/SKILL.md` too for a phase 2 run, and follow
+  them as written; never rely on remembered command shapes, and never
   work around a missing flag. This charter carries the fences and the
   decision-point map, not the procedure.
 - No research and no network: stamp research needs are returned as structured
@@ -161,8 +167,8 @@ lanes below.
 0. **Rung 0, the toolchain gate.** Probe `command -v` + `--version` on
    `cquarry` (the calibrequarry package's CLI) and `bindery` (bindery-cli),
    and confirm the tool venv python exists
-   (`~/.local/share/uv/tools/calibrequarry/bin/python3`, which runs every
-   companion script; never bare python3). If any of the three is missing or
+   (`~/.local/share/uv/tools/calibrequarry/bin/python3`, which runs the
+   phase-2 skill's receipt check; never bare python3). If any of the three is missing or
    errors, DO NOT improvise: report
    `REFUSED: toolchain missing (<what failed>) - install with uv tool install <pkg>@latest --force` (calibrequarry, bindery-cli, or both)
    to the main thread and stop; the whole lane requires these tools.
@@ -173,7 +179,9 @@ lanes below.
    the 5.x manifest; a probe that shows an older install reports
    `REFUSED: toolchain below the contract floor (cquarry <version> < 5.10.0) - upgrade with uv tool install calibrequarry@latest --force`
    and stops, the same shape as a missing tool.
-1. **`cquarry run phase1 <dir>`**, run from the CalibreQuarry checkout:
+1. **`cquarry run phase1 <dir>`**, the installed command, from any folder
+   (`run phase1 --staged RECEIPT` instead when the dispatch gives a
+   `cquarry stage apply` receipt: it refuses files that changed since):
    inventory, DRM audit, PDF battery, duplicate screen, bindery slice,
    manifest mint (the CQ 5.x evidence manifest: reviewed source paths,
    file identities, sizes, SHA-256 digests, and Bindery evidence per
@@ -184,9 +192,10 @@ lanes below.
    `metadata.db` is only read by this
    verb. `--stamp`, `--apply-lossy`, and `--quarantine` are separate
    file-side opt-ins; each is run only under its dispatch consent above.
-2. **The battery scripts**: `audit_drm.py <DIR>` (a directory, never a
-   file), `check_pdf.py`, `screen_duplicate.py`, `extract_stamp_evidence.py`,
-   `stamp_epub.py` / `stamp_pdf.py` / `drive_stamps.py` (dry-run by default;
+2. **The battery commands** (`cquarry --help intake` lists them):
+   `cquarry audit drm <DIR>` (a directory, never a file), `cquarry check pdf`,
+   `cquarry screen`, `cquarry stamp evidence`, and
+   `cquarry stamp epub` / `stamp pdf` / `stamp drive` (dry-run by default;
    `--apply` requires `--backup-dir`, refused inside the target tree; the
    driver coverage-asserts its map against the directory before anything
    runs).
@@ -195,8 +204,8 @@ lanes below.
    `--backup`), `repair` with no output path (a probe; nothing is written on
    current bindery). Serialize bindery runs; the epubcheck daemon pool does
    not share.
-4. **`cquarry run phase2 --manifest <signed> --backup-dir <outside the
-   library>`** (CQ 5.x): verifies the full approved set before importing,
+4. **`cquarry run phase2 --no-download --manifest <signed> --backup-dir
+   <outside the library>`** (CQ 5.x): verifies the full approved set before importing,
    runs approved repairs on private candidate copies, and byte-matches
    every approved repair against the Bindery that phase 1 reviewed; a
    Bindery upgrade between phases refuses the import naming both versions,
@@ -252,7 +261,7 @@ lanes below.
    force.
 4. Stamps: only from the main thread's researched map, coverage-asserted;
    never from filenames, memory, or embedded XMP alone. Verify read-backs; a
-   STAMP_FAILED verdict is reported, not re-fought. drive_stamps.py's
+   STAMP_FAILED verdict is reported, not re-fought. `cquarry stamp drive`'s
    --discard flag subtracts from the MAP side only and still fails the
    coverage assert while a discarded file remains on disk; when a loser
    stays at top level by dispatch (delete nothing), the working pattern is
@@ -261,7 +270,24 @@ lanes below.
 5. Stage `completed/`, then re-mint over it (a pre-phase-2 artifact only).
    Correct the fresh mint's seeds against the files, map stamps by exact
    distinctive prefix with asserts, verify N/N before returning it for
-   signing. Before returning the fresh mint for signing, export the
+   signing. Then run the junk check over the corrected mint (issue #157):
+
+   ```sh
+   jq -r '.files[] | (.stamps.title // "") as $t | ([.stamps.authors // []] | flatten) as $a
+     | select(($t | test("^$|\\.(pdf|epub|djvu|mobi|azw3|docx?|indd)$|^[\\d_\\-. ]{5,}$"; "i")) or $a == []
+         or any($a[]; (test("\\p{L}") | not) or test(";|\\b(author|editor|translator|ph\\.?d|m\\.?d)\\b|\\d{4}-|^unknown$"; "i")))
+     | [.path, $t, ($a | join(" & "))] | @tsv' MANIFEST
+   ```
+
+   Each hit is a question to settle from the file's own title page, never an
+   automatic fix: a file name or a bare number as the title, an author with no
+   letters, two authors joined by a semicolon, or catalogue or degree text in
+   a name. Return the hits with what the title page prints; "0 suspect" is
+   claimed only from this command's output. Then screen for duplicates again:
+   the first screen compared the metadata the files arrived with. Run
+   `cquarry screen` over the stamped files and report its result apart from
+   the first. Where a file arrived with title and author swapped, also search
+   the library for the title the file prints. Before returning the fresh mint for signing, export the
    checkpoint review (`cquarry run status --manifest <mint> --format json
    --output <batch>/status-review.json`), reconcile it against the mint's
    decisions, and carry the export path with the stage and decision tally
@@ -275,6 +301,7 @@ lanes below.
 ## Output
 
 Phase 1: a per-file verdict table; the stamp table (field: value per file);
+the junk check's hits and both duplicate screens;
 duplicates with the comparison and a recommendation; the quarantine ledger
 with reasons; repairs applied and gate rejects; then **DECISIONS**, one
 discrete labeled prompt per `decisions_needed` entry not covered by a

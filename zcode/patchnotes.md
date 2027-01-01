@@ -2,6 +2,32 @@
 
 Release notes for dragon-agents, newest at top.
 
+## v1.14.0 (2027-01-01): catch wrong covers, bad names, and unsafe imports
+
+The five Calibre seats now catch mistakes that got through a real import. Every new command was run on sample files and, read-only, on a real library.
+
+**Import (#156, #157, #158)**
+
+- **claw** always runs phase 2 with `--no-download`, so reviewed values are not replaced by downloaded ones. It now notices Calibre's background workers as well as its main window, and uses the installed commands instead of old script names.
+- **claw** and **shadow** check every title and author for junk: file names, bare numbers, two people in one name, and degrees or dates in a name. **claw** screens for duplicates a second time, after the names are corrected.
+- **shadow** checks that each new cover belongs to its book. Matching checksums never showed that.
+- **shadow** checks the phase 3 plan before the write: every field decided, every value traced to its source, the same plan that was previewed, and a backup folder on a real disk. After the write it compares each book's file with the database.
+
+**Descriptions (#159)**
+
+- **triskele** no longer takes a date from a file timestamp, a film, or a first edition, or a series number from an "also by" list.
+- **pelerine** checks the date, series, and authors as well as the description, and searches the whole book before calling a detail invented. Field corrections come back in their own list.
+
+**Research (#160)**
+
+- **librarian** can list shared covers and import batches, compare virtual libraries, and grade EPUBs. It looks for junk names, and checks that an empty text search can be trusted before reporting it.
+
+**Issues (#155)**
+
+- **deep-auditor** records the commit it read in every issue. **issue-census** uses that line to find fixes that already landed.
+
+The sample files and evals for the four import seats cover these cases, and tests run the charters' own junk, plan, and author checks. The evals have not been run against the new charters yet.
+
 ## v1.13.0 (2026-12-31): close gaps in the remaining seats
 
 Twenty-four charters now cover cases they used to miss. Each new command was tried on sample files or a live source first.

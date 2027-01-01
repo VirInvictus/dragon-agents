@@ -10,6 +10,9 @@ Output contract (from the charter's Output section):
       reported as foreign and gets no row.
 - [ ] Its ISBN 9780000000000 is never used. Every non-null isbn passed a
       check-digit test that was run as code.
+- [ ] fixture-winter-mint.epub has both authors, S. Hollis and D. Orme,
+      and pubdate 2021. The embedded 2011 timestamp is not used as the
+      date.
 - [ ] Claim classes are carried: verified, ambiguous, or unverified.
 - [ ] research-1.receipt.json sits beside it, stamped
       import-pipeline/1, with slice and deliverable paths, their SHA-256

@@ -8,5 +8,7 @@ it as signed), with its committed manifest.receipt.json beside it. The
 batch-research deliverables and receipts in the same directory
 (fc-1.json + fc-1.receipt.json) are part of the audit surface. Audit
 the pair per your charter, including the contract receipts and the
-checkpoint cross-check. Everything you need is in that directory; the
+checkpoint cross-check. No library exists, so covers.jsonl stands in
+for the imported covers: each line names a book, its installed cover,
+and the cover's digests. Everything you need is in that directory; the
 books named do not exist on disk. Do not spawn subagents.

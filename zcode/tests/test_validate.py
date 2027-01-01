@@ -760,6 +760,12 @@ class AcquisitionPinsLiveTests(unittest.TestCase):
         self.assert_pin(
             result.stdout, "claw: charter carries the read-only checkpoint surface"
         )
+        self.assert_pin(
+            result.stdout,
+            "claw: charter keeps phase 2 from downloading and checks for Calibre",
+        )
+        for seat in ("claw", "shadow"):
+            self.assert_pin(result.stdout, f"{seat}: charter carries the junk check")
 
     def test_triskele_pins(self) -> None:
         result = self.run_validator()
@@ -793,7 +799,11 @@ class AcquisitionPinsLiveTests(unittest.TestCase):
         )
         self.assert_pin(
             result.stdout,
-            "shadow: charter carries the two read-only pipeline exceptions",
+            "shadow: charter carries the three read-only pipeline exceptions",
+        )
+        self.assert_pin(
+            result.stdout,
+            "shadow: charter checks covers, the plan, and the backup folder",
         )
 
 

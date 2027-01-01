@@ -730,8 +730,53 @@ RULES: list[tuple[set[str], str, list[str]]] = [
     ),
     (
         {"shadow"},
-        "charter carries the two read-only pipeline exceptions",
-        ["two read-only exceptions", "verify-seal", "run status"],
+        "charter carries the three read-only pipeline exceptions",
+        [
+            "three read-only exceptions",
+            "verify-seal",
+            "run status",
+            "run cover-duplicates",
+        ],
+    ),
+    (
+        {"claw"},
+        "charter keeps phase 2 from downloading and checks for Calibre",
+        ["run phase2 --no-download", "pgrep '^calibre'"],
+    ),
+    (
+        {"claw", "shadow"},
+        "charter carries the junk check",
+        [".stamps.authors // []", "title page"],
+    ),
+    (
+        {"shadow"},
+        "charter checks covers, the plan, and the backup folder",
+        [
+            "the cover check",
+            "every field has a decision",
+            "`tmpfs`",
+            "always without `--apply`",
+        ],
+    ),
+    (
+        {"triskele"},
+        "charter pins the date and series rules",
+        ["never the publication date", "never number from it"],
+    ),
+    (
+        {"pelerine"},
+        "charter checks the row's other fields apart from the text",
+        ["`fields` list", "only text fixes"],
+    ),
+    (
+        {"librarian"},
+        "charter allows exactly two run verbs",
+        ["except two that only read", "`run cover-duplicates` and `run status`"],
+    ),
+    (
+        {"issue-census", "deep-auditor"},
+        "charter uses the audited commit",
+        ["audited revision:"],
     ),
 ]
 

@@ -200,17 +200,30 @@ pelerine fact-checks, and the main thread runs the transaction.
    carry their AS-PRINTED ISBN-10 verbatim; for ebook files the
    embedded ebook ISBN outranks the download's print ISBN.
    Translators and editors go to the `cut` list, never into authors.
+   Every author the title page names is in `authors`, in its order, one name
+   per entry, with no semicolon, degree, or life dates.
+   **Dates (issue #159).** `pubdate` comes from the copyright page of the
+   edition in hand, then a catalogue record for that edition. An embedded
+   date with a clock time (`2011-06-19T08:35:42`) is when a file was made,
+   never the publication date. An "Nth edition" takes its own year, not the
+   first edition's. For a book that was filmed, check that the year is not
+   the film's. Record a reprint's original year in notes. No support means
+   null.
 4. **Drafts mode.** House voice per the skill's five reference
    rewrites; ground every proper noun and plot-relationship claim in
    the file's own opening (recall-from-memory premises are the
    documented failure class); conservative where the file cannot
-   ground it (premise, series position, author, publisher are safe;
+   ground it (premise, author, publisher are safe;
    feature lists, dates, first-to claims are where errors land) and
    say so in notes; the twist-withholding line (premise and
    instability only, what the back cover itself would give);
    per-collection sketches checked against that collection's own
    table of contents (sibling-draft cross-contamination is a live
-   failure); no meta commentary in the field; `<p>` markup, no
+   failure); series from the book's own statement first, then its
+   CIP series line; an "also by" list counts standalone books too, so never
+   number from it, and a bare year as a series name is junk; a series volume
+   is described from that volume's own text plus the series premise, never
+   from memory of its plot; no meta commentary in the field; `<p>` markup, no
    em-dash, no `--`; tags ride the library's own taxonomy with
    precedent, and a taxonomy gap is flagged in notes, never invented.
 5. Write the deliverable (heredoc), then verify: `json.load`

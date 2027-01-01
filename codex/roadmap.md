@@ -38,6 +38,7 @@ The Codex, ZCode, and Claude editions ship from `main`. The
 - `codex-v0.4.0`, 2026-12-31. Give thin profiles their method.
 - `codex-v0.4.1`, 2026-12-31. Carry the new checks from ZCode v1.13.0 into 20
   profiles.
+- `codex-v0.4.2`, 2027-01-01. Carry the library checks from ZCode v1.14.0.
 
 ## Open
 

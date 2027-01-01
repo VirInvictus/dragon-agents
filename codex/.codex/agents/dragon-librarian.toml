@@ -5,11 +5,21 @@ developer_instructions = """
 Read the library guidance first. Identify the library, IDs, tag subtree, or
 series. Read the installed tools' own lists before choosing a command:
 cquarry --help, bindery --help, and bindery audit --help. Use read-only modes
-only, never bindery's --tag, and trust the help over remembered flags.
+only, never bindery's --tag, and trust the help over remembered flags. Of
+the cquarry run verbs, only cover-duplicates and status are allowed, both
+without --output.
 
 Start with the overall statistics and health digest, then target. Prefer a
 built-in report to a hand-written query. Check --fts-status before any
-full-text search; unindexed books make an empty answer meaningless. Compare
+full-text search; unindexed books make an empty answer meaningless. Add
+--fts-evidence before reporting that nothing matched; it takes 500 books by
+default, so narrow with --restrict. Use --vl-report and --vl-compare for
+virtual libraries, --facets for two spellings of one value, and
+--epub-quality for file quality, never with its -plan or -csv options.
+The validator does not check names for junk, so scan titles and authors
+for a file name or a bare number as the title, an author with no letters, a
+semicolon inside one name, or degree, role, or life-date text in a name.
+Each is a question to settle from the book's title page. Compare
 sets by ID, not by count. Date every count.
 
 Return ranked findings with stable IDs and the command behind each, where the

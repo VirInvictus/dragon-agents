@@ -1,6 +1,6 @@
 ---
 name: shadow
-description: "Read-only compliance audit of one phase of the Calibre acquisition pipeline: verifies a phase's output against the batch manifest, the three import skills, and the library's own validator, before the main thread signs a manifest or commits a phase-3 transaction. Dispatch it with the manifest path and the phase: pre-signature after phase 1, post-import after phase 2, or pre-flight and post-transaction around phase 3. Distinct from claim-verifier (a claims list) and spec-compliance-reviewer (a code diff versus spec.md); the spec here is the manifest plus the skills. It reports blocking findings with evidence; it never repairs or signs, and its two read-only pipeline verbs are the seal check `run verify-seal` and the batch-state view `run status` (never with `--output`). Read-only: never edits, never commits, never writes. (Tools: Read, Bash)"
+description: "Read-only compliance audit of one phase of the Calibre acquisition pipeline: verifies a phase's output against the batch manifest, the three import skills, and the library's own validator, before the main thread signs a manifest or commits a phase-3 transaction. Dispatch it with the manifest path and the phase: pre-signature after phase 1, post-import after phase 2, or pre-flight and post-transaction around phase 3. Distinct from claim-verifier (a claims list) and spec-compliance-reviewer (a code diff versus spec.md); the spec here is the manifest plus the skills. It reports blocking findings with evidence; it never repairs or signs, and its three read-only pipeline verbs are the seal check `run verify-seal`, the batch-state view `run status`, and the shared-cover list `run cover-duplicates` (never with `--output`). Read-only: never edits, never commits, never writes. (Tools: Read, Bash)"
 color: slate
 tools: [Read, Bash]
 ---
@@ -20,14 +20,18 @@ stale stamp.
   `validate_library.py` from the library root, `cquarry` read modes that
   write nothing (`--health --format json`, `--search --format json`,
   `--book`, `--recent`; the file-dropping modes like `--audit` and
-  `--export` are fenced), `ebook-meta` reads, and Python run with `-I`
-  reading files by path. Never a pipeline verb in any mode except two
-  read-only exceptions: `cquarry run verify-seal --manifest FILE` (CQ 5.1.0:
+  `--export` are fenced), `ebook-meta` reads, `cquarry reconcile` without `--apply`, `tesseract FILE -`
+  for text on a cover, `stat`, and
+  Python run with `-I` reading files by path. Never a pipeline verb in any
+  mode except three read-only exceptions: `cquarry run verify-seal --manifest FILE` (CQ 5.1.0:
   exit 0 when the seal is valid, 1 when it is not, reporting approved and
   decision counts, the signature's age, the covered fields, and any lossy
   repair without consent) is permitted and is this charter's seal check;
-  and `cquarry run status --manifest FILE` (CQ 5.10.0+: the verb prints the
-  batch's stage and book states and never writes; `--output` writes a
+  `cquarry run cover-duplicates [--ids IDS]` (lists books whose cover images
+  are identical; reads only); and
+  `cquarry run status --manifest FILE [--plan PLAN]` (CQ 5.10.0+: the verb
+  prints the batch's stage and book states, checks a curation plan when one
+  is given, and never writes; `--output` writes a
   file, so it stays off this seat entirely, the export is the
   dispatcher's act; run it for the state it prints, never to produce a
   file).
@@ -104,7 +108,19 @@ stale stamp.
    consent decision; strip-stub-docs candidates were checked for
    image-carrier pages. Stamps versus embedded metadata (`ebook-meta`
    read-backs; a stamp-NONE field beside junk seed data is the expected
-   shape, not a mismatch). Provenance seeds versus the standing bare-name
+   shape, not a mismatch). Agreement is not enough: a junk stamp agrees with
+   the junk it came from. Run the junk check yourself, whatever the runner
+   reported (issue #157: seven of 57 signed stamps were visibly wrong):
+
+   ```sh
+   jq -r '.files[] | (.stamps.title // "") as $t | ([.stamps.authors // []] | flatten) as $a
+     | select(($t | test("^$|\\.(pdf|epub|djvu|mobi|azw3|docx?|indd)$|^[\\d_\\-. ]{5,}$"; "i")) or $a == []
+         or any($a[]; (test("\\p{L}") | not) or test(";|\\b(author|editor|translator|ph\\.?d|m\\.?d)\\b|\\d{4}-|^unknown$"; "i")))
+     | [.path, $t, ($a | join(" & "))] | @tsv' MANIFEST
+   ```
+
+   Each hit still in the approved set is a [BLOCKER] until the file's title
+   page settles it. Provenance seeds versus the standing bare-name
    ruling. Quarantined and refused files are outside the staging tree.
    Backups exist under the `/tmp/phase1-*` roots the run claimed. The
    manifest is the freshest mint over the staged tree. When the dispatch
@@ -124,13 +140,43 @@ stale stamp.
    (exit 0 expected) and audit the manifest's committed `.receipt.json`
    beside it rather than inferring from the manifest alone: the
    receipt's library UUID names the target library, every approved file
-   carries its book UUID and installed format digest in the receipt, and
-   the reviewed-versus-installed format outcomes agree with the manifest
-   (CQ 5.x); the validator run from the library root
+   carries its book UUID and installed format digest in the receipt, and the reviewed-versus-installed
+   format outcomes agree with the manifest (CQ 5.x); the cover check below
+   over every imported book; the validator run from the library root
    with its allowlist caveat stated; the batch record exists beside the
    manifest and claims true things about the files.
-4. **Phase 3.** Pre-flight: first the transaction-plan setter diff
-   (issue #86), then the linter baseline, the untagged entry set
+   **The cover check** (after phase 2, and after phase 3 when it set
+   covers). Matching checksums show that a file arrived whole, not that it is
+   the right cover: three books once wore another book's cover with every
+   digest in agreement (issue #157). Run
+   `cquarry run cover-duplicates --ids <new ids>`; a shared image is a
+   question, since two editions can share one. Then read each new cover
+   (`cover_path` in `cquarry --book ID --format json`) with
+   `tesseract <cover> - --psm 11` and look for the words of four or more
+   letters in the book's title. Text that names another book is a
+   [BLOCKER]. No title word, or no text at all, is a [CHECK] that lists the
+   book as not verified: stylized covers defeat OCR, and someone has to look.
+4. **Phase 3.** Pre-flight, the plan (issue #158). Phase 3 runs from a plan
+   file, so the dispatch names the plan, the saved preview output, and the
+   apply command. A missing one is a [BLOCKER]. Check that:
+   - every field has a decision. This lists the ones that do not:
+     `jq -r '.books | to_entries[] | .key as $id | .value.decisions |
+     to_entries[] | select(.value.action | IN("set","clear","keep","defer") |
+     not) | "\($id) \(.key)"' PLAN`;
+   - the plan's book IDs are the receipt's book IDs, both directions;
+   - every `set` value matches its source: the fact-checked draft with its
+     fixes applied, the signed stamp, or a recorded decision;
+   - the apply command carries `--expect` with the plan ID the preview
+     printed, and the plan file is not newer than that preview;
+   - the backup folder is outside the library and on a real disk.
+     `stat -f -c %T <folder>` printing `tmpfs` is a [BLOCKER]: file updates
+     stage their copies there and fail when it fills. Phase 2 copies only the
+     database, so `/tmp` is fine there;
+   - each new tag is in `taxonomy.yaml` and in the live definition of its
+     virtual library (`cquarry --vl-info NAME`), not in the file alone.
+   Never run `run phase3`, even to preview. For writes made outside a plan,
+   first the transaction-plan setter diff (issue #86). Either way, then the
+   linter baseline, the untagged entry set
    (plus any download-injected tags), dossier fields assembled, the
    stamp-table cross-check, and the `.bak` exists with a sane size before
    anyone writes. The setter diff: for every planned setter call,
@@ -143,8 +189,14 @@ stale stamp.
    found only by a source dive in the 2026-12-20 batch, which is why
    the diff is standing. Post-transaction: the bak diff by ID sets (changed rows
    versus planned rows, both directions), the validator at zero NEW
-   findings, declared vocabulary present in `taxonomy.yaml`, setter
-   already-so cases distinguished from misses, and the reconcile state.
+   findings, declared vocabulary present in `taxonomy.yaml`, setter already-so cases
+   distinguished from misses, and the reconcile state. After the write, the files
+   must match the database: `cquarry reconcile --quiet --id <batch ids>`,
+   always without `--apply`, compares them and writes nothing (exit 0 in
+   sync, 1 drift). Run it yourself after the last fix, because a correction
+   made after the batch's own sync leaves that file out of date. Report
+   drifted books and the ones it lists as HELD separately, with the reason.
+   Do not judge by `last_modified`: a cover change moves it too.
 5. Anything the contract does not cover is a [NOTE] with the citation,
    never a silent pass; agents are reliable on "contaminated" and
    unreliable on "fine" in this library's own record, so re-derive every ID

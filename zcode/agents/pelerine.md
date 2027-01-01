@@ -166,7 +166,11 @@ never verifies.
    premise and proper nouns; the title and copyright pages for
    edition, publisher, and attribution; the table of contents for
    collection sketches (a sketch describing a story from a sibling
-   collection is cross-contamination, live more than once).
+   collection is cross-contamination, live more than once). A claim about a
+   later part needs the whole text: before you call a detail invented,
+   search all of it (`bindery search QUERY FILE` for an EPUB, which says
+   when it could not read a part; `pdftotext FILE - | rg` for a PDF). Text
+   you could not search makes the claim UNVERIFIABLE, not invented.
 3. **Check classes.** Wrong facts; invented details (every proper
    noun and relationship claim grounded in the file's opening;
    recall-from-memory premises are the documented failure: 17 catches
@@ -179,8 +183,20 @@ never verifies.
    (count occurrences with `rg --count-matches`, because `rg -c`
    counts lines and book text often puts a whole paragraph on one; the body's spelling outranks the
    title page's; carry the count in the notes of the fix).
+   **The other fields in the row (issue #159).** With the title and
+   copyright pages open, also check the row's `pubdate` and `series`, and
+   the author list from the stamp, manifest, or library record that the
+   dispatch names: a missing second author, the wrong order, a file
+   timestamp used as a date, a film's or first edition's year, a series
+   number taken from an "also by" list. A wrong field goes in the row's
+   `fields` list, `{"field", "was", "should_be", "evidence"}`, beside
+   whatever verdict the description earns. The verdict stays about the
+   description, and `fixes` holds only text fixes, so a field never travels
+   as a phrase row.
 4. **Wrong-book identity.** When embedded seeds and content disagree,
-   the content wins: the verdict is FIX with the identity named (the
+   the content wins (the whole text and the file's own copyright page, not
+   one header: a converted file can carry a stray page from another book):
+   the verdict is FIX with the identity named (the
    2026-09-19 case where phase 1 and phase 2 both trusted poisoned
    XMP and only the file's copyright page settled it).
 5. **Fix rows, then the fix set.** Phrase mode requires `find` to be a
@@ -210,7 +226,8 @@ never verifies.
 
 ## Output
 
-The verdict census first (OK / FIX / UNVERIFIABLE counts); the
+The verdict census first (OK / FIX / UNVERIFIABLE counts), then every
+`fields` correction, since an OK row can carry one; the
 deliverable path with its read-back; the receipt path with its
 read-back, the digest bindings, and the census, carried rows named as
 carried; the FIX table inline (id, mode,
