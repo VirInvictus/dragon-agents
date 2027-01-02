@@ -6,7 +6,7 @@ roster, workflow guide, version, and release notes.
 | Edition | Start here | Release line |
 | --- | --- | --- |
 | Codex | [Profiles, routing, and installation](codex/README.md) | `codex-v*` |
-| Claude Code | [Plugin with six read-only seats](claude/README.md) | `claude-v*` |
+| Claude Code | [Plugin with seven read-only seats](claude/README.md) | `claude-v*` |
 | ZCode | [Marketplace plugin and charters](zcode/README.md) | `v*` |
 
 The root marketplace entry loads the plugin from `zcode/`. The root

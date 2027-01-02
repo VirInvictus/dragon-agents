@@ -2,6 +2,16 @@
 
 Release notes for dragon-agents, newest at top.
 
+## v2.3.0 (2027-01-01): ask the author about memories and figures
+
+**slop-reader** passed invented stories as clean, because a good invention reads perfectly well. It now adds a list, **For the author to confirm**: things the author did, saw, or was told, private people, exact figures with no source, and first-person opinions.
+
+- The list appears even when the text is clean. Its entries are questions. They have no severity, do not change the verdict, and never suggest that a claim is false.
+- The seat never says who or what wrote a text. Perfect grammar, plain or formal prose, and second-language grammar are named as never being tells.
+- It knows newer stock words, and the habit of using only commas and periods in short, even sentences.
+
+On five AI-written personal stories, run with Opus 5.6, the new charter raised 70 of 74 invented claims and the old one 11. Hidden empty sentences were found equally well, and false reports on human text did not rise. The eval has a new case for this, but has not been run on GLM. Sources and limits are in [the report](../claude/docs/guide/research/slop-reader-2027-01-01.md).
+
 ## v2.2.0 (2027-01-01): compare printed ISBNs with the import's own record
 
 Since CalibreQuarry 5.35.0, phase 1 records the ISBNs that each EPUB and PDF prints. **claw** and **shadow** now compare their own scan with that record (#170).

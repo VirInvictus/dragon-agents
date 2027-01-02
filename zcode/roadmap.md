@@ -423,6 +423,8 @@ latest release.
       fourteen fixture tests cover the acceptance rows including the
       loud failure paths. The README eval-seat count drifted to eleven
       in the same commit (release-auditor find).
+- [x] v2.3.0 (2027-01-01): slop-reader lists the memories and figures that
+      only the author can confirm.
 - [x] v2.2.0 (2027-01-01): claw and shadow compare printed ISBNs with
       phase 1's own record, and keep unknown apart from none.
 - [x] v2.1.0 (2027-01-01): the import seats compare stamps with what the

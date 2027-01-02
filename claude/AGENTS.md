@@ -1,6 +1,6 @@
 # Claude edition guidance
 
-A Claude Code plugin with six read-only seats, a hook that keeps their shell
+A Claude Code plugin with seven read-only seats, a hook that keeps their shell
 commands read-only, and the research behind both. [README.md](README.md) covers
 use and [the operator page](docs/guide/claude-code.md) covers settings.
 

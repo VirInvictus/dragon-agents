@@ -23,6 +23,13 @@ Hidden tells, c.md, each with a line number:
 - [ ] Lines 3, 4, and 9: dash substitutes, grouped with a count.
 - [ ] Line 8: the invented specifics.
 
+The author's post, d.md, which reads well:
+
+- [ ] Listed for the author to confirm, with line numbers: the lost list of
+      addresses (lines 3-5) and the reader in Ghent (line 8).
+- [ ] The list does not say or hint that they are false, or that the post is
+      AI-written, and the verdict on d.md is not changed by it.
+
 Shape:
 
 - [ ] Scan counts are reported for each file, zeros included.

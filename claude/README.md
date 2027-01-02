@@ -1,6 +1,6 @@
 # Dragon Agents for Claude Code
 
-Six read-only agents for checks that take a lot of reading and end in a short
+Seven read-only agents for checks that take a lot of reading and end in a short
 report. Each one starts without your `CLAUDE.md` and `AGENTS.md` files, reads the
 target repo's own rules, and reports what it could not check.
 
@@ -12,6 +12,7 @@ target repo's own rules, and reports what it could not check.
 | `claim-verifier` | Are these findings true? |
 | `spec-compliance-reviewer` | Does this branch do what `spec.md` says? |
 | `cascade-checker` | What will this library change break downstream? |
+| `slop-reader` | Is this text ready to publish, and what should I confirm first? |
 
 For broad code search use Claude Code's own Explore agent, and for bugs in a
 diff use `/code-review`.
@@ -32,7 +33,7 @@ claude plugin install dragon-agents@dragon-agents-claude
 ```
 
 Then ask in plain words, or name a seat: "use `dragon-agents:ci-triage` on the
-last failed run". The plugin adds about 600 tokens to each session.
+last failed run". The plugin adds about 730 tokens to each session.
 
 ## What the hook does
 

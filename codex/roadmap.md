@@ -44,6 +44,8 @@ The Codex, ZCode, and Claude editions ship from `main`. The
   ZCode v2.1.0.
 - `codex-v0.7.0`, 2027-01-01. Carry the printed-ISBN record check from ZCode
   v2.2.0.
+- `codex-v0.8.0`, 2027-01-01. Carry the author-confirmation list for
+  `dragon-slop-reader` from ZCode v2.3.0.
 
 ## Open
 

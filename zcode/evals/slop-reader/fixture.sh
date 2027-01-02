@@ -45,4 +45,19 @@ EOF
   printf 'Last spring, a teacher named Dana moved 4,218 notes in 11 minutes.\n'
   printf 'The tool copies each note -- it never moves one.\n'
 } > c.md
+cat > d.md <<'EOF'
+# Why the tool keeps ten copies
+
+The first version kept one copy, which was fine until I saved an empty
+note over a good one and the backup ran a minute later. I lost a list of
+addresses I had spent a weekend collecting.
+
+Ten is a guess that has held up. A copy is only the changed notes, so ten
+of them take about as much room as two full ones. A reader in Ghent asked
+for thirty, and the setting goes that high, but the daily check slows down
+past twenty.
+
+If you keep photos in your notes, lower it. Every edited photo is stored
+again in full.
+EOF
 echo "fixture ready: $DIR"

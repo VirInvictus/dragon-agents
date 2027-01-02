@@ -1,5 +1,17 @@
 # Codex edition patch notes
 
+## codex-v0.8.0 (2027-01-01): ask the author about memories and figures
+
+Matches ZCode v2.3.0.
+
+- `dragon-slop-reader` lists what only the author can confirm, such as memories,
+  private people, and exact figures, even when the text is clean. These are
+  questions and do not change the verdict.
+- It never says who or what wrote a text. Perfect grammar, plain or formal prose,
+  and second-language grammar are never tells.
+
+Tested on Claude only. The Codex evals have not been run on this change.
+
 ## codex-v0.7.0 (2027-01-01): carry the printed-ISBN record check
 
 Matches ZCode v2.2.0.

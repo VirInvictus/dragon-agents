@@ -764,6 +764,15 @@ RULES: list[tuple[set[str], str, list[str]]] = [
         ],
     ),
     (
+        {"slop-reader"},
+        "charter lists what only the author can confirm and never names a writer",
+        [
+            "**For the author to confirm**, even when the text is clean",
+            "never replaces one",
+            "You never say who or what wrote a text",
+        ],
+    ),
+    (
         {"claw"},
         "charter accounts for every file's research",
         [

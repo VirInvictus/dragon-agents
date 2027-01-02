@@ -2,6 +2,18 @@
 
 Notes for the Claude Code edition, newest at top.
 
+## claude-v0.2.0 (2027-01-01): add slop-reader
+
+- `slop-reader` reads a text before it is published. It flags passages that read
+  like machine writing, say nothing, contradict each other, or lose the reader.
+- It also lists what only the author can confirm, such as memories, private
+  people, and exact figures. Invented ones read perfectly well, so this list
+  appears even when the text is clean.
+- It does not judge who wrote a text.
+- It tied with plain Claude on 2026-12-31 and was left out. In a larger test it
+  found the same problems and asked for about a third fewer unneeded corrections.
+  See [the report](docs/guide/research/slop-reader-2027-01-01.md).
+
 ## claude-v0.1.3 (2026-12-31): find indirect uses and prove negative claims
 
 - `cascade-checker` now finds callbacks, overridden methods, names used as
