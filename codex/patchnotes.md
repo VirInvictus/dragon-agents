@@ -10,7 +10,8 @@ Matches ZCode v2.3.0.
 - It never says who or what wrote a text. Perfect grammar, plain or formal prose,
   and second-language grammar are never tells.
 
-Tested on Claude only. The Codex evals have not been run on this change.
+The tests behind this used the ZCode charter on Claude. This profile has not been
+tested, and the Codex evals have not been run on it.
 
 ## codex-v0.7.0 (2027-01-01): carry the printed-ISBN record check
 
